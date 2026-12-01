@@ -108,5 +108,6 @@ var searchData=
   ['drake_3atendon_5fconstraint_5fupper_5flimit_105',['drake:tendon_constraint_upper_limit',['../group__multibody__parsing.html#tag_drake_tendon_constraint_upper_limit',1,'']]],
   ['drake_3avisual_106',['drake:visual',['../group__multibody__parsing.html#tag_drake_visual',1,'']]],
   ['drake_3awall_5fboundary_5fcondition_107',['drake:wall_boundary_condition',['../group__multibody__parsing.html#tag_drake_wall_boundary_condition',1,'']]],
-  ['drake_3ayoungs_5fmodulus_108',['drake:youngs_modulus',['../group__multibody__parsing.html#tag_drake_youngs_modulus',1,'']]]
+  ['drake_3ayoungs_5fmodulus_108',['drake:youngs_modulus',['../group__multibody__parsing.html#tag_drake_youngs_modulus',1,'']]],
+  ['dry_20friction_109',['dry friction',['../group__multibody__parsing.html#mjcf_joint_dry_friction',1,'Joint dry friction'],['../group__multibody__parsing.html#sdf_joint_dry_friction',1,'Joint dry friction'],['../group__multibody__parsing.html#urdf_joint_dry_friction',1,'Joint dry friction']]]
 ];

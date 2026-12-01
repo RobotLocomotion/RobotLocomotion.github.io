@@ -1,5 +1,7 @@
 var NAVTREEINDEX34 =
 {
+"classdrake_1_1multibody_1_1_revolute_joint.html#a936f0cb40a9ca8bc8ca249bd88b66f2d":[3,0,0,9,91,5],
+"classdrake_1_1multibody_1_1_revolute_joint.html#a936f0cb40a9ca8bc8ca249bd88b66f2d":[5,0,0,8,90,5],
 "classdrake_1_1multibody_1_1_revolute_joint.html#a97faa4914fcecce95d6a17238bcd047e":[3,0,0,9,91,14],
 "classdrake_1_1multibody_1_1_revolute_joint.html#a97faa4914fcecce95d6a17238bcd047e":[5,0,0,8,90,14],
 "classdrake_1_1multibody_1_1_revolute_joint.html#a9b78e1282dbe407d7e389ea125515f69":[3,0,0,9,91,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX34 =
 "classdrake_1_1multibody_1_1_rotational_inertia.html#a47eb03d10723e3f8e2bcf1c9cc5500e0":[3,0,0,9,95,13],
 "classdrake_1_1multibody_1_1_rotational_inertia.html#a47eb03d10723e3f8e2bcf1c9cc5500e0":[5,0,0,8,94,13],
 "classdrake_1_1multibody_1_1_rotational_inertia.html#a527deca4cbc51761000630fb372b7eb1":[3,0,0,9,95,34],
-"classdrake_1_1multibody_1_1_rotational_inertia.html#a527deca4cbc51761000630fb372b7eb1":[5,0,0,8,94,34],
-"classdrake_1_1multibody_1_1_rotational_inertia.html#a55b84836d8b7e4e0ec1c3455ab0ade9c":[3,0,0,9,95,43],
-"classdrake_1_1multibody_1_1_rotational_inertia.html#a55b84836d8b7e4e0ec1c3455ab0ade9c":[5,0,0,8,94,43]
+"classdrake_1_1multibody_1_1_rotational_inertia.html#a527deca4cbc51761000630fb372b7eb1":[5,0,0,8,94,34]
 };

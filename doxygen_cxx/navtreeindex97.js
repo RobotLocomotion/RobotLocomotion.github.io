@@ -1,5 +1,7 @@
 var NAVTREEINDEX97 =
 {
+"structdrake_1_1multibody_1_1parsing_1_1_model_directive.html":[5,0,0,8,4,6],
+"structdrake_1_1multibody_1_1parsing_1_1_model_directive.html#a1795d69bef5da9e944055bb2b383a108":[3,0,0,9,5,6,3],
 "structdrake_1_1multibody_1_1parsing_1_1_model_directive.html#a1795d69bef5da9e944055bb2b383a108":[5,0,0,8,4,6,3],
 "structdrake_1_1multibody_1_1parsing_1_1_model_directive.html#a2a5d37b46d7a2fe94a06ae57bc3109a2":[3,0,0,9,5,6,7],
 "structdrake_1_1multibody_1_1parsing_1_1_model_directive.html#a2a5d37b46d7a2fe94a06ae57bc3109a2":[5,0,0,8,4,6,7],
@@ -247,7 +249,5 @@ var NAVTREEINDEX97 =
 "structdrake_1_1solvers_1_1_ipopt_solver_details.html":[5,0,0,12,27],
 "structdrake_1_1solvers_1_1_ipopt_solver_details.html#a1377097022dfdec89312e47c9ae9dfc8":[3,0,0,13,27,2],
 "structdrake_1_1solvers_1_1_ipopt_solver_details.html#a1377097022dfdec89312e47c9ae9dfc8":[5,0,0,12,27,2],
-"structdrake_1_1solvers_1_1_ipopt_solver_details.html#a50d80fc2fa1bc0a5bed2f060591aa6c5":[3,0,0,13,27,0],
-"structdrake_1_1solvers_1_1_ipopt_solver_details.html#a50d80fc2fa1bc0a5bed2f060591aa6c5":[5,0,0,12,27,0],
-"structdrake_1_1solvers_1_1_ipopt_solver_details.html#a6e27f49150e9a14580fb313cc2777e00":[3,0,0,13,27,3]
+"structdrake_1_1solvers_1_1_ipopt_solver_details.html#a50d80fc2fa1bc0a5bed2f060591aa6c5":[3,0,0,13,27,0]
 };

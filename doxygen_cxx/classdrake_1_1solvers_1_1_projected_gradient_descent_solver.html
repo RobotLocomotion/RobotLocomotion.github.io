@@ -672,6 +672,7 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Specify a solver interface to be used when solving the L2 projection onto the feasible set of the <a class="el" href="classdrake_1_1solvers_1_1_mathematical_program.html" title="MathematicalProgram stores the decision variables, the constraints and costs of an optimization probl...">MathematicalProgram</a> it's being used to solve. </p>
+<p>The pointer is aliased, not owned: the interface must remain valid for as long as any later call to <a class="el" href="#a00b55f8b4c1c4f19b45621a84deed66c" title="Like SolverInterface::Solve(), but the result is a return value instead of an output argument.">Solve()</a> might use it. Passing nullptr (the default) lets <a class="el" href="#a00b55f8b4c1c4f19b45621a84deed66c" title="Like SolverInterface::Solve(), but the result is a return value instead of an output argument.">Solve()</a> choose a solver with <a class="el" href="namespacedrake_1_1solvers.html#a5ad49ccf0a41d8b2ee1ecb197479356e" title="Choose the best solver given the formulation in the optimization program and the availability of the ...">ChooseBestSolver()</a>. The interface is not used if a projection function was set with <a class="el" href="#a99ce6a6c3e371dc36ec9d799eaabfe3b" title="Specify a custom projection function.">SetCustomProjectionFunction()</a>. </p>
 
 </div>
 </div>

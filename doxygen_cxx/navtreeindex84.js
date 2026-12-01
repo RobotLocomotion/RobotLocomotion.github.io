@@ -1,5 +1,7 @@
 var NAVTREEINDEX84 =
 {
+"lcm__image__traits_8h.html":[6,0,0,12,8,13],
+"lcm__interface__system_8h.html":[6,0,0,12,4,2],
 "lcm__log__playback__system_8h.html":[6,0,0,12,4,3],
 "lcm__messages_8h.html":[6,0,0,5,5],
 "lcm__publisher__system_8h.html":[6,0,0,12,4,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX84 =
 "namespacedrake.html#adcc62c87e81d1f0042eeb4494e6ce196":[3,0,0,159],
 "namespacedrake.html#adfbacdba0566fe8958cfafd659b4373f":[3,0,0,103],
 "namespacedrake.html#ae01e7385890593593109b453275dbeaf":[3,0,0,90],
-"namespacedrake.html#ae05268ef42cdcf5bf9eba8c8a9b28e76":[3,0,0,112],
-"namespacedrake.html#ae2b0be18a912f9cacfec6d0a0a6d873c":[3,0,0,73],
-"namespacedrake.html#ae74155a11dfcdaad0adc0349f0956148":[3,0,0,69]
+"namespacedrake.html#ae05268ef42cdcf5bf9eba8c8a9b28e76":[3,0,0,112]
 };

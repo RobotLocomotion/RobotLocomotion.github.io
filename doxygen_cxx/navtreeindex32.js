@@ -1,5 +1,7 @@
 var NAVTREEINDEX32 =
 {
+"classdrake_1_1multibody_1_1_physical_model.html#aeac673af572017abd863d759450110b7":[3,0,0,9,75,11],
+"classdrake_1_1multibody_1_1_physical_model.html#aeac673af572017abd863d759450110b7":[5,0,0,8,74,11],
 "classdrake_1_1multibody_1_1_physical_model.html#af99e858849720a1a5e4de720afd4dc8c":[3,0,0,9,75,19],
 "classdrake_1_1multibody_1_1_physical_model.html#af99e858849720a1a5e4de720afd4dc8c":[5,0,0,8,74,19],
 "classdrake_1_1multibody_1_1_physical_model.html#afb900fc8811280591b1b5e393fd3ea52":[3,0,0,9,75,28],
@@ -247,7 +249,5 @@ var NAVTREEINDEX32 =
 "classdrake_1_1multibody_1_1_position_cost.html#a0967f464d703237ef413e50ac9a5afdd":[2,1,0,14,0],
 "classdrake_1_1multibody_1_1_position_cost.html#a114f1c176f15cfb8bdf749310abe3599":[2,1,0,14,2],
 "classdrake_1_1multibody_1_1_position_cost.html#a33b780f941b1246341f5fd44a27de894":[2,1,0,14,3],
-"classdrake_1_1multibody_1_1_position_cost.html#a9cb57e16570fe6d556d5dfbf6239361c":[2,1,0,14,1],
-"classdrake_1_1multibody_1_1_position_cost.html#ac1d865d2e85918e663dfbedd884809e5":[2,1,0,14,6],
-"classdrake_1_1multibody_1_1_position_cost.html#aea30e32707f124096a67520f5a46f404":[2,1,0,14,4]
+"classdrake_1_1multibody_1_1_position_cost.html#a9cb57e16570fe6d556d5dfbf6239361c":[2,1,0,14,1]
 };

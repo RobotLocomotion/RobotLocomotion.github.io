@@ -3055,6 +3055,18 @@ associated RigidBody (Link). This is a synonym for is_link_frame().</p>
 <dd></dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.tree.Frame.is_implementation_detail">
+<span class="sig-name descname"><span class="pre">is_implementation_detail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.Frame.is_implementation_detail" title="Link to this definition"></a></dt>
+<dd><p>Returns true if the code that created this frame marked it as an
+implementation detail of the model (for example, a parser’s offset
+frame for a joint) rather than something the user authored. Consumers
+can use the flag to keep such frames out of user-facing views of the
+model. Once the frame has been added to a MultibodyTree, the value
+never changes. It is unrelated to is_ephemeral(), which marks elements
+added during Finalize().</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.Frame.is_world_frame">
 <span class="sig-name descname"><span class="pre">is_world_frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.Frame.is_world_frame" title="Link to this definition"></a></dt>
 <dd><p>Returns true if <code class="docutils literal notranslate"><span class="pre">this</span></code> is the world frame.</p>
@@ -3700,6 +3712,18 @@ associated RigidBody (Link). This is a synonym for is_link_frame().</p>
 <dd></dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.tree.Frame_-AutoDiffXd-.is_implementation_detail">
+<span class="sig-name descname"><span class="pre">is_implementation_detail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.Frame_-AutoDiffXd-.is_implementation_detail" title="Link to this definition"></a></dt>
+<dd><p>Returns true if the code that created this frame marked it as an
+implementation detail of the model (for example, a parser’s offset
+frame for a joint) rather than something the user authored. Consumers
+can use the flag to keep such frames out of user-facing views of the
+model. Once the frame has been added to a MultibodyTree, the value
+never changes. It is unrelated to is_ephemeral(), which marks elements
+added during Finalize().</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.Frame_-AutoDiffXd-.is_world_frame">
 <span class="sig-name descname"><span class="pre">is_world_frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.Frame_-AutoDiffXd-.is_world_frame" title="Link to this definition"></a></dt>
 <dd><p>Returns true if <code class="docutils literal notranslate"><span class="pre">this</span></code> is the world frame.</p>
@@ -4337,6 +4361,18 @@ associated RigidBody (Link). This is a synonym for is_link_frame().</p>
 <dt class="sig sig-object py" id="pydrake.multibody.tree.Frame_-Expression-.is_ephemeral">
 <span class="sig-name descname"><span class="pre">is_ephemeral</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.Frame_-Expression-.is_ephemeral" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.tree.Frame_-Expression-.is_implementation_detail">
+<span class="sig-name descname"><span class="pre">is_implementation_detail</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.Frame_-Expression-.is_implementation_detail" title="Link to this definition"></a></dt>
+<dd><p>Returns true if the code that created this frame marked it as an
+implementation detail of the model (for example, a parser’s offset
+frame for a joint) rather than something the user authored. Consumers
+can use the flag to keep such frames out of user-facing views of the
+model. Once the frame has been added to a MultibodyTree, the value
+never changes. It is unrelated to is_ephemeral(), which marks elements
+added during Finalize().</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.Frame_-Expression-.is_world_frame">

@@ -194,9 +194,15 @@ constraints.</p>
 <dt class="sig sig-object py">
 <span class="sig-prename descclassname"><span class="pre">pydrake.multibody.inverse_kinematics.</span></span><span class="sig-name descname"><span class="pre">AddUnitQuaternionConstraintOnPlant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">plant:</span> <span class="pre">pydrake.multibody.plant.MultibodyPlant_[AutoDiffXd],</span> <span class="pre">q_vars:</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(*)],</span> <span class="pre">prog:</span> <span class="pre">pydrake.solvers.MathematicalProgram</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">pydrake.solvers.Binding</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.solvers.html#pydrake.solvers.Constraint" title="pydrake.solvers.Constraint"><span class="pre">Constraint</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span></dt>
 <dd><p>Add unit length constraints to all the variables representing
-quaternion in <code class="docutils literal notranslate"><span class="pre">q_vars</span></code>. Namely the quaternions for floating base
-joints in <code class="docutils literal notranslate"><span class="pre">plant</span></code> will be enforced to have a unit length, and all
+quaternion in <code class="docutils literal notranslate"><span class="pre">q_vars</span></code>. Namely the quaternion of every
+QuaternionFloatingJoint in <code class="docutils literal notranslate"><span class="pre">plant</span></code>, whether the user added it or
+Finalize() did, will be enforced to have unit length, and all
 quaternion variables will be bounded to be within [-1, 1].</p>
+<p>This function takes no Context, so it cannot know whether a joint is
+locked; it adds constraints to locked quaternion-using joints as well.
+If your plant has locked joints, consider
+AddMultibodyPlantConstraints(), which accounts for them when given a
+plant Context.</p>
 <p>Additionally, if the initial guess for the quaternion variables has
 not been set (it is nan), then this method calls
 MathematicalProgram::SetInitialGuess() with [1, 0, 0, 0], to help the

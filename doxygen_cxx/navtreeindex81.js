@@ -1,5 +1,7 @@
 var NAVTREEINDEX81 =
 {
+"classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#ad20897c5c8bd47f5d4005989bead0e55":[5,0,2,27,14],
+"classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#aee364209a9c4b4b23c7cb32c9d0119b6":[3,0,2,27,2],
 "classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#aee364209a9c4b4b23c7cb32c9d0119b6":[5,0,2,27,2],
 "clp__solver_8h.html":[6,0,0,11,6],
 "codegen_8h.html":[6,0,0,1,3,3],
@@ -247,7 +249,5 @@ var NAVTREEINDEX81 =
 "drake__assertion__error_8h.html":[6,0,0,1,17],
 "drake__bool_8h.html":[6,0,0,1,18],
 "drake__copyable_8h.html":[6,0,0,1,19],
-"drake__copyable_8h.html#a3ee22789c29a46dddd6a7fd2b982731c":[6,0,0,1,19,2],
-"drake__copyable_8h.html#a8d60a299683340853a6c62040721c9a0":[6,0,0,1,19,0],
-"drake__copyable_8h.html#ae6322b9e40935343a422cbdfb41e310e":[6,0,0,1,19,1]
+"drake__copyable_8h.html#a3ee22789c29a46dddd6a7fd2b982731c":[6,0,0,1,19,2]
 };

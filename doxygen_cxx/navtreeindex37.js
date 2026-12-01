@@ -1,5 +1,7 @@
 var NAVTREEINDEX37 =
 {
+"classdrake_1_1multibody_1_1_spatial_vector.html#a7519ac8ffeab83f9f99992265b5f5db7":[5,0,0,8,104,2],
+"classdrake_1_1multibody_1_1_spatial_vector.html#a7ef3ca98bf83a4e8ee30147de1ce201d":[3,0,0,9,105,4],
 "classdrake_1_1multibody_1_1_spatial_vector.html#a7ef3ca98bf83a4e8ee30147de1ce201d":[5,0,0,8,104,4],
 "classdrake_1_1multibody_1_1_spatial_vector.html#a81a74e0c61481861e69ca9eefd26d77e":[3,0,0,9,105,9],
 "classdrake_1_1multibody_1_1_spatial_vector.html#a81a74e0c61481861e69ca9eefd26d77e":[5,0,0,8,104,9],
@@ -247,7 +249,5 @@ var NAVTREEINDEX37 =
 "classdrake_1_1multibody_1_1_uniform_gravity_field_element.html#a8555862636cf3c684394b26aac1cb69b":[3,0,0,9,115,21],
 "classdrake_1_1multibody_1_1_uniform_gravity_field_element.html#a8555862636cf3c684394b26aac1cb69b":[5,0,0,8,114,21],
 "classdrake_1_1multibody_1_1_uniform_gravity_field_element.html#a886c494032cdc0bb5c1a4e5123415cab":[3,0,0,9,115,10],
-"classdrake_1_1multibody_1_1_uniform_gravity_field_element.html#a886c494032cdc0bb5c1a4e5123415cab":[5,0,0,8,114,10],
-"classdrake_1_1multibody_1_1_uniform_gravity_field_element.html#a91675ad9d684536ed841233a6bcc173f":[3,0,0,9,115,15],
-"classdrake_1_1multibody_1_1_uniform_gravity_field_element.html#a91675ad9d684536ed841233a6bcc173f":[5,0,0,8,114,15]
+"classdrake_1_1multibody_1_1_uniform_gravity_field_element.html#a886c494032cdc0bb5c1a4e5123415cab":[5,0,0,8,114,10]
 };

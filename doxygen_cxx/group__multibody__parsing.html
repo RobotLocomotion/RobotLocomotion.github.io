@@ -163,6 +163,9 @@ Drake Model Directives Support</h1>
 <h1 class="doxsection"><a class="anchor" id="multibody_parsing_mjcf"></a>
 MJCF (Mujoco XML) Support</h1>
 <p>There is basic support for parsing MJCF (Mujoco XML) files. The files are recognized by an .xml file extension. The scope of features that are actually supported still need to be documented here, but the parser does log warnings for any unsupported MuJoCo XML elements or attributes at runtime.</p>
+<h2 class="doxsection"><a class="anchor" id="mjcf_joint_dry_friction"></a>
+Joint dry friction</h2>
+<p>The <span class="tt">//joint/@frictionloss</span> attribute sets the dry friction of a joint, with the same rules as for SDFormat; see <a class="el" href="#sdf_joint_dry_friction" title="Joint dry friction">Joint dry friction</a>. A <span class="tt">free</span> joint adds no Joint to the MultibodyPlant, so a non-zero <span class="tt">frictionloss</span> on it is ignored, and a warning reports that fact.</p>
 <h2 class="doxsection"><a class="anchor" id="mjcf_camera"></a>
 MuJoCo camera support</h2>
 <p>The MuJoCo camera element is supported (with any unsupported attributes emitting the standard parser warnings). To parse cameras, you must register a DiagramBuilder with the Parser, and the MultibodyPlant must have a registered SceneGraph. The parser will call ApplyCameraConfig() to produce a camera named "{model_instance_name}/{mjcf_camera_name}", where a default {mjcf_camera_name} of "camera{i}" for the ith camera (starting from 0) will be provided if no name is specified in the xml. Note that calling <span class="tt">MultibodyPlant::RenameModelInstance</span> after parsing will not update the camera name.</p>
@@ -233,6 +236,10 @@ SDFormat Support</h1>
 <p>Drake supports SDFormat files following the specification at <a href="http://sdformat.org/spec">http://sdformat.org/spec</a>. As of this writing, the supported spec version is 1.9, but check also the Drake release notes for current status.</p>
 <p>For Drake extensions to SDFormat files, see <a class="el" href="#multibody_parsing_drake_extensions" title="Drake Extensions">Drake Extensions</a>.</p>
 <p>Drake's parser does not implement all of the features of SDFormat. In the future, we intend to update this documentation to itemize what isn't supported.</p>
+<h2 class="doxsection"><a class="anchor" id="sdf_joint_dry_friction"></a>
+Joint dry friction</h2>
+<p>The <span class="tt">//joint/axis/dynamics/friction</span> element sets the dry friction of a joint with one degree of freedom, see <a class="el" href="classdrake_1_1multibody_1_1_joint.html#a5a0693a07f7a778f47835b77ca33e0b5" title="Returns the default dry friction bound of this joint.">drake::multibody::Joint::default_dry_friction()</a>. For a joint with more than one degree of freedom, or in a continuous MultibodyPlant model, a non-zero value is ignored, and a warning reports that fact. Fixed joints don't read joint dynamics, so their friction is not parsed. A negative, infinite or NaN value is an error, whether or not the value would be used. A MultibodyPlant with any non-zero joint dry friction does not support scalar conversion to <a class="el" href="classdrake_1_1symbolic_1_1_expression.html" title="Represents a symbolic form of an expression.">symbolic::Expression</a>.</p>
+<p>The URDF attribute <span class="tt">/robot/joint/dynamics/@friction</span> and the MJCF attribute <span class="tt">//joint/@frictionloss</span> get the same treatment.</p>
 <h2 class="doxsection"><a class="anchor" id="model_composition"></a>
 SDFormat model composition</h2>
 <p>Drake's SDFormat parsing supports composing multiple models into a single model, via lexical nesting and file inclusion. The file inclusion feature supports both SDFormat files and URDF files. Note that included URDF files pass through the Drake URDF parser, with all of its extensions and limitations.</p>
@@ -280,6 +287,9 @@ Deformable link requirements</h2>
 URDF Support</h1>
 <p>Drake supports URDF files as described here: <a href="http://wiki.ros.org/urdf/XML">http://wiki.ros.org/urdf/XML</a>.</p>
 <p>For Drake extensions to URDF format files, see <a class="el" href="#multibody_parsing_drake_extensions" title="Drake Extensions">Drake Extensions</a>.</p>
+<h2 class="doxsection"><a class="anchor" id="urdf_joint_dry_friction"></a>
+Joint dry friction</h2>
+<p>The <span class="tt">/robot/joint/dynamics/@friction</span> attribute sets the dry friction of a joint, with the same rules as for SDFormat; see <a class="el" href="#sdf_joint_dry_friction" title="Joint dry friction">Joint dry friction</a>.</p>
 <h2 class="doxsection"><a class="anchor" id="multibody_parsing_urdf_unsupported"></a>
 URDF not supported by Drake</h2>
 <p>Drake's parser does not implement all of the features of URDF. Here is a list of known URDF features that Drake does not use. For each, the parser applies one of several treatments:</p>

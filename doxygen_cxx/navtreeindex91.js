@@ -1,5 +1,7 @@
 var NAVTREEINDEX91 =
 {
+"sap__pd__controller__constraint_8h.html":[6,0,0,8,2,1,16],
+"sap__solver_8h.html":[6,0,0,8,2,1,17],
 "sap__solver__results_8h.html":[6,0,0,8,2,1,18],
 "sap__tendon__constraint_8h.html":[6,0,0,8,2,1,19],
 "sap__weld__constraint_8h.html":[6,0,0,8,2,1,20],
@@ -247,7 +249,5 @@ var NAVTREEINDEX91 =
 "structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#ae0c57b94ab902583cca99ddbb8438e41":[5,0,0,2,1,2,4],
 "structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#af07dfcb34968cb33074bae14513b2dbc":[3,0,0,3,1,2,2],
 "structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#af07dfcb34968cb33074bae14513b2dbc":[5,0,0,2,1,2,2],
-"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_params_indices.html":[3,0,0,3,1,5],
-"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_params_indices.html":[5,0,0,2,1,5],
-"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_params_indices.html#a79ee1493d9f5d641b2aa17c28020480b":[3,0,0,3,1,5,0]
+"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_params_indices.html":[3,0,0,3,1,5]
 };

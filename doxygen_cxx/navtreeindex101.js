@@ -1,5 +1,7 @@
 var NAVTREEINDEX101 =
 {
+"structdrake_1_1visualization_1_1_visualization_config.html#a5d44e8cac1128d4f529473b3cd0526cf":[5,0,0,16,5,4],
+"structdrake_1_1visualization_1_1_visualization_config.html#a6cc253079efa6db9739c1cea2ded8862":[3,0,0,17,5,5],
 "structdrake_1_1visualization_1_1_visualization_config.html#a6cc253079efa6db9739c1cea2ded8862":[5,0,0,16,5,5],
 "structdrake_1_1visualization_1_1_visualization_config.html#a7c5955d58750f444fbad0c39fb6f7672":[3,0,0,17,5,1],
 "structdrake_1_1visualization_1_1_visualization_config.html#a7c5955d58750f444fbad0c39fb6f7672":[5,0,0,16,5,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX101 =
 "symbolic_2polynomial_8h.html":[6,0,0,1,3,11],
 "symbolic_2polynomial_8h.html#a14031f45c6c7d6bfde87bb3455963fc3":[6,0,0,1,3,11,4],
 "symbolic__vector__system_8h.html":[6,0,0,12,6,27],
-"system_8h.html":[6,0,0,12,3,39],
-"system__base_8h.html":[6,0,0,12,3,40],
-"system__compatibility__doxygen_8h.html":[6,0,0,12,3,41]
+"system_8h.html":[6,0,0,12,3,39]
 };

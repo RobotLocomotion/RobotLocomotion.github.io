@@ -1,5 +1,7 @@
 var NAVTREEINDEX33 =
 {
+"classdrake_1_1multibody_1_1_position_cost.html#ac1d865d2e85918e663dfbedd884809e5":[2,1,0,14,6],
+"classdrake_1_1multibody_1_1_position_cost.html#aea30e32707f124096a67520f5a46f404":[2,1,0,14,4],
 "classdrake_1_1multibody_1_1_position_cost.html#afc7f9ea1a8a282290694075910d3f4a8":[2,1,0,14,5],
 "classdrake_1_1multibody_1_1_prismatic_joint.html":[3,0,0,9,84],
 "classdrake_1_1multibody_1_1_prismatic_joint.html":[5,0,0,8,83],
@@ -247,7 +249,5 @@ var NAVTREEINDEX33 =
 "classdrake_1_1multibody_1_1_revolute_joint.html#a87889df2dbbcb278013f813d9a0cf452":[3,0,0,9,91,1],
 "classdrake_1_1multibody_1_1_revolute_joint.html#a87889df2dbbcb278013f813d9a0cf452":[5,0,0,8,90,1],
 "classdrake_1_1multibody_1_1_revolute_joint.html#a8b478045a83748247b235b28fb9c9aa0":[3,0,0,9,91,15],
-"classdrake_1_1multibody_1_1_revolute_joint.html#a8b478045a83748247b235b28fb9c9aa0":[5,0,0,8,90,15],
-"classdrake_1_1multibody_1_1_revolute_joint.html#a936f0cb40a9ca8bc8ca249bd88b66f2d":[3,0,0,9,91,5],
-"classdrake_1_1multibody_1_1_revolute_joint.html#a936f0cb40a9ca8bc8ca249bd88b66f2d":[5,0,0,8,90,5]
+"classdrake_1_1multibody_1_1_revolute_joint.html#a8b478045a83748247b235b28fb9c9aa0":[5,0,0,8,90,15]
 };
