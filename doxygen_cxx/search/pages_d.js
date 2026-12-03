@@ -14,7 +14,8 @@ var searchData=
   ['on_20communicating_20errors_11',['Notes on Communicating Errors',['../group__render__engine__gltf__client__server__api.html#notes-on-communicating-errors',1,'']]],
   ['on_20gltf_20camera_20specification_12',['Notes on glTF Camera Specification',['../group__render__engine__gltf__client__server__api.html#notes-on-gltf-camera-specification',1,'']]],
   ['on_20rendering_20label_20images_13',['Notes on Rendering Label Images',['../group__render__engine__gltf__client__server__api.html#notes-on-rendering-label-images',1,'']]],
-  ['outputs_14',['Outputs',['../classdrake_1_1geometry_1_1_scene_graph.html#geom_sys_outputs',1,'']]],
-  ['overview_15',['Overview',['../group__render__engine__gltf__client__server__api.html#overview',1,'']]],
-  ['own_20server_16',['Developing your own Server',['../group__render__engine__gltf__client__server__api.html#developing-your-own-server',1,'']]]
+  ['optional_20link_20inertial_20properties_14',['Optional link inertial properties',['../group__multibody__parsing.html#urdf_optional_inertial',1,'']]],
+  ['outputs_15',['Outputs',['../classdrake_1_1geometry_1_1_scene_graph.html#geom_sys_outputs',1,'']]],
+  ['overview_16',['Overview',['../group__render__engine__gltf__client__server__api.html#overview',1,'']]],
+  ['own_20server_17',['Developing your own Server',['../group__render__engine__gltf__client__server__api.html#developing-your-own-server',1,'']]]
 ];

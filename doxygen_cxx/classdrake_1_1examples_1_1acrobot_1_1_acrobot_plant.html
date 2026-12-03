@@ -501,8 +501,10 @@ Public Member Functions</h2></td></tr>
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a9b72d1f2649a1abd69d26fa758216e07" id="r_a9b72d1f2649a1abd69d26fa758216e07"><td class="memItemLeft">static const <a class="el" href="classdrake_1_1examples_1_1acrobot_1_1_acrobot_state.html">AcrobotState</a>&lt; T &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9b72d1f2649a1abd69d26fa758216e07">get_state</a> (const <a class="el" href="classdrake_1_1systems_1_1_continuous_state.html">systems::ContinuousState</a>&lt; T &gt; &amp;cstate)</td></tr>
 <tr class="memitem:a5b706833e021fc158837f4d4e028a807" id="r_a5b706833e021fc158837f4d4e028a807"><td class="memItemLeft">static const <a class="el" href="classdrake_1_1examples_1_1acrobot_1_1_acrobot_state.html">AcrobotState</a>&lt; T &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a5b706833e021fc158837f4d4e028a807">get_state</a> (const <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; &amp;context)</td></tr>
+<tr class="memdesc:a5b706833e021fc158837f4d4e028a807"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the plant's state, as stored in the context.  <br /></td></tr>
 <tr class="memitem:a1e976abc80531f28b6ce780266a137f4" id="r_a1e976abc80531f28b6ce780266a137f4"><td class="memItemLeft">static <a class="el" href="classdrake_1_1examples_1_1acrobot_1_1_acrobot_state.html">AcrobotState</a>&lt; T &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a1e976abc80531f28b6ce780266a137f4">get_mutable_state</a> (<a class="el" href="classdrake_1_1systems_1_1_continuous_state.html">systems::ContinuousState</a>&lt; T &gt; *cstate)</td></tr>
 <tr class="memitem:a7e22a642dc688eb3e0eb1ceabfb135db" id="r_a7e22a642dc688eb3e0eb1ceabfb135db"><td class="memItemLeft">static <a class="el" href="classdrake_1_1examples_1_1acrobot_1_1_acrobot_state.html">AcrobotState</a>&lt; T &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7e22a642dc688eb3e0eb1ceabfb135db">get_mutable_state</a> (<a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; *context)</td></tr>
+<tr class="memdesc:a7e22a642dc688eb3e0eb1ceabfb135db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the plant's mutable state, as stored in the context.  <br /></td></tr>
 <tr class="memitem:a619dc4f1c01b7bae6019aefd5d0d7eca" id="r_a619dc4f1c01b7bae6019aefd5d0d7eca"><td class="memTemplParams" colspan="2">template&lt;template&lt; typename &gt; class S = ::drake::systems::System&gt; </td></tr>
 <tr class="memitem:a619dc4f1c01b7bae6019aefd5d0d7eca template"><td class="memItemLeft">static std::unique_ptr&lt; S&lt; T &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="classdrake_1_1systems_1_1_system.html#a619dc4f1c01b7bae6019aefd5d0d7eca">Clone</a> (const S&lt; T &gt; &amp;from)</td></tr>
 <tr class="memdesc:a619dc4f1c01b7bae6019aefd5d0d7eca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a deep copy of this system.  <br /></td></tr>
@@ -1085,6 +1087,9 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
+<p>Returns the plant's mutable state, as stored in the context. </p>
+<p>This invalidates the context's cached values that depend on the state, so call it immediately before writing. </p>
+
 </div>
 </div>
 <a id="a1e976abc80531f28b6ce780266a137f4" name="a1e976abc80531f28b6ce780266a137f4"></a>
@@ -1157,6 +1162,9 @@ template&lt;typename T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Returns the plant's state, as stored in the context. </p>
+<p>The result is a live reference for reading: it reflects later changes to the context's state. To write the state, call <a class="el" href="#a1e976abc80531f28b6ce780266a137f4">get_mutable_state()</a> immediately before writing, so that the context invalidates any cached values (e.g., energies) that depend on the state. Writing through this reference skips that invalidation, and cached values can go stale. </p>
 
 </div>
 </div>

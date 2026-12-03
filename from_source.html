@@ -349,10 +349,13 @@ incompatible option values will result in an error.</li>
   <li><code class="language-plaintext highlighter-rouge">DRAKE_INSTALL_JAVA</code> (default <code class="language-plaintext highlighter-rouge">ON</code>). When <code class="language-plaintext highlighter-rouge">OFF</code>, does not install Java-based
 tools (currently only the Java lcmtypes). Setting to <code class="language-plaintext highlighter-rouge">OFF</code> might be helpful to
 avoid depending on a JDK during the build.</li>
-  <li><code class="language-plaintext highlighter-rouge">DRAKE_INSTALL_PYTHON</code> (default <code class="language-plaintext highlighter-rouge">ON</code>). When <code class="language-plaintext highlighter-rouge">OFF</code>, does not install
-Python-based tools (<code class="language-plaintext highlighter-rouge">pydrake</code>, <code class="language-plaintext highlighter-rouge">pybind11</code> headers, tutorials, and Python
-lcmtypes). Setting to <code class="language-plaintext highlighter-rouge">OFF</code> might be helpful to avoid spending time compiling
-code that’s not needed.
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">DRAKE_INSTALL_PYTHON</code> (default <code class="language-plaintext highlighter-rouge">ON</code>). When <code class="language-plaintext highlighter-rouge">OFF</code>, does not install
+Python-based tools (<code class="language-plaintext highlighter-rouge">pydrake</code>, tutorials, Python lcmtypes, and the <code class="language-plaintext highlighter-rouge">pybind11</code>
+headers when <code class="language-plaintext highlighter-rouge">pybind11</code> is the binder). Setting to <code class="language-plaintext highlighter-rouge">OFF</code> might be helpful to
+avoid spending time compiling code that’s not needed.
+<!-- TODO(#21572): drop the pybind11 headers mention after its removal --></p>
+
     <ul>
       <li>Note that regardless of the <code class="language-plaintext highlighter-rouge">DRAKE_INSTALL_PYTHON</code> option, a working Python
 interpreter is still required to build Drake.</li>
@@ -446,8 +449,8 @@ runtime.</li>
 OpenMP-based parallelization. See documentation of
 <a href="/doxygen_cxx/group__environment__variables.html">Environment Variables</a>
 for how to control the level of parallelism at runtime.</li>
-  <li><code class="language-plaintext highlighter-rouge">DRAKE_PYTHON_BINDER</code> (default <code class="language-plaintext highlighter-rouge">pybind11</code>). Can be set to either <code class="language-plaintext highlighter-rouge">pybind11</code>
-or <code class="language-plaintext highlighter-rouge">nanobind</code> to choose which binding library to use when compiling <code class="language-plaintext highlighter-rouge">pydrake</code>
+  <li><code class="language-plaintext highlighter-rouge">DRAKE_PYTHON_BINDER</code> (default <code class="language-plaintext highlighter-rouge">nanobind</code>). Can be set to either <code class="language-plaintext highlighter-rouge">nanobind</code>
+or <code class="language-plaintext highlighter-rouge">pybind11</code> to choose which binding library to use when compiling <code class="language-plaintext highlighter-rouge">pydrake</code>
 bindings.
     <ul>
       <li>Drake’s default will change to <code class="language-plaintext highlighter-rouge">nanobind</code> around 2026-12-01.</li>

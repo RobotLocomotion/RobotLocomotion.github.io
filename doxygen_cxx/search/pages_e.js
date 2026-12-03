@@ -10,9 +10,10 @@ var searchData=
   ['point_20contact_7',['Compliant Point Contact',['../group__compliant__contact.html#compliant_point_contact',1,'']]],
   ['practice_8',['Hydroelastic Contact in practice',['../group__compliant__contact.html#hydro_practice',1,'']]],
   ['process_20wide_20maximum_20parallelism_9',['Configuring the process-wide maximum parallelism',['../classdrake_1_1_parallelism.html#DRAKE_NUM_THREADS',1,'']]],
-  ['properties_20for_20hydroelastic_20contact_10',['Properties for hydroelastic contact',['../group__hydroelastic__user__guide.html#hug_properties',1,'']]],
-  ['properties_20in_20code_11',['Assigning hydroelastic properties in code',['../group__hydroelastic__user__guide.html#hug_code_properties',1,'']]],
-  ['properties_20in_20file_20specifications_12',['Assigning hydroelastic properties in file specifications',['../group__hydroelastic__user__guide.html#hug_file_specs',1,'']]],
-  ['properties_20to_20geometries_13',['Assigning hydroelastic properties to geometries',['../group__hydroelastic__user__guide.html#hug_geometry_properties',1,'']]],
-  ['provoke_20a_20warning_14',['Tags that provoke a warning',['../group__multibody__parsing.html#urdf_ignored_warning',1,'']]]
+  ['properties_10',['Optional link inertial properties',['../group__multibody__parsing.html#urdf_optional_inertial',1,'']]],
+  ['properties_20for_20hydroelastic_20contact_11',['Properties for hydroelastic contact',['../group__hydroelastic__user__guide.html#hug_properties',1,'']]],
+  ['properties_20in_20code_12',['Assigning hydroelastic properties in code',['../group__hydroelastic__user__guide.html#hug_code_properties',1,'']]],
+  ['properties_20in_20file_20specifications_13',['Assigning hydroelastic properties in file specifications',['../group__hydroelastic__user__guide.html#hug_file_specs',1,'']]],
+  ['properties_20to_20geometries_14',['Assigning hydroelastic properties to geometries',['../group__hydroelastic__user__guide.html#hug_geometry_properties',1,'']]],
+  ['provoke_20a_20warning_15',['Tags that provoke a warning',['../group__multibody__parsing.html#urdf_ignored_warning',1,'']]]
 ];

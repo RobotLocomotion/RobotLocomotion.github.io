@@ -11,10 +11,11 @@ var searchData=
   ['in_20practice_8',['Hydroelastic Contact in practice',['../group__compliant__contact.html#hydro_practice',1,'']]],
   ['in_20robotics_9',['Compliance in Robotics',['../group__drake__contacts.html#compliance_in_robotics',1,'']]],
   ['in_20your_20simulation_10',['Enabling Hydroelastic contact in your simulation',['../group__hydroelastic__user__guide.html#hug_enabling',1,'']]],
-  ['inputs_11',['Inputs',['../classdrake_1_1geometry_1_1_scene_graph.html#geom_sys_inputs',1,'']]],
-  ['instabilities_12',['Discrete Contact Instabilities',['../group__hydro__margin.html#discrete_contact_instabilities',1,'']]],
-  ['integrator_20selection_13',['Integrator selection',['../group__integrators.html#integrator-selection',1,'']]],
-  ['integrator_20settings_14',['Integrator settings',['../group__integrators.html#settings',1,'']]],
-  ['interpolation_15',['Dense sampling (interpolation)',['../group__integrators.html#dense-sampling',1,'']]],
-  ['introduction_16',['Introduction',['../group__hydroelastic__user__guide.html#hug_introduction',1,'']]]
+  ['inertial_20properties_11',['Optional link inertial properties',['../group__multibody__parsing.html#urdf_optional_inertial',1,'']]],
+  ['inputs_12',['Inputs',['../classdrake_1_1geometry_1_1_scene_graph.html#geom_sys_inputs',1,'']]],
+  ['instabilities_13',['Discrete Contact Instabilities',['../group__hydro__margin.html#discrete_contact_instabilities',1,'']]],
+  ['integrator_20selection_14',['Integrator selection',['../group__integrators.html#integrator-selection',1,'']]],
+  ['integrator_20settings_15',['Integrator settings',['../group__integrators.html#settings',1,'']]],
+  ['interpolation_16',['Dense sampling (interpolation)',['../group__integrators.html#dense-sampling',1,'']]],
+  ['introduction_17',['Introduction',['../group__hydroelastic__user__guide.html#hug_introduction',1,'']]]
 ];

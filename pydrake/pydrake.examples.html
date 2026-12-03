@@ -483,7 +483,10 @@ Parameters in the Context (see acrobot_params.h).</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.examples.AcrobotPlant.get_mutable_state">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_mutable_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.systems.framework.html#pydrake.systems.framework.Context" title="pydrake.systems.framework.Context"><span class="pre">pydrake.systems.framework.Context</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pydrake.examples.AcrobotState" title="pydrake.examples.AcrobotState"><span class="pre">pydrake.examples.AcrobotState</span></a></span></span><a class="headerlink" href="#pydrake.examples.AcrobotPlant.get_mutable_state" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Returns the plant’s mutable state, as stored in the context. This
+invalidates the context’s cached values that depend on the state, so
+call it immediately before writing.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.examples.AcrobotPlant.get_parameters">
@@ -493,7 +496,13 @@ Parameters in the Context (see acrobot_params.h).</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.examples.AcrobotPlant.get_state">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.systems.framework.html#pydrake.systems.framework.Context" title="pydrake.systems.framework.Context"><span class="pre">pydrake.systems.framework.Context</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pydrake.examples.AcrobotState" title="pydrake.examples.AcrobotState"><span class="pre">pydrake.examples.AcrobotState</span></a></span></span><a class="headerlink" href="#pydrake.examples.AcrobotPlant.get_state" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Returns the plant’s state, as stored in the context. The result is a
+live reference for reading: it reflects later changes to the context’s
+state. To write the state, call get_mutable_state() immediately before
+writing, so that the context invalidates any cached values (e.g.,
+energies) that depend on the state. Writing through this reference
+skips that invalidation, and cached values can go stale.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.examples.AcrobotPlant.MassMatrix">
@@ -1187,7 +1196,10 @@ to be zero.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.examples.PendulumPlant.get_mutable_state">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_mutable_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.systems.framework.html#pydrake.systems.framework.Context" title="pydrake.systems.framework.Context"><span class="pre">pydrake.systems.framework.Context</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pydrake.examples.PendulumState" title="pydrake.examples.PendulumState"><span class="pre">pydrake.examples.PendulumState</span></a></span></span><a class="headerlink" href="#pydrake.examples.PendulumPlant.get_mutable_state" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Returns the plant’s mutable state, as stored in the context. This
+invalidates the context’s cached values that depend on the state, so
+call it immediately before writing.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.examples.PendulumPlant.get_parameters">
@@ -1197,7 +1209,13 @@ to be zero.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.examples.PendulumPlant.get_state">
 <em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.systems.framework.html#pydrake.systems.framework.Context" title="pydrake.systems.framework.Context"><span class="pre">pydrake.systems.framework.Context</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pydrake.examples.PendulumState" title="pydrake.examples.PendulumState"><span class="pre">pydrake.examples.PendulumState</span></a></span></span><a class="headerlink" href="#pydrake.examples.PendulumPlant.get_state" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Returns the plant’s state, as stored in the context. The result is a
+live reference for reading: it reflects later changes to the context’s
+state. To write the state, call get_mutable_state() immediately before
+writing, so that the context invalidates any cached values (e.g.,
+energies) that depend on the state. Writing through this reference
+skips that invalidation, and cached values can go stale.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.examples.PendulumPlant.get_state_output_port">

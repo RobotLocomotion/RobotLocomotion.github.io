@@ -290,6 +290,10 @@ URDF Support</h1>
 <h2 class="doxsection"><a class="anchor" id="urdf_joint_dry_friction"></a>
 Joint dry friction</h2>
 <p>The <span class="tt">/robot/joint/dynamics/@friction</span> attribute sets the dry friction of a joint, with the same rules as for SDFormat; see <a class="el" href="#sdf_joint_dry_friction" title="Joint dry friction">Joint dry friction</a>.</p>
+<h2 class="doxsection"><a class="anchor" id="urdf_optional_inertial"></a>
+Optional link inertial properties</h2>
+<p>The ROS URDF documentation lists <span class="tt">/robot/link/inertial</span> as optional, with zero mass and zero inertia when it is omitted. The upstream <span class="tt">urdfdom</span> parser also requires the <span class="tt">mass</span> and <span class="tt">inertia</span> elements whenever <span class="tt">inertial</span> is present. Drake allows either of them to be omitted, without a warning. A missing <span class="tt">mass</span> element means zero mass, and a missing <span class="tt">inertia</span> element means zero rotational inertia about the center of mass. (A missing <span class="tt">origin</span> element means the identity transform, as usual.)</p>
+<p>Zero mass combined with a non-zero inertia is not physically valid. Drake warns and substitutes plausible mass properties: a solid sphere of 1 kg with the density of water, centered at the <span class="tt">origin</span>. With strict parsing, the warning is an error.</p>
 <h2 class="doxsection"><a class="anchor" id="multibody_parsing_urdf_unsupported"></a>
 URDF not supported by Drake</h2>
 <p>Drake's parser does not implement all of the features of URDF. Here is a list of known URDF features that Drake does not use. For each, the parser applies one of several treatments:</p>
