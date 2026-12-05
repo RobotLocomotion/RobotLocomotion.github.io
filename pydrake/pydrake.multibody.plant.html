@@ -6828,19 +6828,10 @@ position (in this case, not adding would lead to ambiguity).</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">GetPositions(self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context)</span> <span class="pre">-&gt;</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(*),</span> <span class="pre">order='C']</span></code></p></li>
 </ol>
-<p>Returns a const vector reference to the vector of generalized
-positions q in a given Context.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This method returns a reference to existing data, exhibits
-constant i.e., O(1) time complexity, and runs very quickly.</p>
-</div>
+<p>Returns a copy of the vector of generalized positions q in a given Context. Changing the result does not change the Context; use SetPositions() to do that.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if context does not correspond to the Context for</strong> – </p></li>
-<li><p><strong>a multibody model.</strong> – </p></li>
-</ul>
+<dd class="field-odd"><p><strong>RuntimeError if context does not correspond to the Context for a multibody model.</strong> – </p>
 </dd>
 </dl>
 <ol class="arabic simple" start="2">
@@ -6873,19 +6864,10 @@ model instance in a given Context.</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">GetPositionsAndVelocities(self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context)</span> <span class="pre">-&gt;</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(*),</span> <span class="pre">order='C']</span></code></p></li>
 </ol>
-<p>Returns a const vector reference <code class="docutils literal notranslate"><span class="pre">[q;</span> <span class="pre">v]</span></code> to the generalized
-positions q and generalized velocities v in a given Context.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This method returns a reference to existing data, exhibits
-constant i.e., O(1) time complexity, and runs very quickly.</p>
-</div>
+<p>Returns a copy of the vector [q; v] of generalized positions and velocities in a given Context. Changing the result does not change the Context; use SetPositionsAndVelocities() to do that.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if context does not correspond to the Context for</strong> – </p></li>
-<li><p><strong>a multibody model.</strong> – </p></li>
-</ul>
+<dd class="field-odd"><p><strong>RuntimeError if context does not correspond to the Context for a multibody model.</strong> – </p>
 </dd>
 </dl>
 <ol class="arabic simple" start="2">
@@ -7067,19 +7049,10 @@ HasUniqueFloatingBaseBody() to check first.</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">GetVelocities(self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context)</span> <span class="pre">-&gt;</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(*),</span> <span class="pre">order='C']</span></code></p></li>
 </ol>
-<p>Returns a const vector reference to the generalized velocities v in a
-given Context.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This method returns a reference to existing data, exhibits
-constant i.e., O(1) time complexity, and runs very quickly.</p>
-</div>
+<p>Returns a copy of the vector of generalized velocities v in a given Context. Changing the result does not change the Context; use SetVelocities() to do that.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if context does not correspond to the Context for</strong> – </p></li>
-<li><p><strong>a multibody model.</strong> – </p></li>
-</ul>
+<dd class="field-odd"><p><strong>RuntimeError if context does not correspond to the Context for a multibody model.</strong> – </p>
 </dd>
 </dl>
 <ol class="arabic simple" start="2">
@@ -13246,19 +13219,10 @@ position (in this case, not adding would lead to ambiguity).</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">GetPositions(self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context_[AutoDiffXd])</span> <span class="pre">-&gt;</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(*)]</span></code></p></li>
 </ol>
-<p>Returns a const vector reference to the vector of generalized
-positions q in a given Context.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This method returns a reference to existing data, exhibits
-constant i.e., O(1) time complexity, and runs very quickly.</p>
-</div>
+<p>Returns a copy of the vector of generalized positions q in a given Context. Changing the result does not change the Context; use SetPositions() to do that.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if context does not correspond to the Context for</strong> – </p></li>
-<li><p><strong>a multibody model.</strong> – </p></li>
-</ul>
+<dd class="field-odd"><p><strong>RuntimeError if context does not correspond to the Context for a multibody model.</strong> – </p>
 </dd>
 </dl>
 <ol class="arabic simple" start="2">
@@ -13291,19 +13255,10 @@ model instance in a given Context.</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">GetPositionsAndVelocities(self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context_[AutoDiffXd])</span> <span class="pre">-&gt;</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(*)]</span></code></p></li>
 </ol>
-<p>Returns a const vector reference <code class="docutils literal notranslate"><span class="pre">[q;</span> <span class="pre">v]</span></code> to the generalized
-positions q and generalized velocities v in a given Context.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This method returns a reference to existing data, exhibits
-constant i.e., O(1) time complexity, and runs very quickly.</p>
-</div>
+<p>Returns a copy of the vector [q; v] of generalized positions and velocities in a given Context. Changing the result does not change the Context; use SetPositionsAndVelocities() to do that.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if context does not correspond to the Context for</strong> – </p></li>
-<li><p><strong>a multibody model.</strong> – </p></li>
-</ul>
+<dd class="field-odd"><p><strong>RuntimeError if context does not correspond to the Context for a multibody model.</strong> – </p>
 </dd>
 </dl>
 <ol class="arabic simple" start="2">
@@ -13485,19 +13440,10 @@ HasUniqueFloatingBaseBody() to check first.</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">GetVelocities(self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context_[AutoDiffXd])</span> <span class="pre">-&gt;</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(*)]</span></code></p></li>
 </ol>
-<p>Returns a const vector reference to the generalized velocities v in a
-given Context.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This method returns a reference to existing data, exhibits
-constant i.e., O(1) time complexity, and runs very quickly.</p>
-</div>
+<p>Returns a copy of the vector of generalized velocities v in a given Context. Changing the result does not change the Context; use SetVelocities() to do that.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if context does not correspond to the Context for</strong> – </p></li>
-<li><p><strong>a multibody model.</strong> – </p></li>
-</ul>
+<dd class="field-odd"><p><strong>RuntimeError if context does not correspond to the Context for a multibody model.</strong> – </p>
 </dd>
 </dl>
 <ol class="arabic simple" start="2">
@@ -19571,19 +19517,10 @@ position (in this case, not adding would lead to ambiguity).</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">GetPositions(self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context_[Expression])</span> <span class="pre">-&gt;</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(*)]</span></code></p></li>
 </ol>
-<p>Returns a const vector reference to the vector of generalized
-positions q in a given Context.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This method returns a reference to existing data, exhibits
-constant i.e., O(1) time complexity, and runs very quickly.</p>
-</div>
+<p>Returns a copy of the vector of generalized positions q in a given Context. Changing the result does not change the Context; use SetPositions() to do that.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if context does not correspond to the Context for</strong> – </p></li>
-<li><p><strong>a multibody model.</strong> – </p></li>
-</ul>
+<dd class="field-odd"><p><strong>RuntimeError if context does not correspond to the Context for a multibody model.</strong> – </p>
 </dd>
 </dl>
 <ol class="arabic simple" start="2">
@@ -19616,19 +19553,10 @@ model instance in a given Context.</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">GetPositionsAndVelocities(self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context_[Expression])</span> <span class="pre">-&gt;</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(*)]</span></code></p></li>
 </ol>
-<p>Returns a const vector reference <code class="docutils literal notranslate"><span class="pre">[q;</span> <span class="pre">v]</span></code> to the generalized
-positions q and generalized velocities v in a given Context.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This method returns a reference to existing data, exhibits
-constant i.e., O(1) time complexity, and runs very quickly.</p>
-</div>
+<p>Returns a copy of the vector [q; v] of generalized positions and velocities in a given Context. Changing the result does not change the Context; use SetPositionsAndVelocities() to do that.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if context does not correspond to the Context for</strong> – </p></li>
-<li><p><strong>a multibody model.</strong> – </p></li>
-</ul>
+<dd class="field-odd"><p><strong>RuntimeError if context does not correspond to the Context for a multibody model.</strong> – </p>
 </dd>
 </dl>
 <ol class="arabic simple" start="2">
@@ -19810,19 +19738,10 @@ HasUniqueFloatingBaseBody() to check first.</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">GetVelocities(self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context_[Expression])</span> <span class="pre">-&gt;</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(*)]</span></code></p></li>
 </ol>
-<p>Returns a const vector reference to the generalized velocities v in a
-given Context.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This method returns a reference to existing data, exhibits
-constant i.e., O(1) time complexity, and runs very quickly.</p>
-</div>
+<p>Returns a copy of the vector of generalized velocities v in a given Context. Changing the result does not change the Context; use SetVelocities() to do that.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if context does not correspond to the Context for</strong> – </p></li>
-<li><p><strong>a multibody model.</strong> – </p></li>
-</ul>
+<dd class="field-odd"><p><strong>RuntimeError if context does not correspond to the Context for a multibody model.</strong> – </p>
 </dd>
 </dl>
 <ol class="arabic simple" start="2">
