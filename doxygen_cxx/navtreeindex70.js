@@ -1,5 +1,13 @@
 var NAVTREEINDEX70 =
 {
+"classdrake_1_1systems_1_1_sparse_matrix_gain.html#a27aacc26580cddc616b858f6155fdefe":[2,2,2,27,5],
+"classdrake_1_1systems_1_1_sparse_matrix_gain.html#a49d868f9f25debef7cf59fc07bc0bb01":[2,2,2,27,6],
+"classdrake_1_1systems_1_1_sparse_matrix_gain.html#a63a0d9356eb588c3d90c1b2bc5395404":[2,2,2,27,4],
+"classdrake_1_1systems_1_1_sparse_matrix_gain.html#a669ff5b4ab11db447db828a6d6016bc8":[2,2,2,27,0],
+"classdrake_1_1systems_1_1_sparse_matrix_gain.html#a79487faa58e91d9653d391b29235b317":[2,2,2,27,3],
+"classdrake_1_1systems_1_1_sparse_matrix_gain.html#a9c87795144de820ff0a287b992b91a24":[2,2,2,27,7],
+"classdrake_1_1systems_1_1_sparse_matrix_gain.html#aa4f83604aec9017672b84425f78e50b4":[2,2,2,27,8],
+"classdrake_1_1systems_1_1_sparse_matrix_gain.html#af2a5a7bd7e8befc3fd72710511bf3d83":[2,2,2,27,1],
 "classdrake_1_1systems_1_1_state.html":[3,0,0,15,98],
 "classdrake_1_1systems_1_1_state.html":[5,0,0,14,98],
 "classdrake_1_1systems_1_1_state.html#a09114632db7efca33feb845fa2910ffc":[3,0,0,15,98,7],
@@ -241,13 +249,5 @@ var NAVTREEINDEX70 =
 "classdrake_1_1systems_1_1_system.html#a15b6e794826488cdb01ef10a2b21a5dd":[5,0,0,14,105,76],
 "classdrake_1_1systems_1_1_system.html#a1612bbeeab77dfe57f08df56b7869a68":[3,0,0,15,105,58],
 "classdrake_1_1systems_1_1_system.html#a1612bbeeab77dfe57f08df56b7869a68":[5,0,0,14,105,58],
-"classdrake_1_1systems_1_1_system.html#a164afe3c1db737b93696b8808bb2c942":[3,0,0,15,105,34],
-"classdrake_1_1systems_1_1_system.html#a164afe3c1db737b93696b8808bb2c942":[5,0,0,14,105,34],
-"classdrake_1_1systems_1_1_system.html#a191b7cb5dcbfee51a62fa042ec14561f":[3,0,0,15,105,124],
-"classdrake_1_1systems_1_1_system.html#a191b7cb5dcbfee51a62fa042ec14561f":[5,0,0,14,105,124],
-"classdrake_1_1systems_1_1_system.html#a19842775d11b50e5ae56abcc6d38ccc4":[3,0,0,15,105,168],
-"classdrake_1_1systems_1_1_system.html#a19842775d11b50e5ae56abcc6d38ccc4":[5,0,0,14,105,168],
-"classdrake_1_1systems_1_1_system.html#a1a4ef0e0e633c6f722ee518308d7cb5a":[3,0,0,15,105,5],
-"classdrake_1_1systems_1_1_system.html#a1a4ef0e0e633c6f722ee518308d7cb5a":[5,0,0,14,105,5],
-"classdrake_1_1systems_1_1_system.html#a1a97898d5e2f921cdb729f02a3c88074":[3,0,0,15,105,48]
+"classdrake_1_1systems_1_1_system.html#a164afe3c1db737b93696b8808bb2c942":[3,0,0,15,105,34]
 };

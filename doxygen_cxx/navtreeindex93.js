@@ -1,5 +1,14 @@
 var NAVTREEINDEX93 =
 {
+"structdrake_1_1geometry_1_1_meshcat_visualizer_params.html#ae7f364184aa2780e090858d0b3cfda14":[3,0,0,4,40,9],
+"structdrake_1_1geometry_1_1_meshcat_visualizer_params.html#ae7f364184aa2780e090858d0b3cfda14":[5,0,0,3,37,9],
+"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html":[3,0,0,4,41],
+"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html":[5,0,0,3,38],
+"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html#a81abfddc5f5a8af0ca8f2a059d83d63d":[3,0,0,4,41,1],
+"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html#a81abfddc5f5a8af0ca8f2a059d83d63d":[5,0,0,3,38,1],
+"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html#a8e8824802dedfbc36776227f7482b6bc":[3,0,0,4,41,0],
+"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html#a8e8824802dedfbc36776227f7482b6bc":[5,0,0,3,38,0],
+"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html#ac6377ebe3d2ddde6fb2811e5ee976cbd":[3,0,0,4,41,2],
 "structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html#ac6377ebe3d2ddde6fb2811e5ee976cbd":[5,0,0,3,38,2],
 "structdrake_1_1geometry_1_1_null_texture.html":[3,0,0,4,44],
 "structdrake_1_1geometry_1_1_null_texture.html":[5,0,0,3,41],
@@ -240,14 +249,5 @@ var NAVTREEINDEX93 =
 "structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html":[2,4,2,4,2,2],
 "structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a062c6da15d212c9c5e0a29d995154de8":[2,4,2,4,2,2,1],
 "structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a37ff9ce4be74e434d4ae243886bdfec4":[2,4,2,4,2,2,4],
-"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a43e8714b40173a77af7f0a58cb4d4979":[2,4,2,4,2,2,7],
-"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a7050d70ed81f01681f1068707d6245d6":[2,4,2,4,2,2,3],
-"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a775c9a4b9610fd10eec1445d1e021adf":[2,4,2,4,2,2,6],
-"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a90aaca4c58e2500a5b55a8564de82cbc":[2,4,2,4,2,2,5],
-"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#aaafaa223b5380e05f9297de77f83255e":[2,4,2,4,2,2,0],
-"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#ab4495c3ab71e481e63888939de0e0e81":[2,4,2,4,2,2,2],
-"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#ac67d27d2dbec3bc7b354ea6232c26c60":[2,4,2,4,2,2,9],
-"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#ad1fe465df1291c8c23b1a50d7a8d27b1":[2,4,2,4,2,2,8],
-"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate_program.html":[2,4,2,4,2,3],
-"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate_program.html#a4937270237f1ed9a392c04552ef17fc8":[2,4,2,4,2,3,5]
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a43e8714b40173a77af7f0a58cb4d4979":[2,4,2,4,2,2,7]
 };

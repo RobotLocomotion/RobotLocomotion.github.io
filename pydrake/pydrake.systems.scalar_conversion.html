@@ -160,9 +160,11 @@ allow defining <code class="docutils literal notranslate"><span class="pre">f(T)
 <p>Any class that is added must:</p>
 <ul class="simple">
 <li><p>Not define <code class="docutils literal notranslate"><span class="pre">__init__</span></code>, as this will be overridden.</p></li>
-<li><p>Define <code class="docutils literal notranslate"><span class="pre">_construct(self,</span> <span class="pre">&lt;args&gt;,</span> <span class="pre">converter=None,</span> <span class="pre">&lt;kwargs&gt;)</span></code> and
-<code class="docutils literal notranslate"><span class="pre">_construct_copy(self,</span> <span class="pre">other,</span> <span class="pre">converter=None)</span></code> instead. <code class="docutils literal notranslate"><span class="pre">converter</span></code>
-must be present as an argument to ensure that it propagates properly.</p></li>
+<li><p>Define <code class="docutils literal notranslate"><span class="pre">_construct(self,</span> <span class="pre">&lt;args&gt;,</span> <span class="pre">*,</span> <span class="pre">converter,</span> <span class="pre">&lt;kwargs&gt;)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">_construct_copy(self,</span> <span class="pre">other,</span> <span class="pre">*,</span> <span class="pre">converter)</span></code> instead. <code class="docutils literal notranslate"><span class="pre">converter</span></code>
+must be accepted as a keyword argument to ensure that it propagates
+properly. Declaring it keyword-only and required, as shown, is the
+recommended style; the signature is not otherwise checked.</p></li>
 </ul>
 <p>If any of these constraints are violated, then an error will be thrown
 at the time of the first class instantiation.</p>
@@ -171,11 +173,11 @@ at the time of the first class instantiation.</p>
 <span class="k">def</span><span class="w"> </span><span class="nf">MySystem_</span><span class="p">(</span><span class="n">T</span><span class="p">):</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Impl</span><span class="p">(</span><span class="n">LeafSystem_</span><span class="p">[</span><span class="n">T</span><span class="p">]):</span>
-        <span class="k">def</span><span class="w"> </span><span class="nf">_construct</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">converter</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">_construct</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">converter</span><span class="p">):</span>
             <span class="n">LeafSystem_</span><span class="p">[</span><span class="n">T</span><span class="p">]</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">converter</span><span class="o">=</span><span class="n">converter</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">value</span>
 
-        <span class="k">def</span><span class="w"> </span><span class="nf">_construct_copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">,</span> <span class="n">converter</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">_construct_copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">converter</span><span class="p">):</span>
             <span class="n">Impl</span><span class="o">.</span><span class="n">_construct</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">converter</span><span class="o">=</span><span class="n">converter</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">Impl</span>
@@ -192,9 +194,8 @@ may get a child class’s constructor if you are inheriting.</p></li>
 <li><p>If you are delegating construction to a parent Python class for both
 constructors, use the parent class’s <code class="docutils literal notranslate"><span class="pre">__init__</span></code> method, not its
 <code class="docutils literal notranslate"><span class="pre">_construct</span></code> or <code class="docutils literal notranslate"><span class="pre">_construct_copy</span></code> methods.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">converter</span></code> should always be non-None, as guaranteed by the
-overriding <code class="docutils literal notranslate"><span class="pre">__init__</span></code>. We use <code class="docutils literal notranslate"><span class="pre">converter=None</span></code> to imply it should be
-positional, since Python2 does not have keyword-only arguments.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">converter</span></code> is always non-None, as guaranteed by the overriding
+<code class="docutils literal notranslate"><span class="pre">__init__</span></code>, which passes it as a keyword argument.</p></li>
 </ul>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.systems.scalar_conversion.TemplateSystem.__init__">

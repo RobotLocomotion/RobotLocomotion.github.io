@@ -1,5 +1,13 @@
 var NAVTREEINDEX79 =
 {
+"classdrake_1_1trajectories_1_1_path_parameterized_trajectory.html#ad85e670b6789f99f25fd932419c4f768":[5,0,0,15,7,5],
+"classdrake_1_1trajectories_1_1_path_parameterized_trajectory.html#ae04a6b3caaa88ed30924de729a7aeaf9":[3,0,0,16,7,7],
+"classdrake_1_1trajectories_1_1_path_parameterized_trajectory.html#ae04a6b3caaa88ed30924de729a7aeaf9":[5,0,0,15,7,7],
+"classdrake_1_1trajectories_1_1_piecewise_constant_curvature_trajectory.html":[3,0,0,16,8],
+"classdrake_1_1trajectories_1_1_piecewise_constant_curvature_trajectory.html":[5,0,0,15,8],
+"classdrake_1_1trajectories_1_1_piecewise_constant_curvature_trajectory.html#a0eb262d7fc2f012a748905324081a9c3":[3,0,0,16,8,8],
+"classdrake_1_1trajectories_1_1_piecewise_constant_curvature_trajectory.html#a0eb262d7fc2f012a748905324081a9c3":[5,0,0,15,8,8],
+"classdrake_1_1trajectories_1_1_piecewise_constant_curvature_trajectory.html#a2af6a12c70f17c952a1369665d0fc02a":[3,0,0,16,8,1],
 "classdrake_1_1trajectories_1_1_piecewise_constant_curvature_trajectory.html#a2af6a12c70f17c952a1369665d0fc02a":[5,0,0,15,8,1],
 "classdrake_1_1trajectories_1_1_piecewise_constant_curvature_trajectory.html#a30f3f2a81613fd817f61e307fe0e0e88":[3,0,0,16,8,0],
 "classdrake_1_1trajectories_1_1_piecewise_constant_curvature_trajectory.html#a30f3f2a81613fd817f61e307fe0e0e88":[5,0,0,15,8,0],
@@ -241,13 +249,5 @@ var NAVTREEINDEX79 =
 "classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a0f1bc48c32072f8a84aa295528a66440":[5,0,0,15,12,19],
 "classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a1019f41dcfe440c98c91029f4b0b0bc0":[3,0,0,16,12,20],
 "classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a1019f41dcfe440c98c91029f4b0b0bc0":[5,0,0,15,12,20],
-"classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a20553098d60b2b9c52af43225676c9ec":[3,0,0,16,12,10],
-"classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a20553098d60b2b9c52af43225676c9ec":[5,0,0,15,12,10],
-"classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a205b86a6552919d515ba544c185c04c3":[3,0,0,16,12,4],
-"classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a205b86a6552919d515ba544c185c04c3":[5,0,0,15,12,4],
-"classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a293c775020a0b5f25770dd398ea14f1d":[3,0,0,16,12,3],
-"classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a293c775020a0b5f25770dd398ea14f1d":[5,0,0,15,12,3],
-"classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a326ae949f44158da731ef777bba601ec":[3,0,0,16,12,12],
-"classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a326ae949f44158da731ef777bba601ec":[5,0,0,15,12,12],
-"classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a4c1604e170d921c073e4fba715622507":[3,0,0,16,12,9]
+"classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a20553098d60b2b9c52af43225676c9ec":[3,0,0,16,12,10]
 };

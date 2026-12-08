@@ -1,5 +1,13 @@
 var NAVTREEINDEX75 =
 {
+"classdrake_1_1systems_1_1_vector_log.html#abc2c34877cce7a1a0efd7b926a691743":[5,0,0,14,126,0],
+"classdrake_1_1systems_1_1_vector_log.html#ac17a6d8ef67a6ab2df61f14c12651c54":[3,0,0,15,126,2],
+"classdrake_1_1systems_1_1_vector_log.html#ac17a6d8ef67a6ab2df61f14c12651c54":[5,0,0,14,126,2],
+"classdrake_1_1systems_1_1_vector_log.html#acdadc49a4268788a717235fae26ffb6a":[3,0,0,15,126,10],
+"classdrake_1_1systems_1_1_vector_log.html#acdadc49a4268788a717235fae26ffb6a":[5,0,0,14,126,10],
+"classdrake_1_1systems_1_1_vector_log.html#aef6b0e4985813bcc07126ff8d818fa8a":[3,0,0,15,126,6],
+"classdrake_1_1systems_1_1_vector_log.html#aef6b0e4985813bcc07126ff8d818fa8a":[5,0,0,14,126,6],
+"classdrake_1_1systems_1_1_vector_log.html#af127c6801b2052571ddf607867346422":[3,0,0,15,126,9],
 "classdrake_1_1systems_1_1_vector_log.html#af127c6801b2052571ddf607867346422":[5,0,0,14,126,9],
 "classdrake_1_1systems_1_1_vector_log.html#afbf1b95db2eefcc1c7bace9b1e8fddd1":[3,0,0,15,126,11],
 "classdrake_1_1systems_1_1_vector_log.html#afbf1b95db2eefcc1c7bace9b1e8fddd1":[5,0,0,14,126,11],
@@ -241,13 +249,5 @@ var NAVTREEINDEX75 =
 "classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#abbc50a5c7f39b362c997e98dbcb6387e":[3,0,0,15,1,10,1],
 "classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#abbc50a5c7f39b362c997e98dbcb6387e":[5,0,0,14,1,10,1],
 "classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#ac14ad61d3ecfae4ed57b54c8c3440c3e":[3,0,0,15,1,10,5],
-"classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#ac14ad61d3ecfae4ed57b54c8c3440c3e":[5,0,0,14,1,10,5],
-"classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#ae264134547e7c6cb6ad503b4fef541b7":[3,0,0,15,1,10,7],
-"classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#ae264134547e7c6cb6ad503b4fef541b7":[5,0,0,14,1,10,7],
-"classdrake_1_1systems_1_1estimators_1_1_luenberger_observer.html":[2,2,4,0],
-"classdrake_1_1systems_1_1estimators_1_1_luenberger_observer.html#a06efef3bb1a84370b958b411de6d54dd":[2,2,4,0,7],
-"classdrake_1_1systems_1_1estimators_1_1_luenberger_observer.html#a3b65fae05356458caa0d1ec7e531fb94":[2,2,4,0,5],
-"classdrake_1_1systems_1_1estimators_1_1_luenberger_observer.html#a504d3c760694bafb7704956f88e49247":[2,2,4,0,4],
-"classdrake_1_1systems_1_1estimators_1_1_luenberger_observer.html#a53ab5f2f5af54c8ec94fc2c0e35e2f50":[2,2,4,0,12],
-"classdrake_1_1systems_1_1estimators_1_1_luenberger_observer.html#a75f619833e2c15feac6e8acba57fbd8b":[2,2,4,0,0]
+"classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#ac14ad61d3ecfae4ed57b54c8c3440c3e":[5,0,0,14,1,10,5]
 };
