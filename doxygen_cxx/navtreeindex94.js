@@ -1,5 +1,14 @@
 var NAVTREEINDEX94 =
 {
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a7050d70ed81f01681f1068707d6245d6":[2,4,2,4,2,2,3],
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a775c9a4b9610fd10eec1445d1e021adf":[2,4,2,4,2,2,6],
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a90aaca4c58e2500a5b55a8564de82cbc":[2,4,2,4,2,2,5],
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#aaafaa223b5380e05f9297de77f83255e":[2,4,2,4,2,2,0],
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#ab4495c3ab71e481e63888939de0e0e81":[2,4,2,4,2,2,2],
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#ac67d27d2dbec3bc7b354ea6232c26c60":[2,4,2,4,2,2,9],
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#ad1fe465df1291c8c23b1a50d7a8d27b1":[2,4,2,4,2,2,8],
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate_program.html":[2,4,2,4,2,3],
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate_program.html#a4937270237f1ed9a392c04552ef17fc8":[2,4,2,4,2,3,5],
 "structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate_program.html#a6a35c03b3fba80f7c251bb744d6e1598":[2,4,2,4,2,3,0],
 "structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate_program.html#ab7bffa65ec11e79bbf74fc513d4407c6":[2,4,2,4,2,3,6],
 "structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate_program.html#abc181d64361484d0aaa73ac7541b5c87":[2,4,2,4,2,3,1],
@@ -240,14 +249,5 @@ var NAVTREEINDEX94 =
 "structdrake_1_1geometry_1_1render_1_1_light_parameter.html#aced78e83d6ebcea2c5e1419c05c4719d":[5,0,0,3,1,4,7],
 "structdrake_1_1geometry_1_1render_1_1_light_parameter.html#ae79058e72ae4c657ddc14a966ef045dd":[3,0,0,4,2,5,2],
 "structdrake_1_1geometry_1_1render_1_1_light_parameter.html#ae79058e72ae4c657ddc14a966ef045dd":[5,0,0,3,1,4,2],
-"structdrake_1_1is__eigen__nonvector__expression__double__pair.html":[3,0,0,28],
-"structdrake_1_1is__eigen__nonvector__expression__double__pair.html":[5,0,0,27],
-"structdrake_1_1is__eigen__nonvector__of.html":[3,0,0,29],
-"structdrake_1_1is__eigen__nonvector__of.html":[5,0,0,28],
-"structdrake_1_1is__eigen__scalar__same.html":[3,0,0,30],
-"structdrake_1_1is__eigen__scalar__same.html":[5,0,0,29],
-"structdrake_1_1is__eigen__type.html":[3,0,0,31],
-"structdrake_1_1is__eigen__type.html":[5,0,0,30],
-"structdrake_1_1is__eigen__vector.html":[3,0,0,32],
-"structdrake_1_1is__eigen__vector.html":[5,0,0,31]
+"structdrake_1_1is__eigen__nonvector__expression__double__pair.html":[3,0,0,28]
 };

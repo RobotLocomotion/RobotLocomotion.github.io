@@ -3452,6 +3452,18 @@ users want frame A and frame B to align perfectly, they can set
 ≥ 2cos(θ_bound) + 1 (1) To derive (1), using Rodrigues formula R_AB =
 I + sinθ â + (1-cosθ)â² where trace(R_AB) = 2cos(θ) + 1 ≥
 2cos(θ_bound) + 1</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When θ_bound is zero this single equation has a zero gradient
+where it is satisfied, and when θ_bound is small its gradient
+there is small, which can make it hard for a solver to satisfy.
+OrientationVectorConstraint takes the same arguments but imposes
+three equations, and may be a better choice in that case.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>OrientationVectorConstraint for a more stable alternative.</p>
+</div>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.inverse_kinematics.OrientationConstraint.__init__">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.multibody.plant.html#pydrake.multibody.plant.MultibodyPlant" title="pydrake.multibody.plant.MultibodyPlant"><span class="pre">pydrake.multibody.plant.MultibodyPlant</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameAbar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.multibody.tree.html#pydrake.multibody.tree.Frame" title="pydrake.multibody.tree.Frame"><span class="pre">pydrake.multibody.tree.Frame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">R_AbarA</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RotationMatrix" title="pydrake.math.RotationMatrix"><span class="pre">pydrake.math.RotationMatrix</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameBbar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.multibody.tree.html#pydrake.multibody.tree.Frame" title="pydrake.multibody.tree.Frame"><span class="pre">pydrake.multibody.tree.Frame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">R_BbarB</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RotationMatrix" title="pydrake.math.RotationMatrix"><span class="pre">pydrake.math.RotationMatrix</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta_bound</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plant_context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.systems.framework.html#pydrake.systems.framework.Context" title="pydrake.systems.framework.Context"><span class="pre">pydrake.systems.framework.Context</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.multibody.inverse_kinematics.OrientationConstraint.__init__" title="Link to this definition"></a></dt>
@@ -3558,6 +3570,88 @@ to Bbar.</p>
 <p>Overloaded constructor. Same as the constructor with the double
 version (using MultibodyPlant&lt;double&gt; and Context&lt;double&gt;). Except the
 gradient of the cost is computed from autodiff.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pydrake.multibody.inverse_kinematics.OrientationVectorConstraint">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydrake.multibody.inverse_kinematics.</span></span><span class="sig-name descname"><span class="pre">OrientationVectorConstraint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pydrake.multibody.inverse_kinematics.OrientationVectorConstraint" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="pydrake.solvers.html#pydrake.solvers.Constraint" title="pydrake.solvers.Constraint"><code class="xref py py-class docutils literal notranslate"><span class="pre">Constraint</span></code></a></p>
+<p>Constrains the orientation of a frame B relative to a frame A through
+its Euler vector a_AB = θ⋅k̂. It imposes three equations,</p>
+<p>−angle_tolerance ≤ a_AB(i) ≤ angle_tolerance, i = 0, 1, 2.</p>
+<p>a_AB, also called the axis-angle vector, represents R_AB, a rotation
+by an angle θ ∈ [0, π] about a unit axis k̂, as a single vector. a_AB
+has the same components whether it is expressed in A or in B. Because
+‖a_AB‖ = θ, a zero <code class="docutils literal notranslate"><span class="pre">angle_tolerance</span></code> requires A and B to have the
+same orientation. A nonzero one bounds each component separately,
+which allows θ up to √3⋅angle_tolerance.</p>
+<p>This constraint takes the same constructor arguments as
+OrientationConstraint, except for the tolerance.
+OrientationConstraint’s single equation can make solvers converge
+poorly when A and B must have the same or nearly the same orientation.
+These three equations converge much better, even from far away.</p>
+<p>Together with a PositionConstraint that puts B’s origin at A’s origin,
+this constraint imposes a weld between frames A and B with the same
+equations that MultibodyPlant uses to simulate a weld constraint (see
+MultibodyPlant::AddWeldConstraint()). With a nonzero tolerance the rows
+are inequalities rather than equalities, which some solvers handle
+better when the equations are redundant. Note that a 3D weld
+constraint used to close a planar (2D) kinematic loop will always have
+some redundant constraints.</p>
+<p>The constraint is evaluated on the vector x = q.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.inverse_kinematics.OrientationVectorConstraint.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.multibody.plant.html#pydrake.multibody.plant.MultibodyPlant" title="pydrake.multibody.plant.MultibodyPlant"><span class="pre">pydrake.multibody.plant.MultibodyPlant</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameAbar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.multibody.tree.html#pydrake.multibody.tree.Frame" title="pydrake.multibody.tree.Frame"><span class="pre">pydrake.multibody.tree.Frame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">R_AbarA</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RotationMatrix" title="pydrake.math.RotationMatrix"><span class="pre">pydrake.math.RotationMatrix</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameBbar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.multibody.tree.html#pydrake.multibody.tree.Frame" title="pydrake.multibody.tree.Frame"><span class="pre">pydrake.multibody.tree.Frame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">R_BbarB</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RotationMatrix" title="pydrake.math.RotationMatrix"><span class="pre">pydrake.math.RotationMatrix</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle_tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plant_context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.systems.framework.html#pydrake.systems.framework.Context" title="pydrake.systems.framework.Context"><span class="pre">pydrake.systems.framework.Context</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.multibody.inverse_kinematics.OrientationVectorConstraint.__init__" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.plant.MultibodyPlant_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameAbar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.tree.Frame_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R_AbarA</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RotationMatrix" title="pydrake.math.RotationMatrix"><span class="pre">pydrake.math.RotationMatrix</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameBbar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.tree.Frame_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R_BbarB</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RotationMatrix" title="pydrake.math.RotationMatrix"><span class="pre">pydrake.math.RotationMatrix</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle_tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plant_context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.systems.framework.Context_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span></dt>
+<dd><p>Overloaded function.</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">__init__(self,</span> <span class="pre">plant:</span> <span class="pre">pydrake.multibody.plant.MultibodyPlant,</span> <span class="pre">frameAbar:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">R_AbarA:</span> <span class="pre">pydrake.math.RotationMatrix,</span> <span class="pre">frameBbar:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">R_BbarB:</span> <span class="pre">pydrake.math.RotationMatrix,</span> <span class="pre">angle_tolerance:</span> <span class="pre">float,</span> <span class="pre">plant_context:</span> <span class="pre">pydrake.systems.framework.Context)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code></p></li>
+</ol>
+<p>Constructs an OrientationVectorConstraint object. The frame A is fixed
+to a frame A̅, with orientation <code class="docutils literal notranslate"><span class="pre">R_AbarA</span></code> measured in frame A̅. The
+frame B is fixed to a frame B̅, with orientation <code class="docutils literal notranslate"><span class="pre">R_BbarB</span></code> measured
+in frame B̅. We constrain each component of the Euler vector of R_AB
+to be within ±`angle_tolerance`.</p>
+<dl class="simple">
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">plant</span></code>:</dt><dd><p>The MultibodyPlant on which the constraint is imposed. <code class="docutils literal notranslate"><span class="pre">plant</span></code>
+should be alive during the lifetime of this constraint.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">frameAbar</span></code>:</dt><dd><p>The frame A̅ in the model to which frame A is fixed.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">R_AbarA</span></code>:</dt><dd><p>The orientation of frame A measured in frame A̅.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">frameBbar</span></code>:</dt><dd><p>The frame B̅ in the model to which frame B is fixed.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">R_BbarB</span></code>:</dt><dd><p>The orientation of frame B measured in frame B̅.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">angle_tolerance</span></code>:</dt><dd><p>The bound on the magnitude of each component of a_AB, in radians.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">plant_context</span></code>:</dt><dd><p>The Context that has been allocated for this <code class="docutils literal notranslate"><span class="pre">plant</span></code>. We will
+update the context when evaluating the constraint.
+<code class="docutils literal notranslate"><span class="pre">plant_context</span></code> should be alive during the lifetime of this
+constraint.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>RuntimeError if plant is nullptr.</strong> – </p></li>
+<li><p><strong>RuntimeError if frameAbar</strong><strong> or </strong><strong>frameBbar does not belong to</strong> – </p></li>
+<li><p><strong>plant`</strong> – </p></li>
+<li><p><strong>RuntimeError if angle_tolerance is negative</strong><strong> or </strong><strong>NaN.</strong> – </p></li>
+<li><p><strong>RuntimeError if plant_context is nullptr.</strong> – </p></li>
+</ul>
+</dd>
+</dl>
+<ol class="arabic simple" start="2">
+<li><p><code class="docutils literal notranslate"><span class="pre">__init__(self,</span> <span class="pre">plant:</span> <span class="pre">pydrake.multibody.plant.MultibodyPlant_[AutoDiffXd],</span> <span class="pre">frameAbar:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">R_AbarA:</span> <span class="pre">pydrake.math.RotationMatrix,</span> <span class="pre">frameBbar:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">R_BbarB:</span> <span class="pre">pydrake.math.RotationMatrix,</span> <span class="pre">angle_tolerance:</span> <span class="pre">float,</span> <span class="pre">plant_context:</span> <span class="pre">pydrake.systems.framework.Context_[AutoDiffXd])</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code></p></li>
+</ol>
+<p>Overloaded constructor. Same as the constructor with the double
+version (using MultibodyPlant&lt;double&gt; and Context&lt;double&gt;), except
+that the gradient of the constraint is computed from autodiff.</p>
 </dd></dl>
 
 </dd></dl>

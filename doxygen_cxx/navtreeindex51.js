@@ -1,5 +1,13 @@
 var NAVTREEINDEX51 =
 {
+"classdrake_1_1solvers_1_1_mixed_integer_branch_and_bound.html#ace6f433c7211d34645537b436f8ce2ef":[3,0,0,13,43,9],
+"classdrake_1_1solvers_1_1_mixed_integer_branch_and_bound.html#ace6f433c7211d34645537b436f8ce2ef":[5,0,0,12,43,9],
+"classdrake_1_1solvers_1_1_mixed_integer_branch_and_bound.html#ad3bb376a6d6d2164492750a2ee33fbd0":[3,0,0,13,43,4],
+"classdrake_1_1solvers_1_1_mixed_integer_branch_and_bound.html#ad3bb376a6d6d2164492750a2ee33fbd0":[5,0,0,12,43,4],
+"classdrake_1_1solvers_1_1_mixed_integer_branch_and_bound.html#ad3bb376a6d6d2164492750a2ee33fbd0a6d0e92592f596eacaa92b16042a2ecc3":[3,0,0,13,43,4,0],
+"classdrake_1_1solvers_1_1_mixed_integer_branch_and_bound.html#ad3bb376a6d6d2164492750a2ee33fbd0a6d0e92592f596eacaa92b16042a2ecc3":[5,0,0,12,43,4,0],
+"classdrake_1_1solvers_1_1_mixed_integer_branch_and_bound.html#ad3bb376a6d6d2164492750a2ee33fbd0af24cd281f7d53dfed3304bc17ce590cd":[3,0,0,13,43,4,1],
+"classdrake_1_1solvers_1_1_mixed_integer_branch_and_bound.html#ad3bb376a6d6d2164492750a2ee33fbd0af24cd281f7d53dfed3304bc17ce590cd":[5,0,0,12,43,4,1],
 "classdrake_1_1solvers_1_1_mixed_integer_branch_and_bound.html#ad3bb376a6d6d2164492750a2ee33fbd0af322fe68b3aa4385e65e59b4225af10b":[3,0,0,13,43,4,2],
 "classdrake_1_1solvers_1_1_mixed_integer_branch_and_bound.html#ad3bb376a6d6d2164492750a2ee33fbd0af322fe68b3aa4385e65e59b4225af10b":[5,0,0,12,43,4,2],
 "classdrake_1_1solvers_1_1_mixed_integer_branch_and_bound.html#ae11c8c23ce5a1eb7eda822e02c8afac9":[3,0,0,13,43,3],
@@ -241,13 +249,5 @@ var NAVTREEINDEX51 =
 "classdrake_1_1solvers_1_1_nlopt_solver.html#afc95d0bb898c9ba5b4e73c1cbc2221de":[3,0,0,13,53,14],
 "classdrake_1_1solvers_1_1_nlopt_solver.html#afc95d0bb898c9ba5b4e73c1cbc2221de":[5,0,0,12,53,14],
 "classdrake_1_1solvers_1_1_osqp_solver.html":[3,0,0,13,55],
-"classdrake_1_1solvers_1_1_osqp_solver.html":[5,0,0,12,55],
-"classdrake_1_1solvers_1_1_osqp_solver.html#a00b55f8b4c1c4f19b45621a84deed66c":[3,0,0,13,55,12],
-"classdrake_1_1solvers_1_1_osqp_solver.html#a00b55f8b4c1c4f19b45621a84deed66c":[5,0,0,12,55,12],
-"classdrake_1_1solvers_1_1_osqp_solver.html#a09b54bcc22dc6400ab8fa25e8ceb6f7f":[3,0,0,13,55,8],
-"classdrake_1_1solvers_1_1_osqp_solver.html#a09b54bcc22dc6400ab8fa25e8ceb6f7f":[5,0,0,12,55,8],
-"classdrake_1_1solvers_1_1_osqp_solver.html#a17726d03a4fb5c9a844ec00d48534573":[3,0,0,13,55,1],
-"classdrake_1_1solvers_1_1_osqp_solver.html#a17726d03a4fb5c9a844ec00d48534573":[5,0,0,12,55,1],
-"classdrake_1_1solvers_1_1_osqp_solver.html#a277134785588d69bb461a4a402877e7a":[3,0,0,13,55,6],
-"classdrake_1_1solvers_1_1_osqp_solver.html#a277134785588d69bb461a4a402877e7a":[5,0,0,12,55,6]
+"classdrake_1_1solvers_1_1_osqp_solver.html":[5,0,0,12,55]
 };

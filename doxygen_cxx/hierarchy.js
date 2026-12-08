@@ -230,6 +230,7 @@ var hierarchy =
         [ "MinimumDistanceLowerBoundConstraint", "classdrake_1_1multibody_1_1_minimum_distance_lower_bound_constraint.html", null ],
         [ "MinimumDistanceUpperBoundConstraint", "classdrake_1_1multibody_1_1_minimum_distance_upper_bound_constraint.html", null ],
         [ "OrientationConstraint", "classdrake_1_1multibody_1_1_orientation_constraint.html", null ],
+        [ "OrientationVectorConstraint", "classdrake_1_1multibody_1_1_orientation_vector_constraint.html", null ],
         [ "PointToLineDistanceConstraint", "classdrake_1_1multibody_1_1_point_to_line_distance_constraint.html", null ],
         [ "PointToPointDistanceConstraint", "classdrake_1_1multibody_1_1_point_to_point_distance_constraint.html", null ],
         [ "PolyhedronConstraint", "classdrake_1_1multibody_1_1_polyhedron_constraint.html", null ],

@@ -1,5 +1,13 @@
 var NAVTREEINDEX84 =
 {
+"kinematic__trajectory__optimization_8h.html":[6,0,0,10,4,4],
+"kinematics__vector_8h.html":[6,0,0,4,27],
+"knot__vector__type_8h.html":[6,0,0,7,21],
+"latex_8h.html":[6,0,0,1,3,7],
+"lazy__shared_8h.html":[6,0,0,4,28],
+"lcm__buses_8h.html":[6,0,0,12,4,0],
+"lcm__config__functions_8h.html":[6,0,0,12,4,1],
+"lcm__image__array__to__images_8h.html":[6,0,0,12,8,12],
 "lcm__image__traits_8h.html":[6,0,0,12,8,13],
 "lcm__interface__system_8h.html":[6,0,0,12,4,2],
 "lcm__log__playback__system_8h.html":[6,0,0,12,4,3],
@@ -241,13 +249,5 @@ var NAVTREEINDEX84 =
 "namespacedrake.html#acd67fb791be292c340610dbcbd9b5b8f":[3,0,0,177],
 "namespacedrake.html#acda0b15d77e4c1701d160b17a2cb2ea8":[3,0,0,95],
 "namespacedrake.html#acfe2dee57bc492bfbd96fe078b65ab00":[3,0,0,68],
-"namespacedrake.html#ad0aa734ce9343ebf9fdad8e21b6d14fc":[3,0,0,92],
-"namespacedrake.html#ad0dcb5fec94a56bb5d9cb4496aab181c":[3,0,0,166],
-"namespacedrake.html#ad2c80c0eacf567c675541a92ff161fd0":[3,0,0,136],
-"namespacedrake.html#ad43049d1b6ef4ac0baf74355cc5ddfcb":[3,0,0,156],
-"namespacedrake.html#ad5de4c858064cf0a457d6a18381e837b":[3,0,0,85],
-"namespacedrake.html#adcc62c87e81d1f0042eeb4494e6ce196":[3,0,0,159],
-"namespacedrake.html#adfbacdba0566fe8958cfafd659b4373f":[3,0,0,103],
-"namespacedrake.html#ae01e7385890593593109b453275dbeaf":[3,0,0,90],
-"namespacedrake.html#ae05268ef42cdcf5bf9eba8c8a9b28e76":[3,0,0,112]
+"namespacedrake.html#ad0aa734ce9343ebf9fdad8e21b6d14fc":[3,0,0,92]
 };

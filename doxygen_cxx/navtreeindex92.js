@@ -1,5 +1,14 @@
 var NAVTREEINDEX92 =
 {
+"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#aacb5b00cc0c596da1dca6a4126032222":[3,0,0,3,1,2,1],
+"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#aacb5b00cc0c596da1dca6a4126032222":[5,0,0,2,1,2,1],
+"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#ad3a9de967b42c67c5e4489f9ca98ced8":[3,0,0,3,1,2,5],
+"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#ad3a9de967b42c67c5e4489f9ca98ced8":[5,0,0,2,1,2,5],
+"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#ae0c57b94ab902583cca99ddbb8438e41":[3,0,0,3,1,2,4],
+"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#ae0c57b94ab902583cca99ddbb8438e41":[5,0,0,2,1,2,4],
+"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#af07dfcb34968cb33074bae14513b2dbc":[3,0,0,3,1,2,2],
+"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#af07dfcb34968cb33074bae14513b2dbc":[5,0,0,2,1,2,2],
+"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_params_indices.html":[3,0,0,3,1,5],
 "structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_params_indices.html":[5,0,0,2,1,5],
 "structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_params_indices.html#a79ee1493d9f5d641b2aa17c28020480b":[3,0,0,3,1,5,0],
 "structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_params_indices.html#a79ee1493d9f5d641b2aa17c28020480b":[5,0,0,2,1,5,0],
@@ -240,14 +249,5 @@ var NAVTREEINDEX92 =
 "structdrake_1_1geometry_1_1_meshcat_visualizer_params.html#aa320d63d28f6de621da0a93f91d6ed9f":[3,0,0,4,40,2],
 "structdrake_1_1geometry_1_1_meshcat_visualizer_params.html#aa320d63d28f6de621da0a93f91d6ed9f":[5,0,0,3,37,2],
 "structdrake_1_1geometry_1_1_meshcat_visualizer_params.html#aafe5692abc5edf40d59b37edb67c4571":[3,0,0,4,40,3],
-"structdrake_1_1geometry_1_1_meshcat_visualizer_params.html#aafe5692abc5edf40d59b37edb67c4571":[5,0,0,3,37,3],
-"structdrake_1_1geometry_1_1_meshcat_visualizer_params.html#ae7f364184aa2780e090858d0b3cfda14":[3,0,0,4,40,9],
-"structdrake_1_1geometry_1_1_meshcat_visualizer_params.html#ae7f364184aa2780e090858d0b3cfda14":[5,0,0,3,37,9],
-"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html":[3,0,0,4,41],
-"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html":[5,0,0,3,38],
-"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html#a81abfddc5f5a8af0ca8f2a059d83d63d":[3,0,0,4,41,1],
-"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html#a81abfddc5f5a8af0ca8f2a059d83d63d":[5,0,0,3,38,1],
-"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html#a8e8824802dedfbc36776227f7482b6bc":[3,0,0,4,41,0],
-"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html#a8e8824802dedfbc36776227f7482b6bc":[5,0,0,3,38,0],
-"structdrake_1_1geometry_1_1_meshcat_visualizer_surface_velocity_data.html#ac6377ebe3d2ddde6fb2811e5ee976cbd":[3,0,0,4,41,2]
+"structdrake_1_1geometry_1_1_meshcat_visualizer_params.html#aafe5692abc5edf40d59b37edb67c4571":[5,0,0,3,37,3]
 };

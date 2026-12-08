@@ -1,5 +1,13 @@
 var NAVTREEINDEX57 =
 {
+"classdrake_1_1symbolic_1_1_polynomial.html#a71a84c4266461dd1f4ee89f5e4442ca5":[5,0,0,13,11,37],
+"classdrake_1_1symbolic_1_1_polynomial.html#a730e902e23d001f4125d84a17725291b":[3,0,0,14,11,45],
+"classdrake_1_1symbolic_1_1_polynomial.html#a730e902e23d001f4125d84a17725291b":[5,0,0,13,11,45],
+"classdrake_1_1symbolic_1_1_polynomial.html#a7807cae4e0d5c4388d481c46071c1e16":[3,0,0,14,11,6],
+"classdrake_1_1symbolic_1_1_polynomial.html#a7807cae4e0d5c4388d481c46071c1e16":[5,0,0,13,11,6],
+"classdrake_1_1symbolic_1_1_polynomial.html#a78e31a7c792629489099bf606f74a2aa":[3,0,0,14,11,13],
+"classdrake_1_1symbolic_1_1_polynomial.html#a78e31a7c792629489099bf606f74a2aa":[5,0,0,13,11,13],
+"classdrake_1_1symbolic_1_1_polynomial.html#a79ba622db03ce6f889f754f99be4d5e2":[3,0,0,14,11,36],
 "classdrake_1_1symbolic_1_1_polynomial.html#a79ba622db03ce6f889f754f99be4d5e2":[5,0,0,13,11,36],
 "classdrake_1_1symbolic_1_1_polynomial.html#a8ccb7c7bd130704b3a7927248cc27339":[3,0,0,14,11,14],
 "classdrake_1_1symbolic_1_1_polynomial.html#a8ccb7c7bd130704b3a7927248cc27339":[5,0,0,13,11,14],
@@ -241,13 +249,5 @@ var NAVTREEINDEX57 =
 "classdrake_1_1symbolic_1_1_variable.html#af60eaee0fab2214b1a12fa7120929f35":[5,0,0,13,16,4],
 "classdrake_1_1symbolic_1_1_variable.html#afb7e03e3f21dcaed2c1fb3ade24e1dfa":[3,0,0,14,16,10],
 "classdrake_1_1symbolic_1_1_variable.html#afb7e03e3f21dcaed2c1fb3ade24e1dfa":[5,0,0,13,16,10],
-"classdrake_1_1symbolic_1_1_variable_1_1_id.html":[3,0,0,14,16,0],
-"classdrake_1_1symbolic_1_1_variable_1_1_id.html":[5,0,0,13,16,0],
-"classdrake_1_1symbolic_1_1_variable_1_1_id.html#a07c8537ab8b232c20f2a66193f04e12f":[3,0,0,14,16,0,3],
-"classdrake_1_1symbolic_1_1_variable_1_1_id.html#a07c8537ab8b232c20f2a66193f04e12f":[5,0,0,13,16,0,3],
-"classdrake_1_1symbolic_1_1_variable_1_1_id.html#a15f2cf41f5588b75bc756c9459cbcd8f":[3,0,0,14,16,0,4],
-"classdrake_1_1symbolic_1_1_variable_1_1_id.html#a15f2cf41f5588b75bc756c9459cbcd8f":[5,0,0,13,16,0,4],
-"classdrake_1_1symbolic_1_1_variable_1_1_id.html#a4f006c989dfbda6202aa5f457fd0b927":[3,0,0,14,16,0,1],
-"classdrake_1_1symbolic_1_1_variable_1_1_id.html#a4f006c989dfbda6202aa5f457fd0b927":[5,0,0,13,16,0,1],
-"classdrake_1_1symbolic_1_1_variable_1_1_id.html#a83b4b6a14e2efdd1e13d857a84d7aeb2":[3,0,0,14,16,0,5]
+"classdrake_1_1symbolic_1_1_variable_1_1_id.html":[3,0,0,14,16,0]
 };

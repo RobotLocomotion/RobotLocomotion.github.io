@@ -354,6 +354,7 @@ var annotated_dup =
         [ "MultibodyPlantConfig", "structdrake_1_1multibody_1_1_multibody_plant_config.html", "structdrake_1_1multibody_1_1_multibody_plant_config" ],
         [ "OrientationConstraint", "classdrake_1_1multibody_1_1_orientation_constraint.html", "classdrake_1_1multibody_1_1_orientation_constraint" ],
         [ "OrientationCost", "classdrake_1_1multibody_1_1_orientation_cost.html", "classdrake_1_1multibody_1_1_orientation_cost" ],
+        [ "OrientationVectorConstraint", "classdrake_1_1multibody_1_1_orientation_vector_constraint.html", "classdrake_1_1multibody_1_1_orientation_vector_constraint" ],
         [ "PackageMap", "classdrake_1_1multibody_1_1_package_map.html", "classdrake_1_1multibody_1_1_package_map" ],
         [ "Parser", "classdrake_1_1multibody_1_1_parser.html", "classdrake_1_1multibody_1_1_parser" ],
         [ "PdControllerGains", "structdrake_1_1multibody_1_1_pd_controller_gains.html", "structdrake_1_1multibody_1_1_pd_controller_gains" ],

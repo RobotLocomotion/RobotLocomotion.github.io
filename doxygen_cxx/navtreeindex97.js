@@ -1,5 +1,14 @@
 var NAVTREEINDEX97 =
 {
+"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#a79e9374608093db77a9d533b2af3f11a":[3,0,0,9,5,5,3],
+"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#a79e9374608093db77a9d533b2af3f11a":[5,0,0,8,4,5,3],
+"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#a8e8824802dedfbc36776227f7482b6bc":[3,0,0,9,5,5,2],
+"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#a8e8824802dedfbc36776227f7482b6bc":[5,0,0,8,4,5,2],
+"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#ac532c4b500b1a85ea22217f2c65a70ed":[3,0,0,9,5,5,0],
+"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#ac532c4b500b1a85ea22217f2c65a70ed":[5,0,0,8,4,5,0],
+"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#add7bef21d74ad018f550899cbf77f851":[3,0,0,9,5,5,1],
+"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#add7bef21d74ad018f550899cbf77f851":[5,0,0,8,4,5,1],
+"structdrake_1_1multibody_1_1parsing_1_1_model_directive.html":[3,0,0,9,5,6],
 "structdrake_1_1multibody_1_1parsing_1_1_model_directive.html":[5,0,0,8,4,6],
 "structdrake_1_1multibody_1_1parsing_1_1_model_directive.html#a1795d69bef5da9e944055bb2b383a108":[3,0,0,9,5,6,3],
 "structdrake_1_1multibody_1_1parsing_1_1_model_directive.html#a1795d69bef5da9e944055bb2b383a108":[5,0,0,8,4,6,3],
@@ -240,14 +249,5 @@ var NAVTREEINDEX97 =
 "structdrake_1_1solvers_1_1_gurobi_solver_details.html#a3bd18d95fc284969ff5703de05b5a9f5":[3,0,0,13,25,3],
 "structdrake_1_1solvers_1_1_gurobi_solver_details.html#a3bd18d95fc284969ff5703de05b5a9f5":[5,0,0,12,25,3],
 "structdrake_1_1solvers_1_1_gurobi_solver_details.html#a7d16b1c68c87cec009d972e79abfba78":[3,0,0,13,25,0],
-"structdrake_1_1solvers_1_1_gurobi_solver_details.html#a7d16b1c68c87cec009d972e79abfba78":[5,0,0,12,25,0],
-"structdrake_1_1solvers_1_1_gurobi_solver_details.html#a803b799247155d71e47493ac3857b909":[3,0,0,13,25,2],
-"structdrake_1_1solvers_1_1_gurobi_solver_details.html#a803b799247155d71e47493ac3857b909":[5,0,0,12,25,2],
-"structdrake_1_1solvers_1_1_gurobi_solver_details.html#ad1a44ab70cbada790a810ca324c07797":[3,0,0,13,25,1],
-"structdrake_1_1solvers_1_1_gurobi_solver_details.html#ad1a44ab70cbada790a810ca324c07797":[5,0,0,12,25,1],
-"structdrake_1_1solvers_1_1_ipopt_solver_details.html":[3,0,0,13,27],
-"structdrake_1_1solvers_1_1_ipopt_solver_details.html":[5,0,0,12,27],
-"structdrake_1_1solvers_1_1_ipopt_solver_details.html#a1377097022dfdec89312e47c9ae9dfc8":[3,0,0,13,27,2],
-"structdrake_1_1solvers_1_1_ipopt_solver_details.html#a1377097022dfdec89312e47c9ae9dfc8":[5,0,0,12,27,2],
-"structdrake_1_1solvers_1_1_ipopt_solver_details.html#a50d80fc2fa1bc0a5bed2f060591aa6c5":[3,0,0,13,27,0]
+"structdrake_1_1solvers_1_1_gurobi_solver_details.html#a7d16b1c68c87cec009d972e79abfba78":[5,0,0,12,25,0]
 };
