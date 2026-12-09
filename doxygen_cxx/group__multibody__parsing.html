@@ -847,7 +847,7 @@ drake:capsule</h2>
 <h3 class="doxsection"><a class="anchor" id="tag_drake_capsule_semantics"></a>
 Semantics</h3>
 <p>Constructs a <a class="el" href="classdrake_1_1geometry_1_1_capsule.html" title="Definition of a capsule.">drake::geometry::Capsule</a> of the given radius (meters) and length (meters), and adds it to either the visual or collision geometry of the model.</p>
-<p>SDFormat note: <span class="tt"><a class="el" href="namespacedrake.html">drake</a>:capsule</span> is proposed for deprecation; see <a href="https://github.com/RobotLocomotion/drake/issues/14837">issue #14387</a>.</p>
+<p>SDFormat note: <span class="tt"><a class="el" href="namespacedrake.html">drake</a>:capsule</span> is deprecated, and will be removed from Drake on or after 2027-04-01. Use the standard <span class="tt">//geometry/capsule</span> instead, which has the same <span class="tt">radius</span> and <span class="tt">length</span>. See <a href="https://github.com/RobotLocomotion/drake/issues/14837">issue #14837</a>.</p>
 <p>URDF note: Drake supports both <span class="tt"><a class="el" href="namespacedrake.html">drake</a>:capsule</span>, and a non-standard (non-prefixed) <span class="tt">capsule</span> tag with the same syntax and semantics.</p>
 <h2 class="doxsection"><a class="anchor" id="tag_drake_child"></a>
 drake:child</h2>
@@ -984,6 +984,7 @@ drake:ellipsoid</h2>
 <h3 class="doxsection"><a class="anchor" id="tag_drake_ellipsoid_semantics"></a>
 Semantics</h3>
 <p>Constructs a <a class="el" href="classdrake_1_1geometry_1_1_ellipsoid.html" title="Definition of an ellipsoid.">drake::geometry::Ellipsoid</a> with the given half-axis length parameters <span class="tt">a</span>, <span class="tt">b</span>, and <span class="tt">c</span> (all in units of meters), and adds it to either the visual or collision geometry of the model.</p>
+<p>SDFormat note: <span class="tt"><a class="el" href="namespacedrake.html">drake</a>:ellipsoid</span> is deprecated, and will be removed from Drake on or after 2027-04-01. Use the standard <span class="tt">//geometry/ellipsoid</span> instead, giving the half-axis lengths <span class="tt">a</span>, <span class="tt">b</span>, and <span class="tt">c</span> as its <span class="tt">radii</span>: <span class="tt">&lt;radii&gt;a b c&lt;/radii&gt;</span>. See <a href="https://github.com/RobotLocomotion/drake/issues/14837">issue #14837</a>.</p>
 <h2 class="doxsection"><a class="anchor" id="tag_drake_gear_ratio"></a>
 drake:gear_ratio</h2>
 <ul>
@@ -1231,6 +1232,7 @@ drake:mimic</h2>
 Semantics</h3>
 <p>This tag has equivalent semantics to those of the native URDF &lt;mimic&gt; tag. If <span class="tt">q0</span> is the position of the <span class="tt">&lt;joint&gt;</span> and <span class="tt">q1</span> the position of the joint specified by the <span class="tt">joint</span> attribute, the two joints are constrained to enforce the relation: <span class="tt">q0 = multiplier * q1 + offset</span>. The units of <span class="tt">multiplier</span> and <span class="tt">offset</span> depend on the type of joints specified. This tag only supports single degree of freedom joints that exist in the same model instance. It is an error for either joint to be a weld.</p>
 <p>Drake also parses the official SDFormat 1.11+ <span class="tt">//joint/axis/mimic</span> and <span class="tt">//joint/axis2/mimic</span> elements (see <a href="http://sdformat.org/spec?ver=1.11&amp;elem=joint#axis_mimic">http://sdformat.org/spec?ver=1.11&amp;elem=joint#axis_mimic</a>). Those use child elements for <span class="tt">multiplier</span>, <span class="tt">offset</span>, and <span class="tt">reference</span>, with <span class="tt">follower = multiplier * (leader - reference) + offset</span>. When <span class="tt">reference</span> is zero, the mapping matches this custom tag and URDF. The leader joint's name is relative to the follower's model, so it can name a joint in a nested model (e.g., <span class="tt">inner::leader</span>). Drake only installs a coupler when both the follower and the leader joints have one degree of freedom; if either has more (e.g., a universal joint), the mimic element is ignored with a warning. It is an error for the element to name an axis that its joint does not have (e.g., an <span class="tt">axis2</span> on a revolute joint, or any axis of a weld joint).</p>
+<p>A mimic element, official or custom, on a <span class="tt">//world/joint</span> is an error, because world joints must be fixed and so have no degree of freedom to couple.</p>
 <h2 class="doxsection"><a class="anchor" id="tag_drake_mu_dynamic"></a>
 drake:mu_dynamic</h2>
 <ul>
