@@ -224,7 +224,7 @@ the yaml data from a file instead of memory.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pydrake.common.yaml.yaml_load_typed">
-<span class="sig-prename descclassname"><span class="pre">pydrake.common.yaml.</span></span><span class="sig-name descname"><span class="pre">yaml_load_typed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">schema</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defaults</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_yaml_with_no_schema</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_schema_with_no_yaml</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">retain_map_defaults</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pydrake.common.yaml.yaml_load_typed" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">pydrake.common.yaml.</span></span><span class="sig-name descname"><span class="pre">yaml_load_typed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">schema</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defaults</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_yaml_with_no_schema</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_schema_with_no_yaml</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">retain_map_defaults</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pydrake.common.yaml.yaml_load_typed" title="Link to this definition"></a></dt>
 <dd><p>Loads either a <code class="docutils literal notranslate"><span class="pre">data</span></code> str or a <code class="docutils literal notranslate"><span class="pre">filename</span></code> against the given
 <code class="docutils literal notranslate"><span class="pre">schema</span></code> type and returns an instance of that type.</p>
 <p>This mimics the C++ function <code class="docutils literal notranslate"><span class="pre">drake::common::yaml::LoadYamlFile</span></code>.
@@ -251,19 +251,25 @@ constructor.</p></li>
 pairs that are specified by the schema being parsed into. In other
 words, the schema argument provides only an incomplete schema for
 the YAML data. This allows for parsing only a subset of the YAML
-data.</p></li>
+data. When not provided defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
 <li><p><strong>allow_schema_with_no_yaml</strong> – Allows the schema to provide more key-value
 pairs than are present in the YAML data. In other words, objects
 can have default values that are left intact unless the YAML data
-provides a value.</p></li>
+provides a value. When not provided currently defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>,
+but see below.</p></li>
 <li><p><strong>retain_map_defaults</strong> – If set to true, when parsing a Mapping the loader
 will merge the YAML data into the destination, instead of replacing
 the dict contents entirely. In other words, a Mapping field in a
 schema can have default values that are left intact unless the YAML
-data provides a value <em>for that specific key</em>.</p></li>
+data provides a value <em>for that specific key</em>. When not provided
+currently defaults to <code class="docutils literal notranslate"><span class="pre">True</span></code>, but see below.</p></li>
 </ul>
 </dd>
 </dl>
+<p>Currently <code class="docutils literal notranslate"><span class="pre">allow_schema_with_no_yaml</span></code> and <code class="docutils literal notranslate"><span class="pre">retain_map_defaults</span></code> default
+to <code class="docutils literal notranslate"><span class="pre">True</span></code>, but after 2027-04-01 they will change to <code class="docutils literal notranslate"><span class="pre">defaults</span> <span class="pre">is</span> <span class="pre">not</span>
+<span class="pre">None</span></code> to match C++ behavior. Callers who intend to load partial YAML should
+pass <code class="docutils literal notranslate"><span class="pre">defaults=MySchema()</span></code> not <code class="docutils literal notranslate"><span class="pre">schema=MySchema</span></code>.</p>
 </dd></dl>
 
 </section>

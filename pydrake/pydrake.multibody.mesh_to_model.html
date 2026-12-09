@@ -211,24 +211,13 @@ relative to the mesh’s origin).</p>
 <p><strong>Packages</strong>:</p>
 <blockquote>
 <div><p>If the mesh is used in a &lt;visual&gt; or &lt;collision&gt; element (see above) the
-mesh must be referenced via some url. The default mesh url is a simple
-relative path assuming the SDFormat file and mesh files are in the same
-directory. There are two alternatives: create/use a package at the mesh
-file location or specify a package.</p>
+mesh must be referenced via some url. By default, the tool creates/uses a
+package at the mesh file location. There are two alternatives: specify a
+package, or reference the mesh by a plain relative path.</p>
 <blockquote>
-<div><p>Default behavior:</p>
+<div><p>Default behavior (same as –package=auto):</p>
 <blockquote>
-<div><p>When calling:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mesh_to_model</span> <span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">my_models</span><span class="o">/</span><span class="n">mesh</span><span class="o">.</span><span class="n">obj</span>
-</pre></div>
-</div>
-<p>the resulting mesh’s &lt;uri&gt; element will look like:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">uri</span><span class="o">&gt;</span><span class="n">mesh</span><span class="o">.</span><span class="n">obj</span><span class="o">&lt;/</span><span class="n">uri</span><span class="o">&gt;</span>
-</pre></div>
-</div>
-<p>This uri resolution is not SDFormat standard but is acceptable as a
-Drake parser extension. It is your responsibility to place the mesh
-in the same folder as the sdf.</p>
+<div><p>See “Create/use package at mesh file location” below.</p>
 </div></blockquote>
 <p>Specify package:</p>
 <blockquote>
@@ -249,11 +238,12 @@ mesh file must live somewhere underneath the package.xml directory.</p>
 <p>Create/use package at mesh file location:</p>
 <blockquote>
 <div><p>When calling:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mesh_to_model</span> <span class="o">--</span><span class="n">package</span><span class="o">=</span><span class="n">auto</span> <span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">my_models</span><span class="o">/</span><span class="n">mesh</span><span class="o">.</span><span class="n">obj</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mesh_to_model</span> <span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">my_models</span><span class="o">/</span><span class="n">mesh</span><span class="o">.</span><span class="n">obj</span>
 </pre></div>
 </div>
-<p>the program will look for the existence of
-path/to/my_models/package.xml. If it doesn’t exist, it will be
+<p>(or, equivalently, with –package=auto), the program will look for
+the existence of path/to/my_models/package.xml. If it doesn’t
+exist, it will be
 created. The resulting mesh’s &lt;uri&gt; element will look like:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">uri</span><span class="o">&gt;</span><span class="n">package</span><span class="p">:</span><span class="o">//</span><span class="n">my_models</span><span class="o">/</span><span class="n">mesh</span><span class="o">.</span><span class="n">obj</span><span class="o">&lt;/</span><span class="n">uri</span><span class="o">&gt;</span>
 </pre></div>
@@ -263,6 +253,23 @@ meaningless values (see
 <a class="reference external" href="http://wiki.ros.org/Manifest#catkin.2Fpackage.xml.Required_Tags">http://wiki.ros.org/Manifest#catkin.2Fpackage.xml.Required_Tags</a>).
 Any error in reading or writing the file will cause the program to
 fail.</p>
+<p>Note that a parser can resolve the resulting URI only once the
+package is known to it (e.g., via its PackageMap’s
+AddPackageXml()).</p>
+</div></blockquote>
+<p>Plain relative path:</p>
+<blockquote>
+<div><p>When calling:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mesh_to_model</span> <span class="o">--</span><span class="n">package</span><span class="o">=</span><span class="n">none</span> <span class="n">path</span><span class="o">/</span><span class="n">to</span><span class="o">/</span><span class="n">my_models</span><span class="o">/</span><span class="n">mesh</span><span class="o">.</span><span class="n">obj</span>
+</pre></div>
+</div>
+<p>the resulting mesh’s &lt;uri&gt; element will look like:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">uri</span><span class="o">&gt;</span><span class="n">mesh</span><span class="o">.</span><span class="n">obj</span><span class="o">&lt;/</span><span class="n">uri</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>This uri resolution is not SDFormat standard but is accepted as a
+Drake parser extension, which warns when it is used. It is your
+responsibility to place the mesh in the same folder as the sdf.</p>
 </div></blockquote>
 </div></blockquote>
 </div></blockquote>
