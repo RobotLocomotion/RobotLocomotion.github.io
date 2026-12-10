@@ -1,5 +1,6 @@
 var NAVTREEINDEX77 =
 {
+"classdrake_1_1systems_1_1sensors_1_1_camera_info.html#a3145619e4a819f4ae2ec061893bef1d5":[3,0,0,15,6,5,5],
 "classdrake_1_1systems_1_1sensors_1_1_camera_info.html#a3145619e4a819f4ae2ec061893bef1d5":[5,0,0,14,6,5,5],
 "classdrake_1_1systems_1_1sensors_1_1_camera_info.html#a5260647c6d73b9af547424968d24da09":[3,0,0,15,6,5,7],
 "classdrake_1_1systems_1_1sensors_1_1_camera_info.html#a5260647c6d73b9af547424968d24da09":[5,0,0,14,6,5,7],
@@ -248,6 +249,5 @@ var NAVTREEINDEX77 =
 "classdrake_1_1systems_1_1sensors_1_1_rgbd_sensor_async.html#aa8bd7c099c84f1bce7d7f8e6035c53dd":[3,0,0,15,6,39,19],
 "classdrake_1_1systems_1_1sensors_1_1_rgbd_sensor_async.html#aa8bd7c099c84f1bce7d7f8e6035c53dd":[5,0,0,14,6,39,19],
 "classdrake_1_1systems_1_1sensors_1_1_rgbd_sensor_async.html#aaf2c7a757a0528543c7ed87b67a52021":[3,0,0,15,6,39,4],
-"classdrake_1_1systems_1_1sensors_1_1_rgbd_sensor_async.html#aaf2c7a757a0528543c7ed87b67a52021":[5,0,0,14,6,39,4],
-"classdrake_1_1systems_1_1sensors_1_1_rgbd_sensor_async.html#ab4004bbc0c945bc7ee869b59e8fc0e25":[3,0,0,15,6,39,25]
+"classdrake_1_1systems_1_1sensors_1_1_rgbd_sensor_async.html#aaf2c7a757a0528543c7ed87b67a52021":[5,0,0,14,6,39,4]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX49 =
 {
+"classdrake_1_1solvers_1_1_linear_complementarity_constraint.html#a863f7df9d3ee10378794b4c6842a4377":[2,1,0,35,8],
 "classdrake_1_1solvers_1_1_linear_complementarity_constraint.html#a87eaa18b650b462d4fef460dbe6ca8f9":[2,1,0,35,13],
 "classdrake_1_1solvers_1_1_linear_complementarity_constraint.html#a905e90e7807b0e2b618658970ff6f2e8":[2,1,0,35,4],
 "classdrake_1_1solvers_1_1_linear_complementarity_constraint.html#a9b6a626d0ed58f7766a28b039b797919":[2,1,0,35,11],
@@ -248,6 +249,5 @@ var NAVTREEINDEX49 =
 "classdrake_1_1solvers_1_1_mathematical_program.html#a819e745c1bb12da1806d5d7efec80bce":[2,1,2,187],
 "classdrake_1_1solvers_1_1_mathematical_program.html#a81a184723f3b7f8171f549d7163a9f5b":[2,1,2,92],
 "classdrake_1_1solvers_1_1_mathematical_program.html#a8248c9042b0947f8cb3242ca9b660200":[2,1,2,130],
-"classdrake_1_1solvers_1_1_mathematical_program.html#a83bb9dd09607a749769b9f9102395740":[2,1,2,214],
-"classdrake_1_1solvers_1_1_mathematical_program.html#a856ded9f90eaac91a1c66f2c139566b5":[2,1,2,146]
+"classdrake_1_1solvers_1_1_mathematical_program.html#a83bb9dd09607a749769b9f9102395740":[2,1,2,214]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX85 =
 {
+"namespacedrake.html#ad0aa734ce9343ebf9fdad8e21b6d14fc":[3,0,0,92],
 "namespacedrake.html#ad0dcb5fec94a56bb5d9cb4496aab181c":[3,0,0,166],
 "namespacedrake.html#ad2c80c0eacf567c675541a92ff161fd0":[3,0,0,136],
 "namespacedrake.html#ad43049d1b6ef4ac0baf74355cc5ddfcb":[3,0,0,156],
@@ -248,6 +249,5 @@ var NAVTREEINDEX85 =
 "namespacedrake_1_1logging_1_1level.html#ab7a160a91e3c7f87ee499865ac16711b":[3,0,0,6,0,4],
 "namespacedrake_1_1manipulation.html":[3,0,0,7],
 "namespacedrake_1_1manipulation.html#aa47a5a36aa2f2d7a87737f6f0ebaeaf2":[3,0,0,7,7],
-"namespacedrake_1_1manipulation.html#aaeef16699607384fab726563872b64b9":[3,0,0,7,9],
-"namespacedrake_1_1manipulation.html#ad8ee106dababbf3319fa04af6b58fcae":[3,0,0,7,8]
+"namespacedrake_1_1manipulation.html#aaeef16699607384fab726563872b64b9":[3,0,0,7,9]
 };

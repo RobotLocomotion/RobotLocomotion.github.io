@@ -1,5 +1,6 @@
 var NAVTREEINDEX83 =
 {
+"group__compliant__contact.html":[2,3,0,0],
 "group__contact__defaults.html":[2,3,0,4],
 "group__control.html":[2,4,3],
 "group__control.html#ga3ce69617234714e66386cab8cb03add0":[2,4,3,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX83 =
 "joint__limits_8h.html":[6,0,0,10,13],
 "joint__sliders_8h.html":[6,0,0,8,7,3],
 "joint__stiffness__controller_8h.html":[6,0,0,12,1,4],
-"kalman__filter_8h.html":[6,0,0,12,2,0],
-"kinematic__evaluator__utilities_8h.html":[6,0,0,8,5,15]
+"kalman__filter_8h.html":[6,0,0,12,2,0]
 };

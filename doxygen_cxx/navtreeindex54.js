@@ -1,5 +1,6 @@
 var NAVTREEINDEX54 =
 {
+"classdrake_1_1symbolic_1_1_chebyshev_polynomial.html#aeeb784504d4a07effa2390dd9fd3ef6a":[3,0,0,14,2,2],
 "classdrake_1_1symbolic_1_1_chebyshev_polynomial.html#aeeb784504d4a07effa2390dd9fd3ef6a":[5,0,0,13,2,2],
 "classdrake_1_1symbolic_1_1_chebyshev_polynomial.html#af0ffa99dea4c79064dbc638cee5f4915":[3,0,0,14,2,4],
 "classdrake_1_1symbolic_1_1_chebyshev_polynomial.html#af0ffa99dea4c79064dbc638cee5f4915":[5,0,0,13,2,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX54 =
 "classdrake_1_1symbolic_1_1_expression.html#a82cd272f152b3dbbd1c2811b651994c4":[3,0,0,14,5,148],
 "classdrake_1_1symbolic_1_1_expression.html#a82cd272f152b3dbbd1c2811b651994c4":[5,0,0,13,5,148],
 "classdrake_1_1symbolic_1_1_expression.html#a8667d5dcd0942ed90509dd33f361ab1e":[3,0,0,14,5,125],
-"classdrake_1_1symbolic_1_1_expression.html#a8667d5dcd0942ed90509dd33f361ab1e":[5,0,0,13,5,125],
-"classdrake_1_1symbolic_1_1_expression.html#a8b5a6641d59b4bc6ee08c725e7742b90":[3,0,0,14,5,14]
+"classdrake_1_1symbolic_1_1_expression.html#a8667d5dcd0942ed90509dd33f361ab1e":[5,0,0,13,5,125]
 };

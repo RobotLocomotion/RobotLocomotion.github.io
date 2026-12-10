@@ -1,5 +1,6 @@
 var NAVTREEINDEX47 =
 {
+"classdrake_1_1solvers_1_1_augmented_lagrangian_nonsmooth.html#ade20c93ecb1afefb6ca7e8379101174f":[3,0,0,13,1,0],
 "classdrake_1_1solvers_1_1_augmented_lagrangian_nonsmooth.html#ade20c93ecb1afefb6ca7e8379101174f":[5,0,0,12,1,0],
 "classdrake_1_1solvers_1_1_augmented_lagrangian_nonsmooth.html#ae894d4318528f9e9e0c6babfde782365":[3,0,0,13,1,7],
 "classdrake_1_1solvers_1_1_augmented_lagrangian_nonsmooth.html#ae894d4318528f9e9e0c6babfde782365":[5,0,0,12,1,7],
@@ -248,6 +249,5 @@ var NAVTREEINDEX47 =
 "classdrake_1_1solvers_1_1_evaluator_base.html#a0184613cc2538fda69fa81bacfab9cb6":[3,0,0,13,17,7],
 "classdrake_1_1solvers_1_1_evaluator_base.html#a0184613cc2538fda69fa81bacfab9cb6":[5,0,0,12,17,7],
 "classdrake_1_1solvers_1_1_evaluator_base.html#a02a07120f7c6129f84805da698628514":[3,0,0,13,17,3],
-"classdrake_1_1solvers_1_1_evaluator_base.html#a02a07120f7c6129f84805da698628514":[5,0,0,12,17,3],
-"classdrake_1_1solvers_1_1_evaluator_base.html#a224e4c35014e87139f73f9a517866796":[3,0,0,13,17,18]
+"classdrake_1_1solvers_1_1_evaluator_base.html#a02a07120f7c6129f84805da698628514":[5,0,0,12,17,3]
 };

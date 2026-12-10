@@ -1,5 +1,6 @@
 var NAVTREEINDEX84 =
 {
+"kinematic__evaluator__utilities_8h.html":[6,0,0,8,5,15],
 "kinematic__trajectory__optimization_8h.html":[6,0,0,10,4,4],
 "kinematics__vector_8h.html":[6,0,0,4,27],
 "knot__vector__type_8h.html":[6,0,0,7,21],
@@ -248,6 +249,5 @@ var NAVTREEINDEX84 =
 "namespacedrake.html#acbd230a9a1c01f99255cff20bbaf543e":[3,0,0,118],
 "namespacedrake.html#acd67fb791be292c340610dbcbd9b5b8f":[3,0,0,177],
 "namespacedrake.html#acda0b15d77e4c1701d160b17a2cb2ea8":[3,0,0,95],
-"namespacedrake.html#acfe2dee57bc492bfbd96fe078b65ab00":[3,0,0,68],
-"namespacedrake.html#ad0aa734ce9343ebf9fdad8e21b6d14fc":[3,0,0,92]
+"namespacedrake.html#acfe2dee57bc492bfbd96fe078b65ab00":[3,0,0,68]
 };

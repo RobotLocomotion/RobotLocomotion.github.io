@@ -53,6 +53,7 @@ var namespacedrake_1_1math =
     [ "ExtractPrincipalSubmatrix", "namespacedrake_1_1math.html#aa16b8b886b1a84d38cf5de14e0780df0", null ],
     [ "ExtractValue", "namespacedrake_1_1math.html#a483ac3b69e4ce09af0b0d977128ed769", null ],
     [ "ExtractValue", "namespacedrake_1_1math.html#a511506438ea2d8b648ef31f7957f118b", null ],
+    [ "FindQuadraticRealRoots", "namespacedrake_1_1math.html#a4f7b3b21128032bb026ca057585d3e89", null ],
     [ "GeneratePythonCsc", "namespacedrake_1_1math.html#a2480fec6f9cfe246f8175e674d45341a", null ],
     [ "GetDerivativeSize", "namespacedrake_1_1math.html#abff94f9cb54675e2c8979f98feb35324", null ],
     [ "GetLinearSolver", "namespacedrake_1_1math.html#a081ebae497dce90eb2e360cb4cd2d689", null ],

@@ -1,5 +1,6 @@
 var NAVTREEINDEX81 =
 {
+"classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#aa7270c55d80df6ea173269cb29c8c917":[3,0,2,27,3],
 "classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#aa7270c55d80df6ea173269cb29c8c917":[5,0,2,27,3],
 "classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#aaaead712fe7dc29c1799e7d8f77d1cfb":[3,0,2,27,10],
 "classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#aaaead712fe7dc29c1799e7d8f77d1cfb":[5,0,2,27,10],
@@ -248,6 +249,5 @@ var NAVTREEINDEX81 =
 "double__overloads_8h.html":[6,0,0,1,15],
 "doxygen_8h.html":[6,0,0,2,0,0],
 "drake__assert_8h.html":[6,0,0,1,16],
-"drake__assert_8h.html#a0d126d5c79d6e74d5f03f8c81e4b3a63":[6,0,0,1,16,0],
-"drake__assert_8h.html#a259299d4c6118640fbdc9865bad44022":[6,0,0,1,16,3]
+"drake__assert_8h.html#a0d126d5c79d6e74d5f03f8c81e4b3a63":[6,0,0,1,16,0]
 };

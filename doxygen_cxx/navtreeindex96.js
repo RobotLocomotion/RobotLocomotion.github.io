@@ -1,5 +1,8 @@
 var NAVTREEINDEX96 =
 {
+"structdrake_1_1multibody_1_1_door_hinge_config.html#aba281299fb18e40f37c6e1b5dd692da7":[3,0,0,9,40,4],
+"structdrake_1_1multibody_1_1_door_hinge_config.html#aba281299fb18e40f37c6e1b5dd692da7":[5,0,0,8,39,4],
+"structdrake_1_1multibody_1_1_door_hinge_config.html#ae00f12214c519f05c298f29204677c77":[3,0,0,9,40,2],
 "structdrake_1_1multibody_1_1_door_hinge_config.html#ae00f12214c519f05c298f29204677c77":[5,0,0,8,39,2],
 "structdrake_1_1multibody_1_1_externally_applied_spatial_force.html":[3,0,0,9,41],
 "structdrake_1_1multibody_1_1_externally_applied_spatial_force.html":[5,0,0,8,40],
@@ -246,8 +249,5 @@ var NAVTREEINDEX96 =
 "structdrake_1_1multibody_1_1parsing_1_1_add_model_instance.html#add7bef21d74ad018f550899cbf77f851":[5,0,0,8,4,4,1],
 "structdrake_1_1multibody_1_1parsing_1_1_add_weld.html":[3,0,0,9,5,5],
 "structdrake_1_1multibody_1_1parsing_1_1_add_weld.html":[5,0,0,8,4,5],
-"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#a36dbe2aa2c05a792070d7b44d5c06e87":[3,0,0,9,5,5,4],
-"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#a36dbe2aa2c05a792070d7b44d5c06e87":[5,0,0,8,4,5,4],
-"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#a6651775aae5fef2c3cc30dd91b7018ff":[3,0,0,9,5,5,5],
-"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#a6651775aae5fef2c3cc30dd91b7018ff":[5,0,0,8,4,5,5]
+"structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#a36dbe2aa2c05a792070d7b44d5c06e87":[3,0,0,9,5,5,4]
 };

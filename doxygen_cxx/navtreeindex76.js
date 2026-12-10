@@ -1,5 +1,6 @@
 var NAVTREEINDEX76 =
 {
+"classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#ac14ad61d3ecfae4ed57b54c8c3440c3e":[5,0,0,14,1,10,5],
 "classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#ae264134547e7c6cb6ad503b4fef541b7":[3,0,0,15,1,10,7],
 "classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#ae264134547e7c6cb6ad503b4fef541b7":[5,0,0,14,1,10,7],
 "classdrake_1_1systems_1_1estimators_1_1_luenberger_observer.html":[2,2,4,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX76 =
 "classdrake_1_1systems_1_1sensors_1_1_camera_info.html#a123b2aa06c4f7c906822c2bb81c5803a":[3,0,0,15,6,5,4],
 "classdrake_1_1systems_1_1sensors_1_1_camera_info.html#a123b2aa06c4f7c906822c2bb81c5803a":[5,0,0,14,6,5,4],
 "classdrake_1_1systems_1_1sensors_1_1_camera_info.html#a2a47edcba32f94edbb71f18864c70d92":[3,0,0,15,6,5,2],
-"classdrake_1_1systems_1_1sensors_1_1_camera_info.html#a2a47edcba32f94edbb71f18864c70d92":[5,0,0,14,6,5,2],
-"classdrake_1_1systems_1_1sensors_1_1_camera_info.html#a3145619e4a819f4ae2ec061893bef1d5":[3,0,0,15,6,5,5]
+"classdrake_1_1systems_1_1sensors_1_1_camera_info.html#a2a47edcba32f94edbb71f18864c70d92":[5,0,0,14,6,5,2]
 };

@@ -219,7 +219,7 @@ var NAVTREEINDEX21 =
 "classdrake_1_1math_1_1_roll_pitch_yaw.html#a0ae9b896015d8f38533c7ca838a2d38a":[3,0,0,8,12,0],
 "classdrake_1_1math_1_1_roll_pitch_yaw.html#a0ae9b896015d8f38533c7ca838a2d38a":[5,0,0,7,12,0],
 "classdrake_1_1math_1_1_roll_pitch_yaw.html#a11d82684694b95e5a98bc866d8cba9c0":[3,0,0,8,12,40],
-"classdrake_1_1math_1_1_roll_pitch_yaw.html#a11d82684694b95e5a98bc866d8cba9c0":[3,0,0,8,97],
+"classdrake_1_1math_1_1_roll_pitch_yaw.html#a11d82684694b95e5a98bc866d8cba9c0":[3,0,0,8,98],
 "classdrake_1_1math_1_1_roll_pitch_yaw.html#a11d82684694b95e5a98bc866d8cba9c0":[5,0,0,7,12,40],
 "classdrake_1_1math_1_1_roll_pitch_yaw.html#a1963c491b2b030410e51cda8a0c1350a":[3,0,0,8,12,30],
 "classdrake_1_1math_1_1_roll_pitch_yaw.html#a1963c491b2b030410e51cda8a0c1350a":[5,0,0,7,12,30],

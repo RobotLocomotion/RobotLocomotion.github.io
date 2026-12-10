@@ -4320,6 +4320,10 @@ roll-pitch-yaw angles away from gimbal lock).</p>
 </ul>
 </dd>
 </dl>
+<p>Note: The above is for the C++ documentation. In Python, this function
+returns the n matrices as one array of shape (n, 6, n), where n is nq
+for JacobianWrtVariable.kQDot and nv for JacobianWrtVariable.kV. Since
+Python indices start at 0, <code class="docutils literal notranslate"><span class="pre">result[i</span> <span class="pre">-</span> <span class="pre">1]</span></code> is Dᵢ(J𝑠_V_ABp_E).</p>
 </dd></dl>
 
 <dl class="py method">
@@ -10711,6 +10715,10 @@ roll-pitch-yaw angles away from gimbal lock).</p>
 </ul>
 </dd>
 </dl>
+<p>Note: The above is for the C++ documentation. In Python, this function
+returns the n matrices as one array of shape (n, 6, n), where n is nq
+for JacobianWrtVariable.kQDot and nv for JacobianWrtVariable.kV. Since
+Python indices start at 0, <code class="docutils literal notranslate"><span class="pre">result[i</span> <span class="pre">-</span> <span class="pre">1]</span></code> is Dᵢ(J𝑠_V_ABp_E).</p>
 </dd></dl>
 
 <dl class="py method">
@@ -17009,6 +17017,10 @@ roll-pitch-yaw angles away from gimbal lock).</p>
 </ul>
 </dd>
 </dl>
+<p>Note: The above is for the C++ documentation. In Python, this function
+returns the n matrices as one array of shape (n, 6, n), where n is nq
+for JacobianWrtVariable.kQDot and nv for JacobianWrtVariable.kV. Since
+Python indices start at 0, <code class="docutils literal notranslate"><span class="pre">result[i</span> <span class="pre">-</span> <span class="pre">1]</span></code> is Dᵢ(J𝑠_V_ABp_E).</p>
 </dd></dl>
 
 <dl class="py method">
