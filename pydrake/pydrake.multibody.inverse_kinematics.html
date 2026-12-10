@@ -152,19 +152,38 @@
 <p>InverseKinematics module</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="pydrake.multibody.inverse_kinematics.AddMultibodyPlantConstraints">
-<span class="sig-prename descclassname"><span class="pre">pydrake.multibody.inverse_kinematics.</span></span><span class="sig-name descname"><span class="pre">AddMultibodyPlantConstraints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">plant:</span> <span class="pre">object,</span> <span class="pre">q:</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(*)],</span> <span class="pre">prog:</span> <span class="pre">pydrake.solvers.MathematicalProgram,</span> <span class="pre">plant_context:</span> <span class="pre">pydrake.systems.framework.Context</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">pydrake.solvers.Binding</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.solvers.html#pydrake.solvers.Constraint" title="pydrake.solvers.Constraint"><span class="pre">Constraint</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pydrake.multibody.inverse_kinematics.AddMultibodyPlantConstraints" title="Link to this definition"></a></dt>
-<dd><p>For all kinematic constraints associated with <code class="docutils literal notranslate"><span class="pre">plant</span></code> adds a
+<span class="sig-prename descclassname"><span class="pre">pydrake.multibody.inverse_kinematics.</span></span><span class="sig-name descname"><span class="pre">AddMultibodyPlantConstraints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">plant:</span> <span class="pre">object,</span> <span class="pre">q:</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(*)],</span> <span class="pre">prog:</span> <span class="pre">pydrake.solvers.MathematicalProgram,</span> <span class="pre">plant_context:</span> <span class="pre">pydrake.systems.framework.Context</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">position_tolerance:</span> <span class="pre">float</span> <span class="pre">=</span> <span class="pre">1e-08,</span> <span class="pre">angle_tolerance:</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">pydrake.solvers.Binding</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.solvers.html#pydrake.solvers.Constraint" title="pydrake.solvers.Constraint"><span class="pre">Constraint</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pydrake.multibody.inverse_kinematics.AddMultibodyPlantConstraints" title="Link to this definition"></a></dt>
+<dd><p>For all kinematic constraints associated with <code class="docutils literal notranslate"><span class="pre">plant</span></code>, adds a
 corresponding solver::Constraint to <code class="docutils literal notranslate"><span class="pre">prog</span></code>, using decision variables
 <code class="docutils literal notranslate"><span class="pre">q</span></code> to represent the generalized positions of the plant.</p>
 <p>Adds joint limits constraints, unit quaternion constraints, and
 constraints for any locked joints (via Joint::Lock()). Note that you
-must pass a valid <code class="docutils literal notranslate"><span class="pre">plant_context</span></code> to use joint locking.</p>
-<p>Adds constraints for coupler, distance, ball, and weld constraints.
-For a distance constraint with infinite stiffness, it is implemented
-here as a hard kinematic constraint (i.e., d(q) == d₀), instead of a
-soft “spring” force; if the distance constraint has a finite
-stiffness, then no kinematic constraint is imposed based on the
-distance constraint.</p>
+must pass a valid <code class="docutils literal notranslate"><span class="pre">plant_context</span></code> to use joint locking. A locked
+joint is held at its position in <code class="docutils literal notranslate"><span class="pre">plant_context</span></code>, even if that is
+outside its limits. This also sets the initial guess in <code class="docutils literal notranslate"><span class="pre">prog</span></code> for
+the positions of each locked joint, and for each unlocked quaternion
+(to the normalized quaternion in <code class="docutils literal notranslate"><span class="pre">plant_context</span></code>, or to the identity
+if there is no <code class="docutils literal notranslate"><span class="pre">plant_context</span></code>).</p>
+<p>Adds constraints for coupler, distance, ball, weld, and tendon
+constraints. For a distance or tendon constraint with infinite
+stiffness, it is implemented here as a hard kinematic constraint; if
+the constraint has a finite stiffness, then no kinematic constraint is
+imposed based on it. A constraint that is inactive in
+<code class="docutils literal notranslate"><span class="pre">plant_context</span></code> (see MultibodyPlant::SetConstraintActiveStatus()) is
+not imposed. Without a <code class="docutils literal notranslate"><span class="pre">plant_context</span></code>, every constraint counts as
+active, but ball, weld, and distance constraints can’t be imposed at
+all.</p>
+<p>Weld and ball constraints are imposed within a small tolerance rather
+than exactly. Translations are kept to ±`position_tolerance` meters
+and orientation angles kept to ±`angle_tolerance` radians. If
+<code class="docutils literal notranslate"><span class="pre">angle_tolerance</span></code> is not given, it is the same number as
+<code class="docutils literal notranslate"><span class="pre">position_tolerance</span></code> (you can think of that as treating 1 meter as
+the characteristic length of the model, as is reasonable for robots.)
+The default tolerance is smaller than the default feasibility
+tolerances of IPOPT, NLopt, and SNOPT, so the constraints are still
+met as well as those solvers promise, though a solver may meet an
+exact equality more precisely. Zero tolerances impose these
+constraints exactly. Distance constraints are always imposed exactly.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>AddUnitQuaternionConstraintOnPlant() for the unit quaternion
@@ -181,8 +200,10 @@ constraints.</p>
 <li><p><strong>yet supported by this method.</strong> – </p></li>
 <li><p><strong>RuntimeError if prog is nullptr.</strong> – </p></li>
 <li><p><strong>RuntimeError if plant_context is nullptr and one</strong><strong> of </strong><strong>the</strong> – </p></li>
-<li><p><strong>MultibodyPlant constraints requires it.</strong><strong> (</strong><strong>unit quaternion</strong> – </p></li>
-<li><p><strong>constraints and coupler constraints do not</strong><strong>)</strong><strong>.</strong> – </p></li>
+<li><p><strong>MultibodyPlant constraints requires it.</strong><strong> (</strong><strong>unit quaternion</strong><strong>, </strong><strong>coupler</strong><strong>,</strong> – </p></li>
+<li><p><strong>and tendon constraints do not</strong><strong>)</strong><strong>.</strong> – </p></li>
+<li><p><strong>RuntimeError if position_tolerance</strong><strong> or </strong><strong>angle_tolerance is</strong> – </p></li>
+<li><p><strong>negative</strong><strong> or </strong><strong>NaN.</strong> – </p></li>
 </ul>
 </dd>
 </dl>
@@ -2573,6 +2594,9 @@ variables include the generalized position of the robot.</p>
 <p>To perform IK on a subset of the plant, use the constructor overload
 that takes a <code class="docutils literal notranslate"><span class="pre">plant_context</span></code> and use <code class="docutils literal notranslate"><span class="pre">Joint::Lock</span></code> on the joints in
 that Context that should be fixed during IK.</p>
+<p>The constructor imposes the plant’s own constraints (such as welds and
+joint limits) using AddMultibodyPlantConstraints(), with its default
+tolerances.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.inverse_kinematics.InverseKinematics.__init__">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.multibody.plant.html#pydrake.multibody.plant.MultibodyPlant" title="pydrake.multibody.plant.MultibodyPlant"><span class="pre">pydrake.multibody.plant.MultibodyPlant</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">with_joint_limits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.multibody.inverse_kinematics.InverseKinematics.__init__" title="Link to this definition"></a></dt>
@@ -2922,6 +2946,11 @@ and frame B’s orientation. It is denoted as θ_bound in the
 documentation. <code class="docutils literal notranslate"><span class="pre">theta_bound</span></code> is in radians.</p>
 </dd>
 </dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>AddOrientationVectorConstraint(), which converges better when
+θ_bound is zero or small.</p>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -2942,6 +2971,31 @@ to Abar.</p>
 to Bbar.</p>
 </dd>
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">c</span></code>:</dt><dd><p>A scalar cost weight.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.inverse_kinematics.InverseKinematics.AddOrientationVectorConstraint">
+<span class="sig-name descname"><span class="pre">AddOrientationVectorConstraint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameAbar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.multibody.tree.html#pydrake.multibody.tree.Frame" title="pydrake.multibody.tree.Frame"><span class="pre">pydrake.multibody.tree.Frame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">R_AbarA</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RotationMatrix" title="pydrake.math.RotationMatrix"><span class="pre">pydrake.math.RotationMatrix</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">frameBbar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.multibody.tree.html#pydrake.multibody.tree.Frame" title="pydrake.multibody.tree.Frame"><span class="pre">pydrake.multibody.tree.Frame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">R_BbarB</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RotationMatrix" title="pydrake.math.RotationMatrix"><span class="pre">pydrake.math.RotationMatrix</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle_tolerance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pydrake.solvers.Binding</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.solvers.html#pydrake.solvers.Constraint" title="pydrake.solvers.Constraint"><span class="pre">Constraint</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pydrake.multibody.inverse_kinematics.InverseKinematics.AddOrientationVectorConstraint" title="Link to this definition"></a></dt>
+<dd><p>Constrains each component of the Euler vector a_AB = θ⋅k̂ of R_AB, the
+orientation of frame B relative to frame A, to lie within
+±`angle_tolerance`. See OrientationVectorConstraint for details.</p>
+<dl class="simple">
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">frameAbar</span></code>:</dt><dd><p>frame A_bar, the frame A is fixed to frame A_bar.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">R_AbarA</span></code>:</dt><dd><p>The orientation of frame A measured in frame A_bar.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">frameBbar</span></code>:</dt><dd><p>frame B_bar, the frame B is fixed to frame B_bar.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">R_BbarB</span></code>:</dt><dd><p>The orientation of frame B measured in frame B_bar.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">angle_tolerance</span></code>:</dt><dd><p>The bound on the magnitude of each component of a_AB, in radians.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>RuntimeError if angle_tolerance is negative</strong><strong> or </strong><strong>NaN.</strong> – </p>
 </dd>
 </dl>
 </dd></dl>

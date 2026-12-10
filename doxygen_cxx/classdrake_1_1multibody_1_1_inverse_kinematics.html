@@ -156,7 +156,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classdrake_1_1
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Solves an inverse kinematics (IK) problem on a <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html" title="MultibodyPlant is a Drake system framework representation (see systems::System) for the model of a ph...">MultibodyPlant</a>, to find the postures of the robot satisfying certain constraints. </p>
 <p>The decision variables include the generalized position of the robot.</p>
-<p>To perform IK on a subset of the plant, use the constructor overload that takes a <span class="tt">plant_context</span> and use <span class="tt"><a class="el" href="classdrake_1_1multibody_1_1_joint.html#a50c7f850050d4a94641ed72dd2d1968f" title="Lock the joint.">Joint::Lock</a></span> on the joints in that Context that should be fixed during IK. </p>
+<p>To perform IK on a subset of the plant, use the constructor overload that takes a <span class="tt">plant_context</span> and use <span class="tt"><a class="el" href="classdrake_1_1multibody_1_1_joint.html#a50c7f850050d4a94641ed72dd2d1968f" title="Lock the joint.">Joint::Lock</a></span> on the joints in that Context that should be fixed during IK.</p>
+<p>The constructor imposes the plant's own constraints (such as welds and joint limits) using <a class="el" href="namespacedrake_1_1multibody.html#ae2ae31455cf8e07d6ee86aca29f7c401" title="For all kinematic constraints associated with plant, adds a corresponding solver::Constraint to prog,...">AddMultibodyPlantConstraints()</a>, with its default tolerances. </p>
 </div>
 <p><code>#include &lt;drake/multibody/inverse_kinematics/inverse_kinematics.h&gt;</code></p>
 <table class="memberdecls">
@@ -175,6 +176,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ae19a88f45b346d2d37e7e1b2c495c464"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a cost of the form (p_AP - p_AQ)ᵀ C (p_AP - p_AQ), where point P is specified relative to frame A and point Q is specified relative to frame B, and the cost is evaluated in frame A.  <br /></td></tr>
 <tr class="memitem:a48900177032f21de7b7232ea0a318037" id="r_a48900177032f21de7b7232ea0a318037"><td class="memItemLeft"><a class="el" href="classdrake_1_1solvers_1_1_binding.html">solvers::Binding</a>&lt; <a class="el" href="classdrake_1_1solvers_1_1_constraint.html">solvers::Constraint</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a48900177032f21de7b7232ea0a318037">AddOrientationConstraint</a> (const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;frameAbar, const <a class="el" href="classdrake_1_1math_1_1_rotation_matrix.html">math::RotationMatrix</a>&lt; double &gt; &amp;R_AbarA, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;frameBbar, const <a class="el" href="classdrake_1_1math_1_1_rotation_matrix.html">math::RotationMatrix</a>&lt; double &gt; &amp;R_BbarB, double theta_bound)</td></tr>
 <tr class="memdesc:a48900177032f21de7b7232ea0a318037"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constrains that the angle difference θ between the orientation of frame A and the orientation of frame B to satisfy θ ≤ θ_bound.  <br /></td></tr>
+<tr class="memitem:a61065cf8c845e6ffc8a97c8924530459" id="r_a61065cf8c845e6ffc8a97c8924530459"><td class="memItemLeft"><a class="el" href="classdrake_1_1solvers_1_1_binding.html">solvers::Binding</a>&lt; <a class="el" href="classdrake_1_1solvers_1_1_constraint.html">solvers::Constraint</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a61065cf8c845e6ffc8a97c8924530459">AddOrientationVectorConstraint</a> (const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;frameAbar, const <a class="el" href="classdrake_1_1math_1_1_rotation_matrix.html">math::RotationMatrix</a>&lt; double &gt; &amp;R_AbarA, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;frameBbar, const <a class="el" href="classdrake_1_1math_1_1_rotation_matrix.html">math::RotationMatrix</a>&lt; double &gt; &amp;R_BbarB, double angle_tolerance)</td></tr>
+<tr class="memdesc:a61065cf8c845e6ffc8a97c8924530459"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constrains each component of the Euler vector a_AB = θ⋅k̂ of R_AB, the orientation of frame B relative to frame A, to lie within ±<span class="tt">angle_tolerance</span>.  <br /></td></tr>
 <tr class="memitem:ac000dbc95b163716b1e69c640128a770" id="r_ac000dbc95b163716b1e69c640128a770"><td class="memItemLeft"><a class="el" href="classdrake_1_1solvers_1_1_binding.html">solvers::Binding</a>&lt; <a class="el" href="classdrake_1_1solvers_1_1_cost.html">solvers::Cost</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac000dbc95b163716b1e69c640128a770">AddOrientationCost</a> (const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;frameAbar, const <a class="el" href="classdrake_1_1math_1_1_rotation_matrix.html">math::RotationMatrix</a>&lt; double &gt; &amp;R_AbarA, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;frameBbar, const <a class="el" href="classdrake_1_1math_1_1_rotation_matrix.html">math::RotationMatrix</a>&lt; double &gt; &amp;R_BbarB, double c)</td></tr>
 <tr class="memdesc:ac000dbc95b163716b1e69c640128a770"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds a cost of the form <span class="tt">c * (1 - cos(θ))</span>, where θ is the angle between the orientation of frame A and the orientation of frame B, and <code class="param">c</code> is a cost scaling.  <br /></td></tr>
 <tr class="memitem:a74c2d1a2afb33f9212aa98d4b3d7d4b6" id="r_a74c2d1a2afb33f9212aa98d4b3d7d4b6"><td class="memItemLeft"><a class="el" href="classdrake_1_1solvers_1_1_binding.html">solvers::Binding</a>&lt; <a class="el" href="classdrake_1_1solvers_1_1_cost.html">solvers::Cost</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a74c2d1a2afb33f9212aa98d4b3d7d4b6">AddManipulabilityCost</a> (const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;frameA, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;frameB, double c)</td></tr>
@@ -814,6 +817,7 @@ systems::Context&lt;double&gt;* plant_context); </dd></dl>
   </table>
   </dd>
 </dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a61065cf8c845e6ffc8a97c8924530459" title="Constrains each component of the Euler vector a_AB = θ⋅k̂ of R_AB, the orientation of frame B relativ...">AddOrientationVectorConstraint()</a>, which converges better when θ_bound is zero or small. </dd></dl>
 
 </div>
 </div>
@@ -859,6 +863,61 @@ systems::Context&lt;double&gt;* plant_context); </dd></dl>
     <tr><td class="paramname">frameBbar</td><td>A frame on the <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html" title="MultibodyPlant is a Drake system framework representation (see systems::System) for the model of a ph...">MultibodyPlant</a>. </td></tr>
     <tr><td class="paramname">R_BbarB</td><td>The rotation matrix describing the orientation of frame B relative to Bbar. </td></tr>
     <tr><td class="paramname">c</td><td>A scalar cost weight. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a61065cf8c845e6ffc8a97c8924530459" name="a61065cf8c845e6ffc8a97c8924530459"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61065cf8c845e6ffc8a97c8924530459">&#9670;&#160;</a></span>AddOrientationVectorConstraint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdrake_1_1solvers_1_1_binding.html">solvers::Binding</a>&lt; <a class="el" href="classdrake_1_1solvers_1_1_constraint.html">solvers::Constraint</a> &gt; AddOrientationVectorConstraint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>frameAbar</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdrake_1_1math_1_1_rotation_matrix.html">math::RotationMatrix</a>&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>R_AbarA</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>frameBbar</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdrake_1_1math_1_1_rotation_matrix.html">math::RotationMatrix</a>&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>R_BbarB</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>angle_tolerance</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Constrains each component of the Euler vector a_AB = θ⋅k̂ of R_AB, the orientation of frame B relative to frame A, to lie within ±<span class="tt">angle_tolerance</span>. </p>
+<p>See <a class="el" href="classdrake_1_1multibody_1_1_orientation_vector_constraint.html" title="Constrains the orientation of a frame B relative to a frame A through its Euler vector a_AB = θ⋅k̂.">OrientationVectorConstraint</a> for details.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">frameAbar</td><td>frame A_bar, the frame A is fixed to frame A_bar. </td></tr>
+    <tr><td class="paramname">R_AbarA</td><td>The orientation of frame A measured in frame A_bar. </td></tr>
+    <tr><td class="paramname">frameBbar</td><td>frame B_bar, the frame B is fixed to frame B_bar. </td></tr>
+    <tr><td class="paramname">R_BbarB</td><td>The orientation of frame B measured in frame B_bar. </td></tr>
+    <tr><td class="paramname">angle_tolerance</td><td>The bound on the magnitude of each component of a_AB, in radians. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::exception</td><td>if <span class="tt">angle_tolerance</span> is negative or NaN. </td></tr>
   </table>
   </dd>
 </dl>

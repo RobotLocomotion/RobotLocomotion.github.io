@@ -178,7 +178,7 @@ var namespacedrake_1_1multibody =
     ] ],
     [ "AddMultibodyPlant", "namespacedrake_1_1multibody.html#ac4a3829265b73aef3b61b21d2cabe360", null ],
     [ "AddMultibodyPlant", "namespacedrake_1_1multibody.html#aa7aad508c16ccf31531de9b764c6dfb4", null ],
-    [ "AddMultibodyPlantConstraints", "namespacedrake_1_1multibody.html#ac190771ae19f018b68817639354aab61", null ],
+    [ "AddMultibodyPlantConstraints", "namespacedrake_1_1multibody.html#ae2ae31455cf8e07d6ee86aca29f7c401", null ],
     [ "AddMultibodyPlantSceneGraph", "classdrake_1_1multibody_1_1_multibody_plant.html#a8b71553122d35a449d2131789a3f94c2", null ],
     [ "AddMultibodyPlantSceneGraph", "classdrake_1_1multibody_1_1_multibody_plant.html#abee1730bcdfcda3c985ab6e0c2b4e4b0", null ],
     [ "AddSlidingFrictionComplementarityExplicitContactConstraint", "group__solver__evaluators.html#ga8e35302d5c4b1ae6a7c3043ac379d400", null ],

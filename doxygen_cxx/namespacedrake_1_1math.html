@@ -393,6 +393,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a2d0dc847828b4e1ea981cc1d3425cd7d" id="r_a2d0dc847828b4e1ea981cc1d3425cd7d"><td class="memTemplParams" colspan="2">template&lt;typename T = double, class Generator = RandomGenerator&gt; </td></tr>
 <tr class="memitem:a2d0dc847828b4e1ea981cc1d3425cd7d template"><td class="memItemLeft"><a class="el" href="namespacedrake.html#a0ad29daab565ce347c4d1c5aae6a76c2">Vector3</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a2d0dc847828b4e1ea981cc1d3425cd7d">UniformlyRandomRPY</a> (Generator *generator)</td></tr>
 <tr class="memdesc:a2d0dc847828b4e1ea981cc1d3425cd7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generates a rotation (in the roll-pitch-yaw representation) that rotates a point on the unit sphere to another point on the unit sphere with a uniform distribution over the sphere.  <br /></td></tr>
+<tr class="memitem:a4f7b3b21128032bb026ca057585d3e89" id="r_a4f7b3b21128032bb026ca057585d3e89"><td class="memItemLeft">std::array&lt; double, 2 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4f7b3b21128032bb026ca057585d3e89">FindQuadraticRealRoots</a> (double a, double b, double c)</td></tr>
+<tr class="memdesc:a4f7b3b21128032bb026ca057585d3e89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes the real roots of the quadratic polynomial a⋅x² + b⋅x + c.  <br /></td></tr>
 <tr class="memitem:a2139b3a3bd26f433237df5ef0e2c78b9" id="r_a2139b3a3bd26f433237df5ef0e2c78b9"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a2139b3a3bd26f433237df5ef0e2c78b9 template"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a2139b3a3bd26f433237df5ef0e2c78b9">to_string</a> (const <a class="el" href="classdrake_1_1math_1_1_rigid_transform.html">RigidTransform</a>&lt; T &gt; &amp;X)</td></tr>
 <tr class="memitem:a133e7401303c1191fd2363fa630a5aeb" id="r_a133e7401303c1191fd2363fa630a5aeb"><td class="memTemplParams" colspan="2">template&lt;typename Derived&gt; </td></tr>
@@ -1821,6 +1823,47 @@ template&lt;typename Derived&gt; </div>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt">value != nullptr</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a4f7b3b21128032bb026ca057585d3e89" name="a4f7b3b21128032bb026ca057585d3e89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f7b3b21128032bb026ca057585d3e89">&#9670;&#160;</a></span>FindQuadraticRealRoots()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::array&lt; double, 2 &gt; FindQuadraticRealRoots </td>
+          <td>(</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Computes the real roots of the quadratic polynomial a⋅x² + b⋅x + c. </p>
+<p>The roots are returned in ascending order, with NaN padding for missing roots, and finite roots always come before the padding:</p>
+<ul>
+<li>two real roots (including a repeated root): <span class="tt">{x₀, x₁}</span> with x₀ ≤ x₁;</li>
+<li>one real root (i.e., when <span class="tt">a</span> is zero and the polynomial is linear): <span class="tt">{x₀, NaN}</span>;</li>
+<li>no real roots: <span class="tt">{NaN, NaN}</span>. This includes the identically-zero polynomial, whose roots cannot be enumerated.</li>
+</ul>
+<p>The coefficients may have any finite magnitudes, and each reported root is accurate to within a few ulps. A root whose magnitude exceeds the largest finite double is not reported (e.g., the large root of a⋅x² + x - 1 for subnormal <span class="tt">a</span>), and is treated like any other missing root. Because of that rounding error, a root within a few ulps of the largest finite double may likewise go unreported.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::exception</td><td>if any coefficient is not finite. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

@@ -1,5 +1,8 @@
 var NAVTREEINDEX91 =
 {
+"sap__constraint__jacobian_8h.html":[6,0,0,8,2,1,5],
+"sap__contact__problem_8h.html":[6,0,0,8,2,1,6],
+"sap__coupler__constraint_8h.html":[6,0,0,8,2,1,7],
 "sap__distance__constraint_8h.html":[6,0,0,8,2,1,8],
 "sap__driver_8h.html":[6,0,0,8,10,37],
 "sap__fixed__constraint_8h.html":[6,0,0,8,2,1,9],
@@ -69,7 +72,7 @@ var NAVTREEINDEX91 =
 "slicing__and__indexing_8h.html":[6,0,0,8,10,40],
 "sliding__friction__complementarity__constraint_8h.html":[6,0,0,8,8,5],
 "snopt__solver_8h.html":[6,0,0,11,45],
-"soft__min__max_8h.html":[6,0,0,7,33],
+"soft__min__max_8h.html":[6,0,0,7,34],
 "solution__result_8h.html":[6,0,0,11,46],
 "solve_8h.html":[6,0,0,11,47],
 "solver__base_8h.html":[6,0,0,11,48],
@@ -246,8 +249,5 @@ var NAVTREEINDEX91 =
 "structdrake_1_1examples_1_1acrobot_1_1_spong_controller_params_indices.html#abac42d8691d943a26b419e1a97190b61":[5,0,0,2,0,11,3],
 "structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html":[3,0,0,3,1,2],
 "structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html":[5,0,0,2,1,2],
-"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#a79ee1493d9f5d641b2aa17c28020480b":[3,0,0,3,1,2,0],
-"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#a79ee1493d9f5d641b2aa17c28020480b":[5,0,0,2,1,2,0],
-"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#a923a3136a01f740f0f947c4efaed50cc":[3,0,0,3,1,2,3],
-"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#a923a3136a01f740f0f947c4efaed50cc":[5,0,0,2,1,2,3]
+"structdrake_1_1examples_1_1compass__gait_1_1_compass_gait_continuous_state_indices.html#a79ee1493d9f5d641b2aa17c28020480b":[3,0,0,3,1,2,0]
 };

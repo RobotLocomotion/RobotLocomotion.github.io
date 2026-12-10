@@ -1,5 +1,6 @@
 var NAVTREEINDEX46 =
 {
+"classdrake_1_1schema_1_1_distribution.html#ab5a8b55fd572bc105a8346fcc7f3ce93":[3,0,0,12,2,7],
 "classdrake_1_1schema_1_1_distribution.html#ab5a8b55fd572bc105a8346fcc7f3ce93":[5,0,0,11,2,7],
 "classdrake_1_1schema_1_1_distribution_vector.html":[3,0,0,12,3],
 "classdrake_1_1schema_1_1_distribution_vector.html":[5,0,0,11,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX46 =
 "classdrake_1_1solvers_1_1_augmented_lagrangian_nonsmooth.html#acfe641dbcd3033c727209aeb3a864dcb":[3,0,0,13,1,10],
 "classdrake_1_1solvers_1_1_augmented_lagrangian_nonsmooth.html#acfe641dbcd3033c727209aeb3a864dcb":[5,0,0,12,1,10],
 "classdrake_1_1solvers_1_1_augmented_lagrangian_nonsmooth.html#ad35bdcf107e3543fcd46ec4da467c475":[3,0,0,13,1,2],
-"classdrake_1_1solvers_1_1_augmented_lagrangian_nonsmooth.html#ad35bdcf107e3543fcd46ec4da467c475":[5,0,0,12,1,2],
-"classdrake_1_1solvers_1_1_augmented_lagrangian_nonsmooth.html#ade20c93ecb1afefb6ca7e8379101174f":[3,0,0,13,1,0]
+"classdrake_1_1solvers_1_1_augmented_lagrangian_nonsmooth.html#ad35bdcf107e3543fcd46ec4da467c475":[5,0,0,12,1,2]
 };

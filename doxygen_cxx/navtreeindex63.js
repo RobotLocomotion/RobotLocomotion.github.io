@@ -1,5 +1,6 @@
 var NAVTREEINDEX63 =
 {
+"classdrake_1_1systems_1_1_diagram_builder.html#ae8a44a2dfe05cf9e0ffce42b77187427":[3,0,0,15,31,3],
 "classdrake_1_1systems_1_1_diagram_builder.html#ae8a44a2dfe05cf9e0ffce42b77187427":[5,0,0,14,31,3],
 "classdrake_1_1systems_1_1_diagram_composite_event_collection.html":[3,0,0,15,32],
 "classdrake_1_1systems_1_1_diagram_composite_event_collection.html":[5,0,0,14,32],
@@ -248,6 +249,5 @@ var NAVTREEINDEX63 =
 "classdrake_1_1systems_1_1_discrete_values.html#a3e55061c1a2d3227fa98fde06050a14a":[5,0,0,14,43,2],
 "classdrake_1_1systems_1_1_discrete_values.html#a4206807ff34bd578f8809f9652b0e3dc":[3,0,0,15,43,9],
 "classdrake_1_1systems_1_1_discrete_values.html#a4206807ff34bd578f8809f9652b0e3dc":[5,0,0,14,43,9],
-"classdrake_1_1systems_1_1_discrete_values.html#a48960531ec96cb9348bfb0ca833e6b0a":[3,0,0,15,43,26],
-"classdrake_1_1systems_1_1_discrete_values.html#a48960531ec96cb9348bfb0ca833e6b0a":[5,0,0,14,43,26]
+"classdrake_1_1systems_1_1_discrete_values.html#a48960531ec96cb9348bfb0ca833e6b0a":[3,0,0,15,43,26]
 };

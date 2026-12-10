@@ -1,5 +1,6 @@
 var NAVTREEINDEX56 =
 {
+"classdrake_1_1symbolic_1_1_formula.html#aea6545b9866491ab6406d9141903d204":[3,0,0,14,6,25],
 "classdrake_1_1symbolic_1_1_formula.html#aea6545b9866491ab6406d9141903d204":[5,0,0,13,6,25],
 "classdrake_1_1symbolic_1_1_formula.html#aebdc9659eb8cc2eb735925fc4f2828ac":[3,0,0,14,6,37],
 "classdrake_1_1symbolic_1_1_formula.html#aebdc9659eb8cc2eb735925fc4f2828ac":[5,0,0,13,6,37],
@@ -248,6 +249,5 @@ var NAVTREEINDEX56 =
 "classdrake_1_1symbolic_1_1_polynomial.html#a70d8f7f9d89ada6b3b0230add0a65420":[3,0,0,14,11,29],
 "classdrake_1_1symbolic_1_1_polynomial.html#a70d8f7f9d89ada6b3b0230add0a65420":[5,0,0,13,11,29],
 "classdrake_1_1symbolic_1_1_polynomial.html#a714081178880dda3a70720c80f807471":[3,0,0,14,11,1],
-"classdrake_1_1symbolic_1_1_polynomial.html#a714081178880dda3a70720c80f807471":[5,0,0,13,11,1],
-"classdrake_1_1symbolic_1_1_polynomial.html#a71a84c4266461dd1f4ee89f5e4442ca5":[3,0,0,14,11,37]
+"classdrake_1_1symbolic_1_1_polynomial.html#a714081178880dda3a70720c80f807471":[5,0,0,13,11,1]
 };

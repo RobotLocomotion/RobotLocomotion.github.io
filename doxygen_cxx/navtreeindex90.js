@@ -1,5 +1,7 @@
 var NAVTREEINDEX90 =
 {
+"namespacedrake_1_1trajectories.html":[3,0,0,16],
+"namespacedrake_1_1visualization.html":[3,0,0,17],
 "namespacedrake_1_1visualization.html#a2611bfc997016fdb2bd4129a93efcfe3":[3,0,0,17,7],
 "namespacedrake_1_1visualization.html#a851259fd997a44d4b42f0816c01f9e4a":[3,0,0,17,6],
 "namespacedrake_1_1yaml.html":[3,0,0,18],
@@ -187,6 +189,7 @@ var NAVTREEINDEX90 =
 "rational__function_8h.html":[6,0,0,1,3,14],
 "read__gltf__to__memory_8h.html":[6,0,0,4,44],
 "read__obj_8h.html":[6,0,0,4,45],
+"real__roots_8h.html":[6,0,0,7,29],
 "realtime__rate__calculator_8h.html":[6,0,0,12,0,14],
 "reduced__mapping_8h.html":[6,0,0,8,2,0,24],
 "region__of__attraction_8h.html":[6,0,0,12,0,15],
@@ -219,7 +222,7 @@ var NAVTREEINDEX90 =
 "rgbd__sensor__async_8h.html":[6,0,0,12,8,16],
 "rgbd__sensor__discrete_8h.html":[6,0,0,12,8,17],
 "rigid__body_8h.html":[6,0,0,8,13,45],
-"rigid__transform_8h.html":[6,0,0,7,29],
+"rigid__transform_8h.html":[6,0,0,7,30],
 "rimless__wheel_8h.html":[6,0,0,3,4,0],
 "rimless__wheel__continuous__state_8h.html":[6,0,0,3,4,1],
 "rimless__wheel__geometry_8h.html":[6,0,0,3,4,2],
@@ -230,12 +233,12 @@ var NAVTREEINDEX90 =
 "robot__diagram__builder_8h.html":[6,0,0,10,19],
 "robot__plan__interpolator_8h.html":[6,0,0,6,4,5],
 "robot__plan__utils_8h.html":[6,0,0,6,4,6],
-"roll__pitch__yaw_8h.html":[6,0,0,7,30],
+"roll__pitch__yaw_8h.html":[6,0,0,7,31],
 "rotary__encoders_8h.html":[6,0,0,12,8,18],
 "rotation_8h.html":[6,0,0,1,2,0],
 "rotation__constraint_8h.html":[6,0,0,11,39],
-"rotation__conversion__gradient_8h.html":[6,0,0,7,31],
-"rotation__matrix_8h.html":[6,0,0,7,32],
+"rotation__conversion__gradient_8h.html":[6,0,0,7,32],
+"rotation__matrix_8h.html":[6,0,0,7,33],
 "rotational__inertia_8h.html":[6,0,0,8,13,46],
 "rpc__pipe__temp__directory_8h.html":[6,0,0,1,1,1],
 "rpy__ball__mobilizer_8h.html":[6,0,0,8,13,47],
@@ -246,8 +249,5 @@ var NAVTREEINDEX90 =
 "runge__kutta5__integrator_8h.html":[6,0,0,12,0,18],
 "sap__ball__constraint_8h.html":[6,0,0,8,2,1,2],
 "sap__constraint_8h.html":[6,0,0,8,2,1,3],
-"sap__constraint__bundle_8h.html":[6,0,0,8,2,1,4],
-"sap__constraint__jacobian_8h.html":[6,0,0,8,2,1,5],
-"sap__contact__problem_8h.html":[6,0,0,8,2,1,6],
-"sap__coupler__constraint_8h.html":[6,0,0,8,2,1,7]
+"sap__constraint__bundle_8h.html":[6,0,0,8,2,1,4]
 };

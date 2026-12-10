@@ -166,6 +166,9 @@ MJCF (Mujoco XML) Support</h1>
 <h2 class="doxsection"><a class="anchor" id="mjcf_joint_dry_friction"></a>
 Joint dry friction</h2>
 <p>The <span class="tt">//joint/@frictionloss</span> attribute sets the dry friction of a joint, with the same rules as for SDFormat; see <a class="el" href="#sdf_joint_dry_friction" title="Joint dry friction">Joint dry friction</a>. A <span class="tt">free</span> joint adds no Joint to the MultibodyPlant, so a non-zero <span class="tt">frictionloss</span> on it is ignored, and a warning reports that fact.</p>
+<h2 class="doxsection"><a class="anchor" id="mjcf_inertial"></a>
+Invalid inertial properties</h2>
+<p>The <span class="tt">//body/inertial</span> tag follows the same rules as URDF for physically invalid mass properties; see <a class="el" href="#urdf_optional_inertial" title="Optional link inertial properties">Optional link inertial properties</a>. Drake warns and substitutes plausible mass properties: a solid sphere of 1 kg with the density of water, centered at the inertial frame's origin. With strict parsing, the warning is an error. A <span class="tt">mass</span> of zero together with zero inertia is valid, and means the body is massless.</p>
 <h2 class="doxsection"><a class="anchor" id="mjcf_camera"></a>
 MuJoCo camera support</h2>
 <p>The MuJoCo camera element is supported (with any unsupported attributes emitting the standard parser warnings). To parse cameras, you must register a DiagramBuilder with the Parser, and the MultibodyPlant must have a registered SceneGraph. The parser will call ApplyCameraConfig() to produce a camera named "{model_instance_name}/{mjcf_camera_name}", where a default {mjcf_camera_name} of "camera{i}" for the ith camera (starting from 0) will be provided if no name is specified in the xml. Note that calling <span class="tt">MultibodyPlant::RenameModelInstance</span> after parsing will not update the camera name.</p>

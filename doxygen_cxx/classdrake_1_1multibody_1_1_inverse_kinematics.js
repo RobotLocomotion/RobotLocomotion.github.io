@@ -14,6 +14,7 @@ var classdrake_1_1multibody_1_1_inverse_kinematics =
     [ "AddMinimumDistanceUpperBoundConstraint", "classdrake_1_1multibody_1_1_inverse_kinematics.html#acb88e51c9d18bcf7da15cd6f5da30dde", null ],
     [ "AddOrientationConstraint", "classdrake_1_1multibody_1_1_inverse_kinematics.html#a48900177032f21de7b7232ea0a318037", null ],
     [ "AddOrientationCost", "classdrake_1_1multibody_1_1_inverse_kinematics.html#ac000dbc95b163716b1e69c640128a770", null ],
+    [ "AddOrientationVectorConstraint", "classdrake_1_1multibody_1_1_inverse_kinematics.html#a61065cf8c845e6ffc8a97c8924530459", null ],
     [ "AddPointToLineDistanceConstraint", "classdrake_1_1multibody_1_1_inverse_kinematics.html#a8640101a78303ea3fb07cf7063661483", null ],
     [ "AddPointToPointDistanceConstraint", "classdrake_1_1multibody_1_1_inverse_kinematics.html#a4d8aebd78831688e8c1bb899d28ceed1", null ],
     [ "AddPolyhedronConstraint", "classdrake_1_1multibody_1_1_inverse_kinematics.html#a9a77ae06ea88d1c5a68025faca73e5dc", null ],

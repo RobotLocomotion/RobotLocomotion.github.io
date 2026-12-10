@@ -29,6 +29,7 @@ var dir_fc0178d6978c9fa2cad6ef3e048a60a7 =
     [ "quadratic_form.h", "quadratic__form_8h.html", "quadratic__form_8h" ],
     [ "quaternion.h", "quaternion_8h.html", "quaternion_8h" ],
     [ "random_rotation.h", "random__rotation_8h.html", "random__rotation_8h" ],
+    [ "real_roots.h", "real__roots_8h.html", "real__roots_8h" ],
     [ "rigid_transform.h", "rigid__transform_8h.html", "rigid__transform_8h" ],
     [ "roll_pitch_yaw.h", "roll__pitch__yaw_8h.html", "roll__pitch__yaw_8h" ],
     [ "rotation_conversion_gradient.h", "rotation__conversion__gradient_8h.html", "rotation__conversion__gradient_8h" ],

@@ -1,5 +1,6 @@
 var NAVTREEINDEX64 =
 {
+"classdrake_1_1systems_1_1_discrete_values.html#a48960531ec96cb9348bfb0ca833e6b0a":[5,0,0,14,43,26],
 "classdrake_1_1systems_1_1_discrete_values.html#a48e361c231c782cdac323c984c603b39":[3,0,0,15,43,30],
 "classdrake_1_1systems_1_1_discrete_values.html#a48e361c231c782cdac323c984c603b39":[5,0,0,14,43,30],
 "classdrake_1_1systems_1_1_discrete_values.html#a63ca2240bf3ca9a26641a5e6c7bc6b83":[3,0,0,15,43,13],
@@ -248,6 +249,5 @@ var NAVTREEINDEX64 =
 "classdrake_1_1systems_1_1_hermitian_dense_output.html#a66a2626184670ebcb8c1d1460a1278f6":[5,0,0,14,52,15],
 "classdrake_1_1systems_1_1_hermitian_dense_output.html#a81554d9218cfc2a074c9d5d37e423fb5":[3,0,0,15,52,12],
 "classdrake_1_1systems_1_1_hermitian_dense_output.html#a81554d9218cfc2a074c9d5d37e423fb5":[5,0,0,14,52,12],
-"classdrake_1_1systems_1_1_hermitian_dense_output.html#a89254cb7b16ec322ca3bb358823a66fe":[3,0,0,15,52,4],
-"classdrake_1_1systems_1_1_hermitian_dense_output.html#a89254cb7b16ec322ca3bb358823a66fe":[5,0,0,14,52,4]
+"classdrake_1_1systems_1_1_hermitian_dense_output.html#a89254cb7b16ec322ca3bb358823a66fe":[3,0,0,15,52,4]
 };

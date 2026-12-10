@@ -1,5 +1,6 @@
 var NAVTREEINDEX69 =
 {
+"classdrake_1_1systems_1_1_runge_kutta5_integrator.html#a571ccaa9e4261760a7d130eac5a2994e":[2,4,0,0,7,3],
 "classdrake_1_1systems_1_1_runge_kutta5_integrator.html#a72b04787b08462b346f23a5d0abe4d20":[2,4,0,0,7,2],
 "classdrake_1_1systems_1_1_runge_kutta5_integrator.html#a7932e0cc0f116b8a625cb025616d73ab":[2,4,0,0,7,4],
 "classdrake_1_1systems_1_1_runge_kutta5_integrator.html#ad39cfca6f1bd46f50789f96a24fe419e":[2,4,0,0,7,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX69 =
 "classdrake_1_1systems_1_1_single_output_vector_source.html#aca6f8e67c84002d370adc33f059a4424":[5,0,0,14,96,3],
 "classdrake_1_1systems_1_1_single_output_vector_source.html#ae87bd335653b9fea1fba19f6cc48d189":[3,0,0,15,96,11],
 "classdrake_1_1systems_1_1_single_output_vector_source.html#ae87bd335653b9fea1fba19f6cc48d189":[5,0,0,14,96,11],
-"classdrake_1_1systems_1_1_sparse_matrix_gain.html":[2,2,2,27],
-"classdrake_1_1systems_1_1_sparse_matrix_gain.html#a1f2beed34db4de4574189ac9b5428040":[2,2,2,27,2]
+"classdrake_1_1systems_1_1_sparse_matrix_gain.html":[2,2,2,27]
 };

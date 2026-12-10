@@ -1,5 +1,8 @@
 var NAVTREEINDEX94 =
 {
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a062c6da15d212c9c5e0a29d995154de8":[2,4,2,4,2,2,1],
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a37ff9ce4be74e434d4ae243886bdfec4":[2,4,2,4,2,2,4],
+"structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a43e8714b40173a77af7f0a58cb4d4979":[2,4,2,4,2,2,7],
 "structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a7050d70ed81f01681f1068707d6245d6":[2,4,2,4,2,2,3],
 "structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a775c9a4b9610fd10eec1445d1e021adf":[2,4,2,4,2,2,6],
 "structdrake_1_1geometry_1_1optimization_1_1_cspace_free_polytope_1_1_separation_certificate.html#a90aaca4c58e2500a5b55a8564de82cbc":[2,4,2,4,2,2,5],
@@ -246,8 +249,5 @@ var NAVTREEINDEX94 =
 "structdrake_1_1geometry_1_1render_1_1_light_parameter.html#abe60a2ebe324a7ec86e5bd0024febf2e":[3,0,0,4,2,5,5],
 "structdrake_1_1geometry_1_1render_1_1_light_parameter.html#abe60a2ebe324a7ec86e5bd0024febf2e":[5,0,0,3,1,4,5],
 "structdrake_1_1geometry_1_1render_1_1_light_parameter.html#aced78e83d6ebcea2c5e1419c05c4719d":[3,0,0,4,2,5,7],
-"structdrake_1_1geometry_1_1render_1_1_light_parameter.html#aced78e83d6ebcea2c5e1419c05c4719d":[5,0,0,3,1,4,7],
-"structdrake_1_1geometry_1_1render_1_1_light_parameter.html#ae79058e72ae4c657ddc14a966ef045dd":[3,0,0,4,2,5,2],
-"structdrake_1_1geometry_1_1render_1_1_light_parameter.html#ae79058e72ae4c657ddc14a966ef045dd":[5,0,0,3,1,4,2],
-"structdrake_1_1is__eigen__nonvector__expression__double__pair.html":[3,0,0,28]
+"structdrake_1_1geometry_1_1render_1_1_light_parameter.html#aced78e83d6ebcea2c5e1419c05c4719d":[5,0,0,3,1,4,7]
 };

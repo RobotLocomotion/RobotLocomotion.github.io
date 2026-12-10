@@ -1,5 +1,8 @@
 var NAVTREEINDEX95 =
 {
+"structdrake_1_1geometry_1_1render_1_1_light_parameter.html#ae79058e72ae4c657ddc14a966ef045dd":[3,0,0,4,2,5,2],
+"structdrake_1_1geometry_1_1render_1_1_light_parameter.html#ae79058e72ae4c657ddc14a966ef045dd":[5,0,0,3,1,4,2],
+"structdrake_1_1is__eigen__nonvector__expression__double__pair.html":[3,0,0,28],
 "structdrake_1_1is__eigen__nonvector__expression__double__pair.html":[5,0,0,27],
 "structdrake_1_1is__eigen__nonvector__of.html":[3,0,0,29],
 "structdrake_1_1is__eigen__nonvector__of.html":[5,0,0,28],
@@ -246,8 +249,5 @@ var NAVTREEINDEX95 =
 "structdrake_1_1multibody_1_1_door_hinge_config.html#a952e3892ae1c82e97ef660d78fba0db2":[3,0,0,9,40,6],
 "structdrake_1_1multibody_1_1_door_hinge_config.html#a952e3892ae1c82e97ef660d78fba0db2":[5,0,0,8,39,6],
 "structdrake_1_1multibody_1_1_door_hinge_config.html#aacf351ea5aed0b77d57004ad6f67c5f1":[3,0,0,9,40,3],
-"structdrake_1_1multibody_1_1_door_hinge_config.html#aacf351ea5aed0b77d57004ad6f67c5f1":[5,0,0,8,39,3],
-"structdrake_1_1multibody_1_1_door_hinge_config.html#aba281299fb18e40f37c6e1b5dd692da7":[3,0,0,9,40,4],
-"structdrake_1_1multibody_1_1_door_hinge_config.html#aba281299fb18e40f37c6e1b5dd692da7":[5,0,0,8,39,4],
-"structdrake_1_1multibody_1_1_door_hinge_config.html#ae00f12214c519f05c298f29204677c77":[3,0,0,9,40,2]
+"structdrake_1_1multibody_1_1_door_hinge_config.html#aacf351ea5aed0b77d57004ad6f67c5f1":[5,0,0,8,39,3]
 };

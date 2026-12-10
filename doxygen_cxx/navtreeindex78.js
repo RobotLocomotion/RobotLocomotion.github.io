@@ -1,5 +1,6 @@
 var NAVTREEINDEX78 =
 {
+"classdrake_1_1systems_1_1sensors_1_1_rgbd_sensor_async.html#ab4004bbc0c945bc7ee869b59e8fc0e25":[3,0,0,15,6,39,25],
 "classdrake_1_1systems_1_1sensors_1_1_rgbd_sensor_async.html#ab4004bbc0c945bc7ee869b59e8fc0e25":[5,0,0,14,6,39,25],
 "classdrake_1_1systems_1_1sensors_1_1_rgbd_sensor_async.html#ab48e62e87afc69ffa0b512656936128d":[3,0,0,15,6,39,8],
 "classdrake_1_1systems_1_1sensors_1_1_rgbd_sensor_async.html#ab48e62e87afc69ffa0b512656936128d":[5,0,0,14,6,39,8],
@@ -248,6 +249,5 @@ var NAVTREEINDEX78 =
 "classdrake_1_1trajectories_1_1_path_parameterized_trajectory.html#a822fbbf4dc76a7f195ce7e2c06579afb":[3,0,0,16,7,1],
 "classdrake_1_1trajectories_1_1_path_parameterized_trajectory.html#a822fbbf4dc76a7f195ce7e2c06579afb":[5,0,0,15,7,1],
 "classdrake_1_1trajectories_1_1_path_parameterized_trajectory.html#aab6d7d662da5e5b59a7302fd3be3cc0e":[3,0,0,16,7,3],
-"classdrake_1_1trajectories_1_1_path_parameterized_trajectory.html#aab6d7d662da5e5b59a7302fd3be3cc0e":[5,0,0,15,7,3],
-"classdrake_1_1trajectories_1_1_path_parameterized_trajectory.html#ad85e670b6789f99f25fd932419c4f768":[3,0,0,16,7,5]
+"classdrake_1_1trajectories_1_1_path_parameterized_trajectory.html#aab6d7d662da5e5b59a7302fd3be3cc0e":[5,0,0,15,7,3]
 };

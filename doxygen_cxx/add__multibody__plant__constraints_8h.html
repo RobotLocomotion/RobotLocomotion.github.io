@@ -154,6 +154,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('add__multibody
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 <code>#include &quot;<a class="el" href="multibody__plant_8h.html">drake/multibody/plant/multibody_plant.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="mathematical__program_8h.html">drake/solvers/mathematical_program.h</a>&quot;</code><br />
@@ -170,8 +171,8 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ac190771ae19f018b68817639354aab61" id="r_ac190771ae19f018b68817639354aab61"><td class="memItemLeft">std::vector&lt; <a class="el" href="classdrake_1_1solvers_1_1_binding.html">solvers::Binding</a>&lt; <a class="el" href="classdrake_1_1solvers_1_1_constraint.html">solvers::Constraint</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacedrake_1_1multibody.html#ac190771ae19f018b68817639354aab61">AddMultibodyPlantConstraints</a> (const std::shared_ptr&lt; const <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html">MultibodyPlant</a>&lt; double &gt; &gt; &amp;plant, const <a class="el" href="namespacedrake_1_1solvers.html#aca924499b3b011a50d3bd9d051295efa">solvers::VectorXDecisionVariable</a> &amp;q, <a class="el" href="classdrake_1_1solvers_1_1_mathematical_program.html">solvers::MathematicalProgram</a> *prog, <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; double &gt; *plant_context=nullptr)</td></tr>
-<tr class="memdesc:ac190771ae19f018b68817639354aab61"><td class="mdescLeft">&#160;</td><td class="mdescRight">For all kinematic constraints associated with <span class="tt">plant</span> adds a corresponding solver::Constraint to <span class="tt">prog</span>, using decision variables <span class="tt">q</span> to represent the generalized positions of the plant.  <br /></td></tr>
+<tr class="memitem:ae2ae31455cf8e07d6ee86aca29f7c401" id="r_ae2ae31455cf8e07d6ee86aca29f7c401"><td class="memItemLeft">std::vector&lt; <a class="el" href="classdrake_1_1solvers_1_1_binding.html">solvers::Binding</a>&lt; <a class="el" href="classdrake_1_1solvers_1_1_constraint.html">solvers::Constraint</a> &gt; &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacedrake_1_1multibody.html#ae2ae31455cf8e07d6ee86aca29f7c401">AddMultibodyPlantConstraints</a> (const std::shared_ptr&lt; const <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html">MultibodyPlant</a>&lt; double &gt; &gt; &amp;plant, const <a class="el" href="namespacedrake_1_1solvers.html#aca924499b3b011a50d3bd9d051295efa">solvers::VectorXDecisionVariable</a> &amp;q, <a class="el" href="classdrake_1_1solvers_1_1_mathematical_program.html">solvers::MathematicalProgram</a> *prog, <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; double &gt; *plant_context=nullptr, double position_tolerance=1e-8, std::optional&lt; double &gt; angle_tolerance=std::nullopt)</td></tr>
+<tr class="memdesc:ae2ae31455cf8e07d6ee86aca29f7c401"><td class="mdescLeft">&#160;</td><td class="mdescRight">For all kinematic constraints associated with <span class="tt">plant</span>, adds a corresponding solver::Constraint to <span class="tt">prog</span>, using decision variables <span class="tt">q</span> to represent the generalized positions of the plant.  <br /></td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

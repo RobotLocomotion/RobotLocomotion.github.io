@@ -1,5 +1,7 @@
 var NAVTREEINDEX87 =
 {
+"namespacedrake_1_1multibody_1_1hydroelastics.html":[3,0,0,9,3],
+"namespacedrake_1_1multibody_1_1meshcat.html":[3,0,0,9,4],
 "namespacedrake_1_1multibody_1_1meshcat.html#aaef19a49dabf0bd3fe0fd47e32a84706":[3,0,0,9,4,4],
 "namespacedrake_1_1multibody_1_1parsing.html":[3,0,0,9,5],
 "namespacedrake_1_1multibody_1_1parsing.html#a05b18758a36112ada63e0ce2f90dcc15":[3,0,0,9,5,15],
@@ -247,7 +249,5 @@ var NAVTREEINDEX87 =
 "namespacedrake_1_1symbolic.html#a0f7729e9ae50c2b5ca1d86021ad1ae44":[3,0,0,14,25],
 "namespacedrake_1_1symbolic.html#a0f7729e9ae50c2b5ca1d86021ad1ae44acdf5f9e766a4e04d5ac3bf38e82da0f0":[3,0,0,14,25,2],
 "namespacedrake_1_1symbolic.html#a0f7729e9ae50c2b5ca1d86021ad1ae44aea1eea0840dd2bfd79a5cbfdf49ea143":[3,0,0,14,25,1],
-"namespacedrake_1_1symbolic.html#a0f7729e9ae50c2b5ca1d86021ad1ae44af4d2017f452ed392e963b2d8ddf591bb":[3,0,0,14,25,0],
-"namespacedrake_1_1symbolic.html#a10a756a422ebc5e372bb1ecc5ccab5be":[3,0,0,14,147],
-"namespacedrake_1_1symbolic.html#a11eb904ad30c23a3a54c95c38c2f294c":[3,0,0,14,388]
+"namespacedrake_1_1symbolic.html#a0f7729e9ae50c2b5ca1d86021ad1ae44af4d2017f452ed392e963b2d8ddf591bb":[3,0,0,14,25,0]
 };
