@@ -67,7 +67,7 @@ var searchData=
   ['calcgridpoints_64',['CalcGridPoints',['../classdrake_1_1multibody_1_1_toppra.html#ac05332bb6e89f996e9501a52af6e307f',1,'drake::multibody::Toppra']]],
   ['calcgridpointsoptions_65',['CalcGridPointsOptions',['../structdrake_1_1multibody_1_1_calc_grid_points_options.html',1,'drake::multibody']]],
   ['calcheight_66',['CalcHeight',['../classdrake_1_1geometry_1_1_plane.html#aeebed28ea182e50d59d97c22e358a4a2',1,'drake::geometry::Plane']]],
-  ['calchessianspatialvelocity_67',['CalcHessianSpatialVelocity',['../classdrake_1_1multibody_1_1_multibody_plant.html#a29cdf713f8145f0bcca89be3d1fbb7c8',1,'drake::multibody::MultibodyPlant']]],
+  ['calchessianspatialvelocity_67',['CalcHessianSpatialVelocity',['../classdrake_1_1multibody_1_1_multibody_plant.html#a023e88c058f0969e979f74933554c3dd',1,'drake::multibody::MultibodyPlant']]],
   ['calchingeconservativepower_68',['CalcHingeConservativePower',['../classdrake_1_1multibody_1_1_door_hinge.html#a23c73f4faed4d94c062ef26f1143c9ea',1,'drake::multibody::DoorHinge']]],
   ['calchingefrictionaltorque_69',['CalcHingeFrictionalTorque',['../classdrake_1_1multibody_1_1_door_hinge.html#a1a3872435692d59007761e82cb48b17e',1,'drake::multibody::DoorHinge']]],
   ['calchingenonconservativepower_70',['CalcHingeNonConservativePower',['../classdrake_1_1multibody_1_1_door_hinge.html#a94043d3a62a5730d350b5299627853ae',1,'drake::multibody::DoorHinge']]],

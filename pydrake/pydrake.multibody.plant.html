@@ -4251,26 +4251,112 @@ and therefore to a decrease of the gravitational potential energy.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.plant.MultibodyPlant.CalcHessianSpatialVelocity">
 <span class="sig-name descname"><span class="pre">CalcHessianSpatialVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context,</span> <span class="pre">with_respect_to:</span> <span class="pre">pydrake.multibody.tree.JacobianWrtVariable,</span> <span class="pre">frame_B:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">p_BoBp_B:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">frame_A:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">frame_E:</span> <span class="pre">pydrake.multibody.tree.Frame</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#pydrake.multibody.plant.MultibodyPlant.CalcHessianSpatialVelocity" title="Link to this definition"></a></dt>
-<dd><p>For one point Bp fixed/welded to a frame B, calculates H𝑠_V_ABp, the
-derivatives along each of the “speeds” 𝑠 of J𝑠_V_ABp, Bp’s spatial
-velocity Jacobian in frame A with respect to 𝑠 (see
-CalcJacobianSpatialVelocity()).</p>
-<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">H𝑠_V_ABp</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="n">D₁</span><span class="p">(</span><span class="n">J𝑠_V_ABp</span><span class="p">),</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="n">Dₙ</span><span class="p">(</span><span class="n">J𝑠_V_ABp</span><span class="p">)</span><span class="w"> </span><span class="p">]</span><span class="w">    </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">nq</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">nv</span><span class="p">)</span>
+<dd><p>For one point Bp fixed/welded to a frame B, calculates HJ𝑠_V_ABp_E,
+where HJ is a “Hessian-like” quantity associated with J𝑠_V_ABp_E, Bp’s
+spatial velocity Jacobian in frame A with respect to 𝑠, expressed in
+frame E (see CalcJacobianSpatialVelocity()). “Speeds” 𝑠 is either q̇ ≜
+[q̇₁ … q̇ₙ]ᵀ (n = nq = number of generalized positions) or v ≜ [v₁
+… vₙ]ᵀ (n = nv = number of generalized velocities). For readability,
+J𝑠_V_ABp_E is abbreviated J𝑠_E below (J𝑠_A when E = A). The following
+table shows sizes and definitions of symbols used below.</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">Quantity</span><span class="w">        </span><span class="n">Size</span><span class="w">       </span><span class="n">Definition</span>
+<span class="w">  </span><span class="n">𝑠</span><span class="w">               </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="n">q</span><span class="err">̇</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nq</span><span class="p">)</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nv</span><span class="p">)</span>
+<span class="w">  </span><span class="n">V_ABp_E</span><span class="w">         </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="n">Bp</span><span class="err">'</span><span class="n">s</span><span class="w"> </span><span class="n">spatial</span><span class="w"> </span><span class="n">velocity</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">expressed</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">E</span>
+<span class="w">  </span><span class="n">J𝑠_V_ABp_E</span><span class="w">      </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w">      </span><span class="err">∂</span><span class="p">(</span><span class="n">V_ABp_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠</span><span class="p">,</span><span class="w"> </span><span class="n">so</span><span class="w"> </span><span class="n">V_ABp_E</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_V_ABp_E</span><span class="w"> </span><span class="err">⋅</span><span class="w"> </span><span class="n">𝑠</span>
+<span class="w">  </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w">        </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w">      </span><span class="err">∂</span><span class="p">(</span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span><span class="w">   </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="w">  </span><span class="n">HJ𝑠_V_ABp_E</span><span class="w">     </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w">  </span><span class="p">[</span><span class="w"> </span><span class="n">D₁</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">),</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="n">Dₙ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="p">]</span>
+<span class="w">  </span><span class="n">Dᵢⱼ</span><span class="w">             </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="n">column</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span>
+<span class="w">  </span><span class="n">D</span><span class="w">               </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">6</span><span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">array</span><span class="w"> </span><span class="n">whose</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">Dᵢⱼ</span>
+<span class="w">  </span><span class="n">When</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="p">(</span><span class="n">expressed</span><span class="o">-</span><span class="n">in</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="n">omitted</span><span class="p">,</span><span class="w"> </span><span class="n">so</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">A</span><span class="p">)</span><span class="o">:</span>
+<span class="w">  </span><span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w">      </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w">      </span><span class="n">Σᵢ</span><span class="w"> </span><span class="n">𝑠ᵢ</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_A</span><span class="p">)</span>
+<span class="w">  </span><span class="n">S</span><span class="w"> </span><span class="p">(</span><span class="n">symmetric</span><span class="p">)</span><span class="w">   </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">6</span><span class="w">  </span><span class="n">Sᵢⱼ</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="n">½</span><span class="p">(</span><span class="n">Dᵢⱼ</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Dⱼᵢ</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">½</span><span class="err">∂</span><span class="n">²</span><span class="p">(</span><span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">V_ABp</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span><span class="err">∂</span><span class="n">𝑠ⱼ</span>
+<span class="w">  </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">𝑠</span><span class="w">          </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="n">Σᵢ</span><span class="w"> </span><span class="n">Σⱼ</span><span class="w"> </span><span class="n">𝑠ᵢ</span><span class="w"> </span><span class="n">Dᵢⱼ</span><span class="w"> </span><span class="n">𝑠ⱼ</span><span class="w">  </span><span class="p">(</span><span class="o">=</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">𝑠</span><span class="p">)</span>
+<span class="w">  </span><span class="n">A𝑠Bias_ABp</span><span class="w">      </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="p">(</span><span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="p">)</span><span class="w"> </span><span class="n">𝑠</span><span class="w">  </span><span class="p">(</span><span class="o">=</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">𝑠</span><span class="p">)</span>
 </pre></div>
 </div>
-</details><p>Speeds 𝑠 are q̇ ≜ [q̇₁ … q̇ₙ]ᵀ (n = nq = number of generalized
-positions) or v ≜ [v₁ … vₙ]ᵀ (n = nv = number of generalized
-velocities). Since J𝑠_V_ABp_E depends only on the generalized
-positions q, Dᵢ(J𝑠_V_ABp_E) denotes the time derivative in frame E of
-J𝑠_V_ABp_E (i.e., of its elements) when 𝑠 = eᵢ (𝑠ᵢ = 1 and all other
-speeds are zero). For 𝑠 = q̇ this is the partial derivative
-∂(J𝑠_V_ABp_E)/∂qᵢ. For 𝑠 = v it is the directional derivative Σₖ
-∂(J𝑠_V_ABp_E)/∂qₖ ⋅ Nₖᵢ(q), where q̇ = N(q)⋅v (if N(q) exists); the
-two coincide for joints with q̇ = v (e.g., revolute, prismatic, and
-planar joints). Because the derivative is taken in frame E, the choice
-of frame_E changes the result by more than a re-expression. At a break
-in a CurvilinearJoint’s path, where the curvature can jump, the
-derivative is one-sided (from the right).</p>
+</details><p>HJ𝑠_V_ABp_E (n × 6 × n) and D (n × n × 6) hold the same 6n² numbers in
+different orders.</p>
+<p>Equations (1) and (2) below define HJ𝑠_V_ABp_E and Dᵢ(J𝑠_E), whereas
+equations (3) and (4) relate Dᵢ(J𝑠_E) to the partial derivatives
+ᴱ∂(J𝑠_E)/∂qₖ. The note below explains why HJ is “Hessian-like”.</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">HJ𝑠_V_ABp_E</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="n">D₁</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">),</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="n">Dₙ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="p">]</span><span class="w">   </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">nq</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">nv</span><span class="p">)</span><span class="w">      </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">  </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="err">∂</span><span class="p">(</span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span><span class="w">         </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w">                </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="n">Σₖ</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qₖ</span><span class="w"> </span><span class="err">⋅</span><span class="w"> </span><span class="n">Nₖᵢ</span><span class="w">     </span><span class="n">when</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="n">nq</span><span class="p">)</span><span class="w">    </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qᵢ</span><span class="w">              </span><span class="n">when</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q</span><span class="err">̇</span><span class="w">                 </span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</details><p>where q̇ = N(q)⋅v and Nₖᵢ is element (k, i) of N(q) (if N(q) exists).
+Dᵢ(J𝑠_E) is a “directional derivative”, equivalent to evaluating
+ᴱd/dt(J𝑠_E) at 𝑠ᵢ = 1 with all other speeds zero, so it exists even
+where N(q) does not exist (e.g., at a roll-pitch-yaw gimbal lock).</p>
+<p>Equations (3) and (4) follow from definition (2). Since J𝑠_E = J𝑠_E(q)
+depends only on q, its time derivative in E is linear in q̇, and each
+ᴱ∂(J𝑠_E)/∂qₖ is unaffected by a partial derivative with respect to 𝑠ᵢ:</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">Σₖ</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qₖ</span><span class="w"> </span><span class="n">q</span><span class="err">̇</span><span class="n">ₖ</span><span class="w">             </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="n">nq</span><span class="p">)</span>
+<span class="err">∂</span><span class="p">(</span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Σₖ</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qₖ</span><span class="w"> </span><span class="err">∂</span><span class="n">q</span><span class="err">̇</span><span class="n">ₖ</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span>
+<span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="n">Σₖ</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qₖ</span><span class="w"> </span><span class="err">⋅</span><span class="w"> </span><span class="n">Nₖᵢ</span><span class="w">  </span><span class="n">when</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="err">∂</span><span class="n">q</span><span class="err">̇</span><span class="n">ₖ</span><span class="o">/</span><span class="err">∂</span><span class="n">vᵢ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nₖᵢ</span><span class="p">)</span>
+<span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qᵢ</span><span class="w">           </span><span class="n">when</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q</span><span class="err">̇</span><span class="w"> </span><span class="p">(</span><span class="err">∂</span><span class="n">q</span><span class="err">̇</span><span class="o">/</span><span class="err">∂</span><span class="n">q</span><span class="err">̇</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">identity</span><span class="p">)</span>
+</pre></div>
+</div>
+</details><p>Because ᴱd/dt(J𝑠_E) is linear in q̇ and q̇ is linear in 𝑠, ᴱd/dt(J𝑠_E)
+is linear in 𝑠, so ᴱd/dt(J𝑠_E) = Σᵢ ∂(ᴱd/dt J𝑠_E)/∂𝑠ᵢ 𝑠ᵢ. With (2),
+this is</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Σᵢ</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="n">𝑠ᵢ</span><span class="w">                                    </span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</details><p>HJ𝑠_V_ABp_E is related to Bp’s spatial acceleration in A. When frame E
+= A:</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">V_ABp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span>
+<span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="p">(</span><span class="n">V_ABp</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="p">)</span><span class="w"> </span><span class="n">𝑠</span>
+<span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">Σᵢ</span><span class="w"> </span><span class="n">𝑠ᵢ</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_A</span><span class="p">))</span><span class="w"> </span><span class="n">𝑠</span><span class="w">   </span><span class="n">from</span><span class="w"> </span><span class="n">equation</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">𝑠</span><span class="w">  </span><span class="n">where</span><span class="w"> </span><span class="n">Dᵢⱼ</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="n">column</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_A</span><span class="p">)</span>
+<span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">𝑠</span><span class="w">  </span><span class="n">where</span><span class="w"> </span><span class="n">Sᵢⱼ</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="n">½</span><span class="p">(</span><span class="n">Dᵢⱼ</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Dⱼᵢ</span><span class="p">),</span><span class="w"> </span><span class="n">so</span><span class="w"> </span><span class="n">Sᵢⱼ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Sⱼᵢ</span><span class="w"> </span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">A𝑠Bias_ABp</span>
+</pre></div>
+</div>
+</details><p>To prove (6), note that 𝑠ᵀ D 𝑠 means the 6-vector Σᵢⱼ 𝑠ᵢ Dᵢⱼ 𝑠ⱼ.
+Swapping the dummy indices i and j gives the same sum as Σᵢⱼ 𝑠ᵢ Dⱼᵢ
+𝑠ⱼ, since 𝑠ᵢ and 𝑠ⱼ are scalars. Averaging these two expressions gives
+½ Σᵢⱼ 𝑠ᵢ Dᵢⱼ 𝑠ⱼ + ½ Σᵢⱼ 𝑠ᵢ Dⱼᵢ 𝑠ⱼ = Σᵢⱼ 𝑠ᵢ [½(Dᵢⱼ + Dⱼᵢ)] 𝑠ⱼ = 𝑠ᵀ S 𝑠.</p>
+<p>If frame E’s orientation in A is independent of q, these equations
+also hold with every quantity expressed in E (e.g., J𝑠_E and Dᵢ(J𝑠_E)
+replace J𝑠_A and Dᵢ(J𝑠_A)), because Dᵢ(J𝑠_E) is then Dᵢ(J𝑠_A)
+re-expressed in E. A𝑠Bias_ABp (Bp’s bias acceleration in A) is the
+part of ᴬd/dt(V_ABp) that is quadratic in 𝑠 (e.g., centripetal and
+Coriolis accelerations). For 𝑠 = v, CalcBiasSpatialAcceleration()
+computes it more efficiently.</p>
+<p>Some uses for the result returned by this function include:</p>
+<ul class="simple">
+<li><p>Calculations using partial derivatives of J𝑠_V_ABp_E with respect to q,
+e.g., Newton steps in inverse kinematics, gradients of manipulability,
+trajectory-optimization constraints, and partial derivatives of the
+mass matrix or generalized forces Jᵀ⋅F such as [(J𝑠_V_ABp_E)ᵀ F_Bp_E].
+For 𝑠 = q̇, ᴱ∂(Jq̇_V_ABp_E)/∂qᵢ = Dᵢ(Jq̇_V_ABp_E),  from equation (4).
+For 𝑠 = v, ᴱ∂(Jv_V_ABp_E)/∂qₖ = Σᵢ Dᵢ(Jv_V_ABp_E) ⋅ N⁺ᵢₖ(q),
+where N⁺(q) is returned by MakeQDotToVelocityMap().</p></li>
+<li><p>Calculations needing partial derivatives of a Jacobian in a frame other
+than A, e.g., the end-effector or body frame B used by many controllers.</p></li>
+<li><p>Task-space controllers use ᴬd/dt(J𝑠_A), e.g., for the time derivative of
+a null-space projector. To compute it, use frame E = A in equation (5).</p></li>
+<li><p>Linearizing ᴬd/dt(V_ABp) with respect to 𝑠 (e.g., for model-predictive
+control) uses ∂(ᴬd/dt V_ABp)/∂𝑠ⱼ = 2 Σᵢ 𝑠ᵢ Sᵢⱼ (E = A, j = 1 … n).
+Unlike the other uses above, which need Dᵢⱼ (not Sᵢⱼ), this use needs
+only S. Similarly, a solver that reads only one triangle of the Hessian
+∂²(ᴬd/dt V_ABp)/∂𝑠ᵢ∂𝑠ⱼ needs 2Sᵢⱼ (not Dᵢⱼ).</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The special prefix HJ signifies derivatives of a Jacobian, which
+are Hessian-like, but generally not a Hessian. A conventional
+Hessian is the array of second partial derivatives ∂²f/∂qᵢ∂qⱼ of a
+function f(q), i.e., the partial derivatives of the Jacobian
+∂f/∂q, so it is symmetric. In contrast, HJ𝑠_V_ABp_E is generally
+not symmetric (Dᵢⱼ ≠ Dⱼᵢ). For example, asymmetry arises in its
+angular rows because angular velocity is generally not the time
+derivative of any quantity. Its translational rows are a
+conventional Hessian ∂²(p_AoBp_A)/∂qᵢ∂qⱼ when E = A and 𝑠 = q̇,
+but are generally asymmetric otherwise.</p>
+</div>
 <dl class="simple">
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">context</span></code>:</dt><dd><p>The state of the multibody system.</p>
 </dd>
@@ -4284,28 +4370,20 @@ Jacobian <code class="docutils literal notranslate"><span class="pre">J𝑠_V_AB
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">p_BoBp_B</span></code>:</dt><dd><p>A position vector from Bo (frame_B’s origin) to point Bp (regarded
 as fixed/welded to B), expressed in frame_B.</p>
 </dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">frame_A</span></code>:</dt><dd><p>The frame that measures <code class="docutils literal notranslate"><span class="pre">v_ABp</span></code> (Bp’s velocity in A); see
-CalcJacobianSpatialVelocity() for why there is no p_AoAp_A.</p>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">frame_A</span></code>:</dt><dd><p>The frame that measures V_ABp (Bp’s spatial velocity).</p>
 </dd>
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">frame_E</span></code>:</dt><dd><p>The frame in which the derivatives are taken and in which
-<code class="docutils literal notranslate"><span class="pre">J𝑠_V_ABp</span></code> and its derivatives are expressed.</p>
+<code class="docutils literal notranslate"><span class="pre">J𝑠_V_ABp</span></code> and its derivatives are expressed. Changing frame_E
+generally changes the result by more than a re-expression.</p>
 </dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">Hs_V_ABp_E</span></code>:</dt><dd><p>On output, a list of n matrices (resized as needed), where n is
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">HJs_V_ABp_E</span></code>:</dt><dd><p>On output, a list of n matrices (resized as needed), where n is
 the number of elements in 𝑠, whose iᵗʰ element is
 <code class="docutils literal notranslate"><span class="pre">Dᵢ(J𝑠_V_ABp_E)</span></code>, a <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">x</span> <span class="pre">n</span></code> matrix with the same rows and
-columns as <code class="docutils literal notranslate"><span class="pre">J𝑠_V_ABp_E</span></code>. The result is a function of only
-generalized positions q (which are pulled from the context).</p>
+columns as <code class="docutils literal notranslate"><span class="pre">J𝑠_V_ABp_E</span></code>. The result depends on q and the model
+parameters in the context (e.g., a FixedOffsetFrame’s pose), but
+not on its speeds 𝑠.</p>
 </dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>For joints with q̇ ≠ v (e.g., floating and ball joints), the
-partial derivatives of <code class="docutils literal notranslate"><span class="pre">Jv_V_ABp_E</span></code> with respect to q can be
-recovered from the 𝑠 = v result as <code class="docutils literal notranslate"><span class="pre">∂(Jv_V_ABp_E)/∂qₖ</span> <span class="pre">=</span> <span class="pre">Σᵢ</span>
-<span class="pre">Dᵢ(Jv_V_ABp_E)</span> <span class="pre">⋅</span> <span class="pre">N⁺ᵢₖ(q)</span></code>, where <code class="docutils literal notranslate"><span class="pre">N⁺(q)</span></code> is returned by
-MakeQDotToVelocityMap() (valid for unit quaternions and for
-roll-pitch-yaw angles away from gimbal lock).</p>
-</div>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>See Jacobian_functions “Jacobian functions” for related functions.</p>
@@ -4313,13 +4391,18 @@ roll-pitch-yaw angles away from gimbal lock).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if Hs_V_ABp_E is nullptr.</strong> – </p></li>
+<li><p><strong>RuntimeError if HJs_V_ABp_E is nullptr.</strong> – </p></li>
 <li><p><strong>RuntimeError if with_respect_to is JacobianWrtVariable::kQDot</strong> – </p></li>
 <li><p><strong>and a joint with q̇ ≠ v</strong><strong> (</strong><strong>e.g.</strong><strong>, </strong><strong>a floating</strong><strong> or </strong><strong>ball joint</strong><strong>) </strong><strong>is on the</strong> – </p></li>
 <li><p><strong>kinematic path between frame_A and frame_B</strong><strong> (</strong><strong>not yet supported</strong><strong>)</strong><strong>.</strong> – </p></li>
 </ul>
 </dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>At a break in a CurvilinearJoint’s path, where the curvature can
+jump, the derivative is one-sided (from the right).</p>
+</div>
 <p>Note: The above is for the C++ documentation. In Python, this function
 returns the n matrices as one array of shape (n, 6, n), where n is nq
 for JacobianWrtVariable.kQDot and nv for JacobianWrtVariable.kV. Since
@@ -10646,26 +10729,112 @@ and therefore to a decrease of the gravitational potential energy.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.plant.MultibodyPlant_-AutoDiffXd-.CalcHessianSpatialVelocity">
 <span class="sig-name descname"><span class="pre">CalcHessianSpatialVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context_[AutoDiffXd],</span> <span class="pre">with_respect_to:</span> <span class="pre">pydrake.multibody.tree.JacobianWrtVariable,</span> <span class="pre">frame_B:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">p_BoBp_B:</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(3)],</span> <span class="pre">frame_A:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">frame_E:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd]</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#pydrake.multibody.plant.MultibodyPlant_-AutoDiffXd-.CalcHessianSpatialVelocity" title="Link to this definition"></a></dt>
-<dd><p>For one point Bp fixed/welded to a frame B, calculates H𝑠_V_ABp, the
-derivatives along each of the “speeds” 𝑠 of J𝑠_V_ABp, Bp’s spatial
-velocity Jacobian in frame A with respect to 𝑠 (see
-CalcJacobianSpatialVelocity()).</p>
-<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">H𝑠_V_ABp</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="n">D₁</span><span class="p">(</span><span class="n">J𝑠_V_ABp</span><span class="p">),</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="n">Dₙ</span><span class="p">(</span><span class="n">J𝑠_V_ABp</span><span class="p">)</span><span class="w"> </span><span class="p">]</span><span class="w">    </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">nq</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">nv</span><span class="p">)</span>
+<dd><p>For one point Bp fixed/welded to a frame B, calculates HJ𝑠_V_ABp_E,
+where HJ is a “Hessian-like” quantity associated with J𝑠_V_ABp_E, Bp’s
+spatial velocity Jacobian in frame A with respect to 𝑠, expressed in
+frame E (see CalcJacobianSpatialVelocity()). “Speeds” 𝑠 is either q̇ ≜
+[q̇₁ … q̇ₙ]ᵀ (n = nq = number of generalized positions) or v ≜ [v₁
+… vₙ]ᵀ (n = nv = number of generalized velocities). For readability,
+J𝑠_V_ABp_E is abbreviated J𝑠_E below (J𝑠_A when E = A). The following
+table shows sizes and definitions of symbols used below.</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">Quantity</span><span class="w">        </span><span class="n">Size</span><span class="w">       </span><span class="n">Definition</span>
+<span class="w">  </span><span class="n">𝑠</span><span class="w">               </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="n">q</span><span class="err">̇</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nq</span><span class="p">)</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nv</span><span class="p">)</span>
+<span class="w">  </span><span class="n">V_ABp_E</span><span class="w">         </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="n">Bp</span><span class="err">'</span><span class="n">s</span><span class="w"> </span><span class="n">spatial</span><span class="w"> </span><span class="n">velocity</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">expressed</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">E</span>
+<span class="w">  </span><span class="n">J𝑠_V_ABp_E</span><span class="w">      </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w">      </span><span class="err">∂</span><span class="p">(</span><span class="n">V_ABp_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠</span><span class="p">,</span><span class="w"> </span><span class="n">so</span><span class="w"> </span><span class="n">V_ABp_E</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_V_ABp_E</span><span class="w"> </span><span class="err">⋅</span><span class="w"> </span><span class="n">𝑠</span>
+<span class="w">  </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w">        </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w">      </span><span class="err">∂</span><span class="p">(</span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span><span class="w">   </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="w">  </span><span class="n">HJ𝑠_V_ABp_E</span><span class="w">     </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w">  </span><span class="p">[</span><span class="w"> </span><span class="n">D₁</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">),</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="n">Dₙ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="p">]</span>
+<span class="w">  </span><span class="n">Dᵢⱼ</span><span class="w">             </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="n">column</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span>
+<span class="w">  </span><span class="n">D</span><span class="w">               </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">6</span><span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">array</span><span class="w"> </span><span class="n">whose</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">Dᵢⱼ</span>
+<span class="w">  </span><span class="n">When</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="p">(</span><span class="n">expressed</span><span class="o">-</span><span class="n">in</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="n">omitted</span><span class="p">,</span><span class="w"> </span><span class="n">so</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">A</span><span class="p">)</span><span class="o">:</span>
+<span class="w">  </span><span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w">      </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w">      </span><span class="n">Σᵢ</span><span class="w"> </span><span class="n">𝑠ᵢ</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_A</span><span class="p">)</span>
+<span class="w">  </span><span class="n">S</span><span class="w"> </span><span class="p">(</span><span class="n">symmetric</span><span class="p">)</span><span class="w">   </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">6</span><span class="w">  </span><span class="n">Sᵢⱼ</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="n">½</span><span class="p">(</span><span class="n">Dᵢⱼ</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Dⱼᵢ</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">½</span><span class="err">∂</span><span class="n">²</span><span class="p">(</span><span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">V_ABp</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span><span class="err">∂</span><span class="n">𝑠ⱼ</span>
+<span class="w">  </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">𝑠</span><span class="w">          </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="n">Σᵢ</span><span class="w"> </span><span class="n">Σⱼ</span><span class="w"> </span><span class="n">𝑠ᵢ</span><span class="w"> </span><span class="n">Dᵢⱼ</span><span class="w"> </span><span class="n">𝑠ⱼ</span><span class="w">  </span><span class="p">(</span><span class="o">=</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">𝑠</span><span class="p">)</span>
+<span class="w">  </span><span class="n">A𝑠Bias_ABp</span><span class="w">      </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="p">(</span><span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="p">)</span><span class="w"> </span><span class="n">𝑠</span><span class="w">  </span><span class="p">(</span><span class="o">=</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">𝑠</span><span class="p">)</span>
 </pre></div>
 </div>
-</details><p>Speeds 𝑠 are q̇ ≜ [q̇₁ … q̇ₙ]ᵀ (n = nq = number of generalized
-positions) or v ≜ [v₁ … vₙ]ᵀ (n = nv = number of generalized
-velocities). Since J𝑠_V_ABp_E depends only on the generalized
-positions q, Dᵢ(J𝑠_V_ABp_E) denotes the time derivative in frame E of
-J𝑠_V_ABp_E (i.e., of its elements) when 𝑠 = eᵢ (𝑠ᵢ = 1 and all other
-speeds are zero). For 𝑠 = q̇ this is the partial derivative
-∂(J𝑠_V_ABp_E)/∂qᵢ. For 𝑠 = v it is the directional derivative Σₖ
-∂(J𝑠_V_ABp_E)/∂qₖ ⋅ Nₖᵢ(q), where q̇ = N(q)⋅v (if N(q) exists); the
-two coincide for joints with q̇ = v (e.g., revolute, prismatic, and
-planar joints). Because the derivative is taken in frame E, the choice
-of frame_E changes the result by more than a re-expression. At a break
-in a CurvilinearJoint’s path, where the curvature can jump, the
-derivative is one-sided (from the right).</p>
+</details><p>HJ𝑠_V_ABp_E (n × 6 × n) and D (n × n × 6) hold the same 6n² numbers in
+different orders.</p>
+<p>Equations (1) and (2) below define HJ𝑠_V_ABp_E and Dᵢ(J𝑠_E), whereas
+equations (3) and (4) relate Dᵢ(J𝑠_E) to the partial derivatives
+ᴱ∂(J𝑠_E)/∂qₖ. The note below explains why HJ is “Hessian-like”.</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">HJ𝑠_V_ABp_E</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="n">D₁</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">),</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="n">Dₙ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="p">]</span><span class="w">   </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">nq</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">nv</span><span class="p">)</span><span class="w">      </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">  </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="err">∂</span><span class="p">(</span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span><span class="w">         </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w">                </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="n">Σₖ</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qₖ</span><span class="w"> </span><span class="err">⋅</span><span class="w"> </span><span class="n">Nₖᵢ</span><span class="w">     </span><span class="n">when</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="n">nq</span><span class="p">)</span><span class="w">    </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qᵢ</span><span class="w">              </span><span class="n">when</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q</span><span class="err">̇</span><span class="w">                 </span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</details><p>where q̇ = N(q)⋅v and Nₖᵢ is element (k, i) of N(q) (if N(q) exists).
+Dᵢ(J𝑠_E) is a “directional derivative”, equivalent to evaluating
+ᴱd/dt(J𝑠_E) at 𝑠ᵢ = 1 with all other speeds zero, so it exists even
+where N(q) does not exist (e.g., at a roll-pitch-yaw gimbal lock).</p>
+<p>Equations (3) and (4) follow from definition (2). Since J𝑠_E = J𝑠_E(q)
+depends only on q, its time derivative in E is linear in q̇, and each
+ᴱ∂(J𝑠_E)/∂qₖ is unaffected by a partial derivative with respect to 𝑠ᵢ:</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">Σₖ</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qₖ</span><span class="w"> </span><span class="n">q</span><span class="err">̇</span><span class="n">ₖ</span><span class="w">             </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="n">nq</span><span class="p">)</span>
+<span class="err">∂</span><span class="p">(</span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Σₖ</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qₖ</span><span class="w"> </span><span class="err">∂</span><span class="n">q</span><span class="err">̇</span><span class="n">ₖ</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span>
+<span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="n">Σₖ</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qₖ</span><span class="w"> </span><span class="err">⋅</span><span class="w"> </span><span class="n">Nₖᵢ</span><span class="w">  </span><span class="n">when</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="err">∂</span><span class="n">q</span><span class="err">̇</span><span class="n">ₖ</span><span class="o">/</span><span class="err">∂</span><span class="n">vᵢ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nₖᵢ</span><span class="p">)</span>
+<span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qᵢ</span><span class="w">           </span><span class="n">when</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q</span><span class="err">̇</span><span class="w"> </span><span class="p">(</span><span class="err">∂</span><span class="n">q</span><span class="err">̇</span><span class="o">/</span><span class="err">∂</span><span class="n">q</span><span class="err">̇</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">identity</span><span class="p">)</span>
+</pre></div>
+</div>
+</details><p>Because ᴱd/dt(J𝑠_E) is linear in q̇ and q̇ is linear in 𝑠, ᴱd/dt(J𝑠_E)
+is linear in 𝑠, so ᴱd/dt(J𝑠_E) = Σᵢ ∂(ᴱd/dt J𝑠_E)/∂𝑠ᵢ 𝑠ᵢ. With (2),
+this is</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Σᵢ</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="n">𝑠ᵢ</span><span class="w">                                    </span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</details><p>HJ𝑠_V_ABp_E is related to Bp’s spatial acceleration in A. When frame E
+= A:</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">V_ABp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span>
+<span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="p">(</span><span class="n">V_ABp</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="p">)</span><span class="w"> </span><span class="n">𝑠</span>
+<span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">Σᵢ</span><span class="w"> </span><span class="n">𝑠ᵢ</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_A</span><span class="p">))</span><span class="w"> </span><span class="n">𝑠</span><span class="w">   </span><span class="n">from</span><span class="w"> </span><span class="n">equation</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">𝑠</span><span class="w">  </span><span class="n">where</span><span class="w"> </span><span class="n">Dᵢⱼ</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="n">column</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_A</span><span class="p">)</span>
+<span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">𝑠</span><span class="w">  </span><span class="n">where</span><span class="w"> </span><span class="n">Sᵢⱼ</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="n">½</span><span class="p">(</span><span class="n">Dᵢⱼ</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Dⱼᵢ</span><span class="p">),</span><span class="w"> </span><span class="n">so</span><span class="w"> </span><span class="n">Sᵢⱼ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Sⱼᵢ</span><span class="w"> </span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">A𝑠Bias_ABp</span>
+</pre></div>
+</div>
+</details><p>To prove (6), note that 𝑠ᵀ D 𝑠 means the 6-vector Σᵢⱼ 𝑠ᵢ Dᵢⱼ 𝑠ⱼ.
+Swapping the dummy indices i and j gives the same sum as Σᵢⱼ 𝑠ᵢ Dⱼᵢ
+𝑠ⱼ, since 𝑠ᵢ and 𝑠ⱼ are scalars. Averaging these two expressions gives
+½ Σᵢⱼ 𝑠ᵢ Dᵢⱼ 𝑠ⱼ + ½ Σᵢⱼ 𝑠ᵢ Dⱼᵢ 𝑠ⱼ = Σᵢⱼ 𝑠ᵢ [½(Dᵢⱼ + Dⱼᵢ)] 𝑠ⱼ = 𝑠ᵀ S 𝑠.</p>
+<p>If frame E’s orientation in A is independent of q, these equations
+also hold with every quantity expressed in E (e.g., J𝑠_E and Dᵢ(J𝑠_E)
+replace J𝑠_A and Dᵢ(J𝑠_A)), because Dᵢ(J𝑠_E) is then Dᵢ(J𝑠_A)
+re-expressed in E. A𝑠Bias_ABp (Bp’s bias acceleration in A) is the
+part of ᴬd/dt(V_ABp) that is quadratic in 𝑠 (e.g., centripetal and
+Coriolis accelerations). For 𝑠 = v, CalcBiasSpatialAcceleration()
+computes it more efficiently.</p>
+<p>Some uses for the result returned by this function include:</p>
+<ul class="simple">
+<li><p>Calculations using partial derivatives of J𝑠_V_ABp_E with respect to q,
+e.g., Newton steps in inverse kinematics, gradients of manipulability,
+trajectory-optimization constraints, and partial derivatives of the
+mass matrix or generalized forces Jᵀ⋅F such as [(J𝑠_V_ABp_E)ᵀ F_Bp_E].
+For 𝑠 = q̇, ᴱ∂(Jq̇_V_ABp_E)/∂qᵢ = Dᵢ(Jq̇_V_ABp_E),  from equation (4).
+For 𝑠 = v, ᴱ∂(Jv_V_ABp_E)/∂qₖ = Σᵢ Dᵢ(Jv_V_ABp_E) ⋅ N⁺ᵢₖ(q),
+where N⁺(q) is returned by MakeQDotToVelocityMap().</p></li>
+<li><p>Calculations needing partial derivatives of a Jacobian in a frame other
+than A, e.g., the end-effector or body frame B used by many controllers.</p></li>
+<li><p>Task-space controllers use ᴬd/dt(J𝑠_A), e.g., for the time derivative of
+a null-space projector. To compute it, use frame E = A in equation (5).</p></li>
+<li><p>Linearizing ᴬd/dt(V_ABp) with respect to 𝑠 (e.g., for model-predictive
+control) uses ∂(ᴬd/dt V_ABp)/∂𝑠ⱼ = 2 Σᵢ 𝑠ᵢ Sᵢⱼ (E = A, j = 1 … n).
+Unlike the other uses above, which need Dᵢⱼ (not Sᵢⱼ), this use needs
+only S. Similarly, a solver that reads only one triangle of the Hessian
+∂²(ᴬd/dt V_ABp)/∂𝑠ᵢ∂𝑠ⱼ needs 2Sᵢⱼ (not Dᵢⱼ).</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The special prefix HJ signifies derivatives of a Jacobian, which
+are Hessian-like, but generally not a Hessian. A conventional
+Hessian is the array of second partial derivatives ∂²f/∂qᵢ∂qⱼ of a
+function f(q), i.e., the partial derivatives of the Jacobian
+∂f/∂q, so it is symmetric. In contrast, HJ𝑠_V_ABp_E is generally
+not symmetric (Dᵢⱼ ≠ Dⱼᵢ). For example, asymmetry arises in its
+angular rows because angular velocity is generally not the time
+derivative of any quantity. Its translational rows are a
+conventional Hessian ∂²(p_AoBp_A)/∂qᵢ∂qⱼ when E = A and 𝑠 = q̇,
+but are generally asymmetric otherwise.</p>
+</div>
 <dl class="simple">
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">context</span></code>:</dt><dd><p>The state of the multibody system.</p>
 </dd>
@@ -10679,28 +10848,20 @@ Jacobian <code class="docutils literal notranslate"><span class="pre">J𝑠_V_AB
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">p_BoBp_B</span></code>:</dt><dd><p>A position vector from Bo (frame_B’s origin) to point Bp (regarded
 as fixed/welded to B), expressed in frame_B.</p>
 </dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">frame_A</span></code>:</dt><dd><p>The frame that measures <code class="docutils literal notranslate"><span class="pre">v_ABp</span></code> (Bp’s velocity in A); see
-CalcJacobianSpatialVelocity() for why there is no p_AoAp_A.</p>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">frame_A</span></code>:</dt><dd><p>The frame that measures V_ABp (Bp’s spatial velocity).</p>
 </dd>
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">frame_E</span></code>:</dt><dd><p>The frame in which the derivatives are taken and in which
-<code class="docutils literal notranslate"><span class="pre">J𝑠_V_ABp</span></code> and its derivatives are expressed.</p>
+<code class="docutils literal notranslate"><span class="pre">J𝑠_V_ABp</span></code> and its derivatives are expressed. Changing frame_E
+generally changes the result by more than a re-expression.</p>
 </dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">Hs_V_ABp_E</span></code>:</dt><dd><p>On output, a list of n matrices (resized as needed), where n is
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">HJs_V_ABp_E</span></code>:</dt><dd><p>On output, a list of n matrices (resized as needed), where n is
 the number of elements in 𝑠, whose iᵗʰ element is
 <code class="docutils literal notranslate"><span class="pre">Dᵢ(J𝑠_V_ABp_E)</span></code>, a <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">x</span> <span class="pre">n</span></code> matrix with the same rows and
-columns as <code class="docutils literal notranslate"><span class="pre">J𝑠_V_ABp_E</span></code>. The result is a function of only
-generalized positions q (which are pulled from the context).</p>
+columns as <code class="docutils literal notranslate"><span class="pre">J𝑠_V_ABp_E</span></code>. The result depends on q and the model
+parameters in the context (e.g., a FixedOffsetFrame’s pose), but
+not on its speeds 𝑠.</p>
 </dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>For joints with q̇ ≠ v (e.g., floating and ball joints), the
-partial derivatives of <code class="docutils literal notranslate"><span class="pre">Jv_V_ABp_E</span></code> with respect to q can be
-recovered from the 𝑠 = v result as <code class="docutils literal notranslate"><span class="pre">∂(Jv_V_ABp_E)/∂qₖ</span> <span class="pre">=</span> <span class="pre">Σᵢ</span>
-<span class="pre">Dᵢ(Jv_V_ABp_E)</span> <span class="pre">⋅</span> <span class="pre">N⁺ᵢₖ(q)</span></code>, where <code class="docutils literal notranslate"><span class="pre">N⁺(q)</span></code> is returned by
-MakeQDotToVelocityMap() (valid for unit quaternions and for
-roll-pitch-yaw angles away from gimbal lock).</p>
-</div>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>See Jacobian_functions “Jacobian functions” for related functions.</p>
@@ -10708,13 +10869,18 @@ roll-pitch-yaw angles away from gimbal lock).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if Hs_V_ABp_E is nullptr.</strong> – </p></li>
+<li><p><strong>RuntimeError if HJs_V_ABp_E is nullptr.</strong> – </p></li>
 <li><p><strong>RuntimeError if with_respect_to is JacobianWrtVariable::kQDot</strong> – </p></li>
 <li><p><strong>and a joint with q̇ ≠ v</strong><strong> (</strong><strong>e.g.</strong><strong>, </strong><strong>a floating</strong><strong> or </strong><strong>ball joint</strong><strong>) </strong><strong>is on the</strong> – </p></li>
 <li><p><strong>kinematic path between frame_A and frame_B</strong><strong> (</strong><strong>not yet supported</strong><strong>)</strong><strong>.</strong> – </p></li>
 </ul>
 </dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>At a break in a CurvilinearJoint’s path, where the curvature can
+jump, the derivative is one-sided (from the right).</p>
+</div>
 <p>Note: The above is for the C++ documentation. In Python, this function
 returns the n matrices as one array of shape (n, 6, n), where n is nq
 for JacobianWrtVariable.kQDot and nv for JacobianWrtVariable.kV. Since
@@ -16948,26 +17114,112 @@ and therefore to a decrease of the gravitational potential energy.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.plant.MultibodyPlant_-Expression-.CalcHessianSpatialVelocity">
 <span class="sig-name descname"><span class="pre">CalcHessianSpatialVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context_[Expression],</span> <span class="pre">with_respect_to:</span> <span class="pre">pydrake.multibody.tree.JacobianWrtVariable,</span> <span class="pre">frame_B:</span> <span class="pre">pydrake.multibody.tree.Frame_[Expression],</span> <span class="pre">p_BoBp_B:</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(3)],</span> <span class="pre">frame_A:</span> <span class="pre">pydrake.multibody.tree.Frame_[Expression],</span> <span class="pre">frame_E:</span> <span class="pre">pydrake.multibody.tree.Frame_[Expression]</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#pydrake.multibody.plant.MultibodyPlant_-Expression-.CalcHessianSpatialVelocity" title="Link to this definition"></a></dt>
-<dd><p>For one point Bp fixed/welded to a frame B, calculates H𝑠_V_ABp, the
-derivatives along each of the “speeds” 𝑠 of J𝑠_V_ABp, Bp’s spatial
-velocity Jacobian in frame A with respect to 𝑠 (see
-CalcJacobianSpatialVelocity()).</p>
-<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">H𝑠_V_ABp</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="n">D₁</span><span class="p">(</span><span class="n">J𝑠_V_ABp</span><span class="p">),</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="n">Dₙ</span><span class="p">(</span><span class="n">J𝑠_V_ABp</span><span class="p">)</span><span class="w"> </span><span class="p">]</span><span class="w">    </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">nq</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">nv</span><span class="p">)</span>
+<dd><p>For one point Bp fixed/welded to a frame B, calculates HJ𝑠_V_ABp_E,
+where HJ is a “Hessian-like” quantity associated with J𝑠_V_ABp_E, Bp’s
+spatial velocity Jacobian in frame A with respect to 𝑠, expressed in
+frame E (see CalcJacobianSpatialVelocity()). “Speeds” 𝑠 is either q̇ ≜
+[q̇₁ … q̇ₙ]ᵀ (n = nq = number of generalized positions) or v ≜ [v₁
+… vₙ]ᵀ (n = nv = number of generalized velocities). For readability,
+J𝑠_V_ABp_E is abbreviated J𝑠_E below (J𝑠_A when E = A). The following
+table shows sizes and definitions of symbols used below.</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">Quantity</span><span class="w">        </span><span class="n">Size</span><span class="w">       </span><span class="n">Definition</span>
+<span class="w">  </span><span class="n">𝑠</span><span class="w">               </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="n">q</span><span class="err">̇</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nq</span><span class="p">)</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nv</span><span class="p">)</span>
+<span class="w">  </span><span class="n">V_ABp_E</span><span class="w">         </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="n">Bp</span><span class="err">'</span><span class="n">s</span><span class="w"> </span><span class="n">spatial</span><span class="w"> </span><span class="n">velocity</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">expressed</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">E</span>
+<span class="w">  </span><span class="n">J𝑠_V_ABp_E</span><span class="w">      </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w">      </span><span class="err">∂</span><span class="p">(</span><span class="n">V_ABp_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠</span><span class="p">,</span><span class="w"> </span><span class="n">so</span><span class="w"> </span><span class="n">V_ABp_E</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_V_ABp_E</span><span class="w"> </span><span class="err">⋅</span><span class="w"> </span><span class="n">𝑠</span>
+<span class="w">  </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w">        </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w">      </span><span class="err">∂</span><span class="p">(</span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span><span class="w">   </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="w">  </span><span class="n">HJ𝑠_V_ABp_E</span><span class="w">     </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w">  </span><span class="p">[</span><span class="w"> </span><span class="n">D₁</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">),</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="n">Dₙ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="p">]</span>
+<span class="w">  </span><span class="n">Dᵢⱼ</span><span class="w">             </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="n">column</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span>
+<span class="w">  </span><span class="n">D</span><span class="w">               </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">6</span><span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">array</span><span class="w"> </span><span class="n">whose</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">Dᵢⱼ</span>
+<span class="w">  </span><span class="n">When</span><span class="w"> </span><span class="n">E</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="p">(</span><span class="n">expressed</span><span class="o">-</span><span class="n">in</span><span class="w"> </span><span class="n">frame</span><span class="w"> </span><span class="n">omitted</span><span class="p">,</span><span class="w"> </span><span class="n">so</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">A</span><span class="p">)</span><span class="o">:</span>
+<span class="w">  </span><span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w">      </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w">      </span><span class="n">Σᵢ</span><span class="w"> </span><span class="n">𝑠ᵢ</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_A</span><span class="p">)</span>
+<span class="w">  </span><span class="n">S</span><span class="w"> </span><span class="p">(</span><span class="n">symmetric</span><span class="p">)</span><span class="w">   </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">6</span><span class="w">  </span><span class="n">Sᵢⱼ</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="n">½</span><span class="p">(</span><span class="n">Dᵢⱼ</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Dⱼᵢ</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">½</span><span class="err">∂</span><span class="n">²</span><span class="p">(</span><span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">V_ABp</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span><span class="err">∂</span><span class="n">𝑠ⱼ</span>
+<span class="w">  </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">𝑠</span><span class="w">          </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="n">Σᵢ</span><span class="w"> </span><span class="n">Σⱼ</span><span class="w"> </span><span class="n">𝑠ᵢ</span><span class="w"> </span><span class="n">Dᵢⱼ</span><span class="w"> </span><span class="n">𝑠ⱼ</span><span class="w">  </span><span class="p">(</span><span class="o">=</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">𝑠</span><span class="p">)</span>
+<span class="w">  </span><span class="n">A𝑠Bias_ABp</span><span class="w">      </span><span class="mi">6</span><span class="w"> </span><span class="err">×</span><span class="w"> </span><span class="mi">1</span><span class="w">      </span><span class="p">(</span><span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="p">)</span><span class="w"> </span><span class="n">𝑠</span><span class="w">  </span><span class="p">(</span><span class="o">=</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">𝑠</span><span class="p">)</span>
 </pre></div>
 </div>
-</details><p>Speeds 𝑠 are q̇ ≜ [q̇₁ … q̇ₙ]ᵀ (n = nq = number of generalized
-positions) or v ≜ [v₁ … vₙ]ᵀ (n = nv = number of generalized
-velocities). Since J𝑠_V_ABp_E depends only on the generalized
-positions q, Dᵢ(J𝑠_V_ABp_E) denotes the time derivative in frame E of
-J𝑠_V_ABp_E (i.e., of its elements) when 𝑠 = eᵢ (𝑠ᵢ = 1 and all other
-speeds are zero). For 𝑠 = q̇ this is the partial derivative
-∂(J𝑠_V_ABp_E)/∂qᵢ. For 𝑠 = v it is the directional derivative Σₖ
-∂(J𝑠_V_ABp_E)/∂qₖ ⋅ Nₖᵢ(q), where q̇ = N(q)⋅v (if N(q) exists); the
-two coincide for joints with q̇ = v (e.g., revolute, prismatic, and
-planar joints). Because the derivative is taken in frame E, the choice
-of frame_E changes the result by more than a re-expression. At a break
-in a CurvilinearJoint’s path, where the curvature can jump, the
-derivative is one-sided (from the right).</p>
+</details><p>HJ𝑠_V_ABp_E (n × 6 × n) and D (n × n × 6) hold the same 6n² numbers in
+different orders.</p>
+<p>Equations (1) and (2) below define HJ𝑠_V_ABp_E and Dᵢ(J𝑠_E), whereas
+equations (3) and (4) relate Dᵢ(J𝑠_E) to the partial derivatives
+ᴱ∂(J𝑠_E)/∂qₖ. The note below explains why HJ is “Hessian-like”.</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">HJ𝑠_V_ABp_E</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="n">D₁</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">),</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="n">Dₙ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="p">]</span><span class="w">   </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">nq</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="n">nv</span><span class="p">)</span><span class="w">      </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">  </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="err">∂</span><span class="p">(</span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span><span class="w">         </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w">                </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="n">Σₖ</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qₖ</span><span class="w"> </span><span class="err">⋅</span><span class="w"> </span><span class="n">Nₖᵢ</span><span class="w">     </span><span class="n">when</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="n">nq</span><span class="p">)</span><span class="w">    </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qᵢ</span><span class="w">              </span><span class="n">when</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q</span><span class="err">̇</span><span class="w">                 </span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</details><p>where q̇ = N(q)⋅v and Nₖᵢ is element (k, i) of N(q) (if N(q) exists).
+Dᵢ(J𝑠_E) is a “directional derivative”, equivalent to evaluating
+ᴱd/dt(J𝑠_E) at 𝑠ᵢ = 1 with all other speeds zero, so it exists even
+where N(q) does not exist (e.g., at a roll-pitch-yaw gimbal lock).</p>
+<p>Equations (3) and (4) follow from definition (2). Since J𝑠_E = J𝑠_E(q)
+depends only on q, its time derivative in E is linear in q̇, and each
+ᴱ∂(J𝑠_E)/∂qₖ is unaffected by a partial derivative with respect to 𝑠ᵢ:</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">Σₖ</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qₖ</span><span class="w"> </span><span class="n">q</span><span class="err">̇</span><span class="n">ₖ</span><span class="w">             </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="n">nq</span><span class="p">)</span>
+<span class="err">∂</span><span class="p">(</span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Σₖ</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qₖ</span><span class="w"> </span><span class="err">∂</span><span class="n">q</span><span class="err">̇</span><span class="n">ₖ</span><span class="o">/</span><span class="err">∂</span><span class="n">𝑠ᵢ</span>
+<span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="n">Σₖ</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qₖ</span><span class="w"> </span><span class="err">⋅</span><span class="w"> </span><span class="n">Nₖᵢ</span><span class="w">  </span><span class="n">when</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="err">∂</span><span class="n">q</span><span class="err">̇</span><span class="n">ₖ</span><span class="o">/</span><span class="err">∂</span><span class="n">vᵢ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nₖᵢ</span><span class="p">)</span>
+<span class="w">                  </span><span class="o">=</span><span class="w"> </span><span class="n">ᴱ</span><span class="err">∂</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="o">/</span><span class="err">∂</span><span class="n">qᵢ</span><span class="w">           </span><span class="n">when</span><span class="w"> </span><span class="n">𝑠</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q</span><span class="err">̇</span><span class="w"> </span><span class="p">(</span><span class="err">∂</span><span class="n">q</span><span class="err">̇</span><span class="o">/</span><span class="err">∂</span><span class="n">q</span><span class="err">̇</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">identity</span><span class="p">)</span>
+</pre></div>
+</div>
+</details><p>Because ᴱd/dt(J𝑠_E) is linear in q̇ and q̇ is linear in 𝑠, ᴱd/dt(J𝑠_E)
+is linear in 𝑠, so ᴱd/dt(J𝑠_E) = Σᵢ ∂(ᴱd/dt J𝑠_E)/∂𝑠ᵢ 𝑠ᵢ. With (2),
+this is</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">ᴱd</span><span class="o">/</span><span class="n">dt</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Σᵢ</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_E</span><span class="p">)</span><span class="w"> </span><span class="n">𝑠ᵢ</span><span class="w">                                    </span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</details><p>HJ𝑠_V_ABp_E is related to Bp’s spatial acceleration in A. When frame E
+= A:</p>
+<details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="n">V_ABp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span>
+<span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="p">(</span><span class="n">V_ABp</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">ᴬd</span><span class="o">/</span><span class="n">dt</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="p">)</span><span class="w"> </span><span class="n">𝑠</span>
+<span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">Σᵢ</span><span class="w"> </span><span class="n">𝑠ᵢ</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_A</span><span class="p">))</span><span class="w"> </span><span class="n">𝑠</span><span class="w">   </span><span class="n">from</span><span class="w"> </span><span class="n">equation</span><span class="w"> </span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">𝑠</span><span class="w">  </span><span class="n">where</span><span class="w"> </span><span class="n">Dᵢⱼ</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="n">column</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">Dᵢ</span><span class="p">(</span><span class="n">J𝑠_A</span><span class="p">)</span>
+<span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">𝑠ᵀ</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="n">𝑠</span><span class="w">  </span><span class="n">where</span><span class="w"> </span><span class="n">Sᵢⱼ</span><span class="w"> </span><span class="err">≜</span><span class="w"> </span><span class="n">½</span><span class="p">(</span><span class="n">Dᵢⱼ</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Dⱼᵢ</span><span class="p">),</span><span class="w"> </span><span class="n">so</span><span class="w"> </span><span class="n">Sᵢⱼ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Sⱼᵢ</span><span class="w"> </span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">J𝑠_A</span><span class="w"> </span><span class="n">𝑠</span><span class="err">̇</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">A𝑠Bias_ABp</span>
+</pre></div>
+</div>
+</details><p>To prove (6), note that 𝑠ᵀ D 𝑠 means the 6-vector Σᵢⱼ 𝑠ᵢ Dᵢⱼ 𝑠ⱼ.
+Swapping the dummy indices i and j gives the same sum as Σᵢⱼ 𝑠ᵢ Dⱼᵢ
+𝑠ⱼ, since 𝑠ᵢ and 𝑠ⱼ are scalars. Averaging these two expressions gives
+½ Σᵢⱼ 𝑠ᵢ Dᵢⱼ 𝑠ⱼ + ½ Σᵢⱼ 𝑠ᵢ Dⱼᵢ 𝑠ⱼ = Σᵢⱼ 𝑠ᵢ [½(Dᵢⱼ + Dⱼᵢ)] 𝑠ⱼ = 𝑠ᵀ S 𝑠.</p>
+<p>If frame E’s orientation in A is independent of q, these equations
+also hold with every quantity expressed in E (e.g., J𝑠_E and Dᵢ(J𝑠_E)
+replace J𝑠_A and Dᵢ(J𝑠_A)), because Dᵢ(J𝑠_E) is then Dᵢ(J𝑠_A)
+re-expressed in E. A𝑠Bias_ABp (Bp’s bias acceleration in A) is the
+part of ᴬd/dt(V_ABp) that is quadratic in 𝑠 (e.g., centripetal and
+Coriolis accelerations). For 𝑠 = v, CalcBiasSpatialAcceleration()
+computes it more efficiently.</p>
+<p>Some uses for the result returned by this function include:</p>
+<ul class="simple">
+<li><p>Calculations using partial derivatives of J𝑠_V_ABp_E with respect to q,
+e.g., Newton steps in inverse kinematics, gradients of manipulability,
+trajectory-optimization constraints, and partial derivatives of the
+mass matrix or generalized forces Jᵀ⋅F such as [(J𝑠_V_ABp_E)ᵀ F_Bp_E].
+For 𝑠 = q̇, ᴱ∂(Jq̇_V_ABp_E)/∂qᵢ = Dᵢ(Jq̇_V_ABp_E),  from equation (4).
+For 𝑠 = v, ᴱ∂(Jv_V_ABp_E)/∂qₖ = Σᵢ Dᵢ(Jv_V_ABp_E) ⋅ N⁺ᵢₖ(q),
+where N⁺(q) is returned by MakeQDotToVelocityMap().</p></li>
+<li><p>Calculations needing partial derivatives of a Jacobian in a frame other
+than A, e.g., the end-effector or body frame B used by many controllers.</p></li>
+<li><p>Task-space controllers use ᴬd/dt(J𝑠_A), e.g., for the time derivative of
+a null-space projector. To compute it, use frame E = A in equation (5).</p></li>
+<li><p>Linearizing ᴬd/dt(V_ABp) with respect to 𝑠 (e.g., for model-predictive
+control) uses ∂(ᴬd/dt V_ABp)/∂𝑠ⱼ = 2 Σᵢ 𝑠ᵢ Sᵢⱼ (E = A, j = 1 … n).
+Unlike the other uses above, which need Dᵢⱼ (not Sᵢⱼ), this use needs
+only S. Similarly, a solver that reads only one triangle of the Hessian
+∂²(ᴬd/dt V_ABp)/∂𝑠ᵢ∂𝑠ⱼ needs 2Sᵢⱼ (not Dᵢⱼ).</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The special prefix HJ signifies derivatives of a Jacobian, which
+are Hessian-like, but generally not a Hessian. A conventional
+Hessian is the array of second partial derivatives ∂²f/∂qᵢ∂qⱼ of a
+function f(q), i.e., the partial derivatives of the Jacobian
+∂f/∂q, so it is symmetric. In contrast, HJ𝑠_V_ABp_E is generally
+not symmetric (Dᵢⱼ ≠ Dⱼᵢ). For example, asymmetry arises in its
+angular rows because angular velocity is generally not the time
+derivative of any quantity. Its translational rows are a
+conventional Hessian ∂²(p_AoBp_A)/∂qᵢ∂qⱼ when E = A and 𝑠 = q̇,
+but are generally asymmetric otherwise.</p>
+</div>
 <dl class="simple">
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">context</span></code>:</dt><dd><p>The state of the multibody system.</p>
 </dd>
@@ -16981,28 +17233,20 @@ Jacobian <code class="docutils literal notranslate"><span class="pre">J𝑠_V_AB
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">p_BoBp_B</span></code>:</dt><dd><p>A position vector from Bo (frame_B’s origin) to point Bp (regarded
 as fixed/welded to B), expressed in frame_B.</p>
 </dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">frame_A</span></code>:</dt><dd><p>The frame that measures <code class="docutils literal notranslate"><span class="pre">v_ABp</span></code> (Bp’s velocity in A); see
-CalcJacobianSpatialVelocity() for why there is no p_AoAp_A.</p>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">frame_A</span></code>:</dt><dd><p>The frame that measures V_ABp (Bp’s spatial velocity).</p>
 </dd>
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">frame_E</span></code>:</dt><dd><p>The frame in which the derivatives are taken and in which
-<code class="docutils literal notranslate"><span class="pre">J𝑠_V_ABp</span></code> and its derivatives are expressed.</p>
+<code class="docutils literal notranslate"><span class="pre">J𝑠_V_ABp</span></code> and its derivatives are expressed. Changing frame_E
+generally changes the result by more than a re-expression.</p>
 </dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">Hs_V_ABp_E</span></code>:</dt><dd><p>On output, a list of n matrices (resized as needed), where n is
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">HJs_V_ABp_E</span></code>:</dt><dd><p>On output, a list of n matrices (resized as needed), where n is
 the number of elements in 𝑠, whose iᵗʰ element is
 <code class="docutils literal notranslate"><span class="pre">Dᵢ(J𝑠_V_ABp_E)</span></code>, a <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">x</span> <span class="pre">n</span></code> matrix with the same rows and
-columns as <code class="docutils literal notranslate"><span class="pre">J𝑠_V_ABp_E</span></code>. The result is a function of only
-generalized positions q (which are pulled from the context).</p>
+columns as <code class="docutils literal notranslate"><span class="pre">J𝑠_V_ABp_E</span></code>. The result depends on q and the model
+parameters in the context (e.g., a FixedOffsetFrame’s pose), but
+not on its speeds 𝑠.</p>
 </dd>
 </dl>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>For joints with q̇ ≠ v (e.g., floating and ball joints), the
-partial derivatives of <code class="docutils literal notranslate"><span class="pre">Jv_V_ABp_E</span></code> with respect to q can be
-recovered from the 𝑠 = v result as <code class="docutils literal notranslate"><span class="pre">∂(Jv_V_ABp_E)/∂qₖ</span> <span class="pre">=</span> <span class="pre">Σᵢ</span>
-<span class="pre">Dᵢ(Jv_V_ABp_E)</span> <span class="pre">⋅</span> <span class="pre">N⁺ᵢₖ(q)</span></code>, where <code class="docutils literal notranslate"><span class="pre">N⁺(q)</span></code> is returned by
-MakeQDotToVelocityMap() (valid for unit quaternions and for
-roll-pitch-yaw angles away from gimbal lock).</p>
-</div>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>See Jacobian_functions “Jacobian functions” for related functions.</p>
@@ -17010,13 +17254,18 @@ roll-pitch-yaw angles away from gimbal lock).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if Hs_V_ABp_E is nullptr.</strong> – </p></li>
+<li><p><strong>RuntimeError if HJs_V_ABp_E is nullptr.</strong> – </p></li>
 <li><p><strong>RuntimeError if with_respect_to is JacobianWrtVariable::kQDot</strong> – </p></li>
 <li><p><strong>and a joint with q̇ ≠ v</strong><strong> (</strong><strong>e.g.</strong><strong>, </strong><strong>a floating</strong><strong> or </strong><strong>ball joint</strong><strong>) </strong><strong>is on the</strong> – </p></li>
 <li><p><strong>kinematic path between frame_A and frame_B</strong><strong> (</strong><strong>not yet supported</strong><strong>)</strong><strong>.</strong> – </p></li>
 </ul>
 </dd>
 </dl>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>At a break in a CurvilinearJoint’s path, where the curvature can
+jump, the derivative is one-sided (from the right).</p>
+</div>
 <p>Note: The above is for the C++ documentation. In Python, this function
 returns the n matrices as one array of shape (n, 6, n), where n is nq
 for JacobianWrtVariable.kQDot and nv for JacobianWrtVariable.kV. Since
