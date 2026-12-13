@@ -151,6 +151,16 @@
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_DictKeyWrap</span></code></p>
 <p>Implements a dictionary where keys are compared using type and
 <cite>lhs.EqualTo(rhs)</cite>.</p>
+<p>This is useful for keys whose <code class="docutils literal notranslate"><span class="pre">==</span></code> does not return a bool, such as
+<code class="docutils literal notranslate"><span class="pre">Variable</span></code>, <code class="docutils literal notranslate"><span class="pre">Expression</span></code> and <code class="docutils literal notranslate"><span class="pre">Polynomial</span></code>.</p>
+<p>Iteration, <code class="docutils literal notranslate"><span class="pre">keys()</span></code>, <code class="docutils literal notranslate"><span class="pre">items()</span></code>, <code class="docutils literal notranslate"><span class="pre">reversed()</span></code>, <code class="docutils literal notranslate"><span class="pre">repr()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">popitem()</span></code> and <code class="docutils literal notranslate"><span class="pre">copy()</span></code> provide the original key objects, not the
+internal proxies. The mapping methods <code class="docutils literal notranslate"><span class="pre">get</span></code>, <code class="docutils literal notranslate"><span class="pre">pop</span></code>, <code class="docutils literal notranslate"><span class="pre">setdefault</span></code>,
+<code class="docutils literal notranslate"><span class="pre">update</span></code> and the operators <code class="docutils literal notranslate"><span class="pre">|</span></code> and <code class="docutils literal notranslate"><span class="pre">|=</span></code> look keys up using
+<code class="docutils literal notranslate"><span class="pre">EqualTo</span></code>; <code class="docutils literal notranslate"><span class="pre">|</span></code> returns an <code class="docutils literal notranslate"><span class="pre">EqualToDict</span></code>.</p>
+<p>Not supported: <code class="docutils literal notranslate"><span class="pre">==</span></code> against another dict. Compare <code class="docutils literal notranslate"><span class="pre">raw()</span></code> instead.
+Converting with <code class="docutils literal notranslate"><span class="pre">dict(d)</span></code> or <code class="docutils literal notranslate"><span class="pre">d.raw()</span></code> yields a plain <code class="docutils literal notranslate"><span class="pre">dict</span></code> that
+compares keys with their own <code class="docutils literal notranslate"><span class="pre">__eq__</span></code> (see <code class="docutils literal notranslate"><span class="pre">raw()</span></code>).</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.common.containers.EqualToDict.__init__">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pydrake.common.containers.EqualToDict.__init__" title="Link to this definition"></a></dt>
