@@ -1,5 +1,8 @@
 var NAVTREEINDEX98 =
 {
+"structdrake_1_1solvers_1_1_gurobi_solver_details.html":[3,0,0,13,25],
+"structdrake_1_1solvers_1_1_gurobi_solver_details.html":[5,0,0,12,25],
+"structdrake_1_1solvers_1_1_gurobi_solver_details.html#a3bd18d95fc284969ff5703de05b5a9f5":[3,0,0,13,25,3],
 "structdrake_1_1solvers_1_1_gurobi_solver_details.html#a3bd18d95fc284969ff5703de05b5a9f5":[5,0,0,12,25,3],
 "structdrake_1_1solvers_1_1_gurobi_solver_details.html#a7d16b1c68c87cec009d972e79abfba78":[3,0,0,13,25,0],
 "structdrake_1_1solvers_1_1_gurobi_solver_details.html#a7d16b1c68c87cec009d972e79abfba78":[5,0,0,12,25,0],
@@ -246,8 +249,5 @@ var NAVTREEINDEX98 =
 "structdrake_1_1systems_1_1_simulator_config.html#a952be0fb54cfff1d4d56de3caf4b3d31":[5,0,0,14,93,4],
 "structdrake_1_1systems_1_1_simulator_config.html#ae4e81625d22b9dc923d68acda138a2f8":[3,0,0,15,93,3],
 "structdrake_1_1systems_1_1_simulator_config.html#ae4e81625d22b9dc923d68acda138a2f8":[5,0,0,14,93,3],
-"structdrake_1_1systems_1_1_simulator_config.html#afa3fc271512a1944d2d285a32f310019":[3,0,0,15,93,7],
-"structdrake_1_1systems_1_1_simulator_config.html#afa3fc271512a1944d2d285a32f310019":[5,0,0,14,93,7],
-"structdrake_1_1systems_1_1_system_base_1_1_context_sizes.html":[3,0,0,15,106,2],
-"structdrake_1_1systems_1_1_system_base_1_1_context_sizes.html":[5,0,0,14,106,2]
+"structdrake_1_1systems_1_1_simulator_config.html#afa3fc271512a1944d2d285a32f310019":[3,0,0,15,93,7]
 };

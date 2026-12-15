@@ -1,5 +1,6 @@
 var NAVTREEINDEX83 =
 {
+"group__codegen.html#gaeecd86feb47996f0ae2c3f1f40958676":[2,6,4,1],
 "group__compliant__contact.html":[2,3,0,0],
 "group__contact__defaults.html":[2,3,0,4],
 "group__control.html":[2,4,3],
@@ -114,11 +115,13 @@ var NAVTREEINDEX83 =
 "group__planning__iris.html#gaece042cde9122f05ca663a27fa7d0ea9":[2,4,2,4,17],
 "group__planning__iris.html#gaf5bc571d0ee3753c976d3b521de397c4":[2,4,2,4,14],
 "group__planning__kinematics.html":[2,4,2,0],
-"group__planning__kinematics.html#ga1acca6a0aa77177a4845c571991355db":[2,4,2,0,5],
-"group__planning__kinematics.html#ga1c0e505378f626099692e62f106a4184":[2,4,2,0,4],
-"group__planning__kinematics.html#ga63f51e87a19af6aa598ad6674e81edbf":[2,4,2,0,7],
-"group__planning__kinematics.html#gaa6cd013beca3cdba63f8b24a506d8378":[2,4,2,0,3],
-"group__planning__kinematics.html#gac4367c236b36f973d0bd67438e6911b4":[2,4,2,0,6],
+"group__planning__kinematics.html#ga1acca6a0aa77177a4845c571991355db":[2,4,2,0,6],
+"group__planning__kinematics.html#ga1c0e505378f626099692e62f106a4184":[2,4,2,0,5],
+"group__planning__kinematics.html#ga1cba8cce2c60a43d71787af2ef97e17f":[2,4,2,0,9],
+"group__planning__kinematics.html#ga63f51e87a19af6aa598ad6674e81edbf":[2,4,2,0,8],
+"group__planning__kinematics.html#gaa6cd013beca3cdba63f8b24a506d8378":[2,4,2,0,4],
+"group__planning__kinematics.html#gac4367c236b36f973d0bd67438e6911b4":[2,4,2,0,7],
+"group__planning__kinematics.html#gae2ae31455cf8e07d6ee86aca29f7c401":[2,4,2,0,3],
 "group__planning__trajectory.html":[2,4,2,1],
 "group__primitive__systems.html":[2,2,2],
 "group__primitive__systems.html#ga271d19287ded7d3c33471e0e9528cbf8":[2,2,2,34],
@@ -246,8 +249,5 @@ var NAVTREEINDEX83 =
 "jaco__status__sender_8h.html":[6,0,0,6,1,4],
 "joint_8h.html":[6,0,0,8,13,20],
 "joint__actuator_8h.html":[6,0,0,8,13,21],
-"joint__limits_8h.html":[6,0,0,10,13],
-"joint__sliders_8h.html":[6,0,0,8,7,3],
-"joint__stiffness__controller_8h.html":[6,0,0,12,1,4],
-"kalman__filter_8h.html":[6,0,0,12,2,0]
+"joint__limits_8h.html":[6,0,0,10,13]
 };

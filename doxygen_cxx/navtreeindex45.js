@@ -1,5 +1,6 @@
 var NAVTREEINDEX45 =
 {
+"classdrake_1_1planning_1_1trajectory__optimization_1_1_gcs_trajectory_optimization_1_1_subgraph.html#a753c0c124aa5a790f2a4418ea8599607":[5,0,0,10,2,3,0,18],
 "classdrake_1_1planning_1_1trajectory__optimization_1_1_gcs_trajectory_optimization_1_1_subgraph.html#a761332e0bc3697a2391606f3dc174804":[3,0,0,11,2,3,0,16],
 "classdrake_1_1planning_1_1trajectory__optimization_1_1_gcs_trajectory_optimization_1_1_subgraph.html#a761332e0bc3697a2391606f3dc174804":[5,0,0,10,2,3,0,16],
 "classdrake_1_1planning_1_1trajectory__optimization_1_1_gcs_trajectory_optimization_1_1_subgraph.html#aa5478d154028f99b63a278a02c3019c7":[3,0,0,11,2,3,0,32],
@@ -248,6 +249,5 @@ var NAVTREEINDEX45 =
 "classdrake_1_1schema_1_1_distribution.html#a96d061b5d4c9fccae1b7d0f6d3b553f5":[5,0,0,11,2,4],
 "classdrake_1_1schema_1_1_distribution.html#a97e7a46e54c1954b71dbf6e135c469ac":[3,0,0,12,2,3],
 "classdrake_1_1schema_1_1_distribution.html#a97e7a46e54c1954b71dbf6e135c469ac":[5,0,0,11,2,3],
-"classdrake_1_1schema_1_1_distribution.html#a9d3cf962cad098bed1d405fc68d796d9":[3,0,0,12,2,1],
-"classdrake_1_1schema_1_1_distribution.html#a9d3cf962cad098bed1d405fc68d796d9":[5,0,0,11,2,1]
+"classdrake_1_1schema_1_1_distribution.html#a9d3cf962cad098bed1d405fc68d796d9":[3,0,0,12,2,1]
 };

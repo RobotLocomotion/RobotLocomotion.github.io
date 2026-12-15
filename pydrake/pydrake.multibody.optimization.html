@@ -375,7 +375,13 @@ decision variables corresponding to the multibody state x=[q,v] of the
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.optimization.SpatialVelocityConstraint.__init__">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">self,</span> <span class="pre">plant:</span> <span class="pre">pydrake.multibody.plant.MultibodyPlant_[AutoDiffXd],</span> <span class="pre">frameA:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">v_AC_lower:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">v_AC_upper:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">frameB:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">p_BCo:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">plant_context:</span> <span class="pre">pydrake.systems.framework.Context_[AutoDiffXd],</span> <span class="pre">w_AC_bounds:</span> <span class="pre">pydrake.multibody.optimization.SpatialVelocityConstraint.AngularVelocityBounds</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.multibody.optimization.SpatialVelocityConstraint.__init__" title="Link to this definition"></a></dt>
-<dd><p>Constructs SpatialVelocityConstraint object.</p>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">self,</span> <span class="pre">plant:</span> <span class="pre">pydrake.multibody.plant.MultibodyPlant,</span> <span class="pre">frameA:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">v_AC_lower:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">v_AC_upper:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">frameB:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">p_BCo:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">plant_context:</span> <span class="pre">pydrake.systems.framework.Context,</span> <span class="pre">w_AC_bounds:</span> <span class="pre">pydrake.multibody.optimization.SpatialVelocityConstraint.AngularVelocityBounds</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span></dt>
+<dd><p>Overloaded function.</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">__init__(self,</span> <span class="pre">plant:</span> <span class="pre">pydrake.multibody.plant.MultibodyPlant_[AutoDiffXd],</span> <span class="pre">frameA:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">v_AC_lower:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">v_AC_upper:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">frameB:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">p_BCo:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">plant_context:</span> <span class="pre">pydrake.systems.framework.Context_[AutoDiffXd],</span> <span class="pre">w_AC_bounds:</span> <span class="pre">pydrake.multibody.optimization.SpatialVelocityConstraint.AngularVelocityBounds</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code></p></li>
+</ol>
+<p>Constructs SpatialVelocityConstraint object.</p>
 <dl class="simple">
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">plant</span></code>:</dt><dd><p>The MultibodyPlant on which the constraint is imposed. <code class="docutils literal notranslate"><span class="pre">plant</span></code>
 should be alive during the lifetime of this constraint.</p>
@@ -417,6 +423,12 @@ velocity magnitude and angle.</p>
 </ul>
 </dd>
 </dl>
+<ol class="arabic simple" start="2">
+<li><p><code class="docutils literal notranslate"><span class="pre">__init__(self,</span> <span class="pre">plant:</span> <span class="pre">pydrake.multibody.plant.MultibodyPlant,</span> <span class="pre">frameA:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">v_AC_lower:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">v_AC_upper:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">frameB:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">p_BCo:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">plant_context:</span> <span class="pre">pydrake.systems.framework.Context,</span> <span class="pre">w_AC_bounds:</span> <span class="pre">pydrake.multibody.optimization.SpatialVelocityConstraint.AngularVelocityBounds</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code></p></li>
+</ol>
+<p>Overloaded constructor. Same as the constructor above, but using
+MultibodyPlant&lt;double&gt; and Context&lt;double&gt;. The gradient is computed
+without autodiff through <code class="docutils literal notranslate"><span class="pre">plant</span></code>, which makes evaluation faster.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -427,48 +439,8 @@ velocity vector.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.optimization.SpatialVelocityConstraint.AngularVelocityBounds.__init__">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.multibody.optimization.SpatialVelocityConstraint.AngularVelocityBounds.__init__" title="Link to this definition"></a></dt>
-<dd><p>Constructs SpatialVelocityConstraint object.</p>
-<dl class="simple">
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">plant</span></code>:</dt><dd><p>The MultibodyPlant on which the constraint is imposed. <code class="docutils literal notranslate"><span class="pre">plant</span></code>
-should be alive during the lifetime of this constraint.</p>
-</dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">frameA</span></code>:</dt><dd><p>The frame in which frame C’s spatial velocity is measured and
-expressed.</p>
-</dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">v_AC_lower</span></code>:</dt><dd><p>The lower bound on the translational velocity of C, expressed in
-frame A.</p>
-</dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">v_AC_upper</span></code>:</dt><dd><p>The upper bound on the translational velocity of C, expressed in
-frame A.</p>
-</dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">frameB</span></code>:</dt><dd><p>The frame to which frame C is rigidly attached.</p>
-</dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">p_BCo</span></code>:</dt><dd><p>The position of the origin of frame C, rigidly attached to frame
-B, expressed in frame B. We take R_BC to be the identity rotation.</p>
-</dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">plant_context</span></code>:</dt><dd><p>The Context that has been allocated for this <code class="docutils literal notranslate"><span class="pre">plant</span></code>. We will
-update the context when evaluating the constraint.
-<code class="docutils literal notranslate"><span class="pre">plant_context</span></code> should be alive during the lifetime of this
-constraint.</p>
-</dd>
-<dt>Parameter <code class="docutils literal notranslate"><span class="pre">w_AC_bounds</span></code>:</dt><dd><p>If provided, then the number of constraints will be 5: 3 for
-translational velocities and then two more for the angular
-velocity magnitude and angle.</p>
-</dd>
-<dt>Precondition:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">frameA</span></code> and <code class="docutils literal notranslate"><span class="pre">frameB</span></code> must belong to <code class="docutils literal notranslate"><span class="pre">plant</span></code>.</p>
-</dd>
-<dt>Precondition:</dt><dd><p>v_AC_lower(i) &lt;= v_AC_upper(i) for i = 1, 2, 3.</p>
-</dd>
-</dl>
-<dl class="field-list simple">
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>RuntimeError if plant is nullptr.</strong> – </p></li>
-<li><p><strong>RuntimeError if plant_context is nullptr.</strong> – </p></li>
-<li><p><strong>RuntimeError if invalid w_AC_bounds are provided.</strong> – </p></li>
-</ul>
-</dd>
-</dl>
+<dd><p>Parametrizes bounds on the magnitude and direction of the angular
+velocity vector.</p>
 </dd></dl>
 
 <dl class="py property">
