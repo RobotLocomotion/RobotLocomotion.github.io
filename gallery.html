@@ -242,24 +242,26 @@ task-and-motion-planning framework.</p>
 
 <p><em>Source Code:</em> <a href="https://github.com/caelan/pddlstream#drake">https://github.com/caelan/pddlstream#drake</a></p>
 
-<h1 id="modelling-closed-loop-topologies">Modelling Closed Loop Topologies</h1>
+<h1 id="modeling-closed-loop-topologies">Modeling Closed Loop Topologies</h1>
 
-<p>Drake has examples of combining its rigid body kinematic tree dynamics with
-penalty forces to model a closed loop topology, such as a four bar linkage.</p>
+<p>Drake has examples of modeling mechanisms with closed kinematic loops,
+such as a four-bar linkage. This is handled automatically when Drake
+discovers a loop. Models which are entered unassembled can be assembled
+using a Drake utility, prior to running a simulation.</p>
 
 <div class="video-wrap">
-  <iframe src="https://www.youtube.com/embed/X34hCwJ_iq8" width="640" height="360" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="">
+  <iframe src="https://www.youtube.com/embed/Cbndv33nm_4" width="640" height="360" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="">
   </iframe>
 </div>
 
 <div class="video-wrap">
-  <iframe src="https://www.youtube.com/embed/MGdETFQVqMg" width="640" height="360" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="">
+  <iframe src="https://www.youtube.com/embed/Ph1efU23Lxw" width="640" height="360" frameborder="0" webkitallowfullscreen="" mozallowfullscreen="" allowfullscreen="">
   </iframe>
 </div>
 
 <p><em>Four Bar Source Code:</em> <a href="https://github.com/RobotLocomotion/drake/tree/master/examples/multibody/four_bar">https://github.com/RobotLocomotion/drake/tree/master/examples/multibody/four_bar</a></p>
 
-<p><em>Strandbeest Source Code:</em> <a href="https://github.com/RobotLocomotion/drake/tree/master/examples/multibody/strandbeest">https://github.com/RobotLocomotion/drake/tree/master/examples/multibody/strandbeest</a></p>
+<p><em>Strandbeest Source Code:</em> <a href="https://github.com/RobotLocomotion/drake/tree/master/examples/multibody/strandbeest_unassembled">https://github.com/RobotLocomotion/drake/tree/master/examples/multibody/strandbeest_unassembled</a></p>
 
 <h1 id="hydroelastic-contact-between-non-convex-meshes">Hydroelastic contact between non-convex meshes</h1>
 

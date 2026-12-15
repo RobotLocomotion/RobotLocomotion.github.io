@@ -168,6 +168,8 @@ Classes</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a5dc0fc20090448751e63483f516fc0f6" id="r_a5dc0fc20090448751e63483f516fc0f6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5dc0fc20090448751e63483f516fc0f6">SpatialVelocityConstraint</a> (const <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html">MultibodyPlant</a>&lt; <a class="el" href="namespacedrake.html#a3d6302a0051e9403c9df3ed6808f3854">AutoDiffXd</a> &gt; *plant, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; <a class="el" href="namespacedrake.html#a3d6302a0051e9403c9df3ed6808f3854">AutoDiffXd</a> &gt; &amp;frameA, const Eigen::Ref&lt; const Eigen::Vector3d &gt; &amp;v_AC_lower, const Eigen::Ref&lt; const Eigen::Vector3d &gt; &amp;v_AC_upper, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; <a class="el" href="namespacedrake.html#a3d6302a0051e9403c9df3ed6808f3854">AutoDiffXd</a> &gt; &amp;frameB, const Eigen::Ref&lt; const Eigen::Vector3d &gt; &amp;p_BCo, <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; <a class="el" href="namespacedrake.html#a3d6302a0051e9403c9df3ed6808f3854">AutoDiffXd</a> &gt; *plant_context, const std::optional&lt; <a class="el" href="structdrake_1_1multibody_1_1_spatial_velocity_constraint_1_1_angular_velocity_bounds.html">AngularVelocityBounds</a> &gt; &amp;w_AC_bounds=std::nullopt)</td></tr>
 <tr class="memdesc:a5dc0fc20090448751e63483f516fc0f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs <a class="el" href="classdrake_1_1multibody_1_1_spatial_velocity_constraint.html" title="Constrains the spatial velocity of a frame C, rigidly attached to a frame B, measured and expressed i...">SpatialVelocityConstraint</a> object.  <br /></td></tr>
+<tr class="memitem:a0ddfc17cd0e14689940c97576004c871" id="r_a0ddfc17cd0e14689940c97576004c871"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0ddfc17cd0e14689940c97576004c871">SpatialVelocityConstraint</a> (const <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html">MultibodyPlant</a>&lt; double &gt; *plant, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;frameA, const Eigen::Ref&lt; const Eigen::Vector3d &gt; &amp;v_AC_lower, const Eigen::Ref&lt; const Eigen::Vector3d &gt; &amp;v_AC_upper, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;frameB, const Eigen::Ref&lt; const Eigen::Vector3d &gt; &amp;p_BCo, <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; double &gt; *plant_context, const std::optional&lt; <a class="el" href="structdrake_1_1multibody_1_1_spatial_velocity_constraint_1_1_angular_velocity_bounds.html">AngularVelocityBounds</a> &gt; &amp;w_AC_bounds=std::nullopt)</td></tr>
+<tr class="memdesc:a0ddfc17cd0e14689940c97576004c871"><td class="mdescLeft">&#160;</td><td class="mdescRight">Overloaded constructor.  <br /></td></tr>
 <tr class="memitem:abc3a5832c60c022fe7df7ce732b1dc17" id="r_abc3a5832c60c022fe7df7ce732b1dc17"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abc3a5832c60c022fe7df7ce732b1dc17">~SpatialVelocityConstraint</a> () final</td></tr>
 <tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Does not allow copy, move, or assignment</div></td></tr>
 <tr class="memitem:ac190c0b9a023e5263b7330c61652df93" id="r_ac190c0b9a023e5263b7330c61652df93"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac190c0b9a023e5263b7330c61652df93">SpatialVelocityConstraint</a> (const SpatialVelocityConstraint &amp;)=delete</td></tr>
@@ -248,7 +250,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac190c0b9a023e5263b7330c61652df93" name="ac190c0b9a023e5263b7330c61652df93"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac190c0b9a023e5263b7330c61652df93">&#9670;&#160;</a></span>SpatialVelocityConstraint() <span class="overload">[1/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac190c0b9a023e5263b7330c61652df93">&#9670;&#160;</a></span>SpatialVelocityConstraint() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -273,7 +275,7 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <a id="a25669f7a49e8d0ba3ce3ce06a5cf8543" name="a25669f7a49e8d0ba3ce3ce06a5cf8543"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a25669f7a49e8d0ba3ce3ce06a5cf8543">&#9670;&#160;</a></span>SpatialVelocityConstraint() <span class="overload">[2/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a25669f7a49e8d0ba3ce3ce06a5cf8543">&#9670;&#160;</a></span>SpatialVelocityConstraint() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -298,7 +300,7 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <a id="a5dc0fc20090448751e63483f516fc0f6" name="a5dc0fc20090448751e63483f516fc0f6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5dc0fc20090448751e63483f516fc0f6">&#9670;&#160;</a></span>SpatialVelocityConstraint() <span class="overload">[3/3]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5dc0fc20090448751e63483f516fc0f6">&#9670;&#160;</a></span>SpatialVelocityConstraint() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -371,6 +373,60 @@ v_AC_lower(i) &lt;= v_AC_upper(i) for i = 1, 2, 3. </dd></dl>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a0ddfc17cd0e14689940c97576004c871" name="a0ddfc17cd0e14689940c97576004c871"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ddfc17cd0e14689940c97576004c871">&#9670;&#160;</a></span>SpatialVelocityConstraint() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SpatialVelocityConstraint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html">MultibodyPlant</a>&lt; double &gt; *</td>          <td class="paramname"><span class="paramname"><em>plant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>frameA</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Eigen::Ref&lt; const Eigen::Vector3d &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v_AC_lower</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Eigen::Ref&lt; const Eigen::Vector3d &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v_AC_upper</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>frameB</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Eigen::Ref&lt; const Eigen::Vector3d &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>p_BCo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; double &gt; *</td>          <td class="paramname"><span class="paramname"><em>plant_context</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::optional&lt; <a class="el" href="structdrake_1_1multibody_1_1_spatial_velocity_constraint_1_1_angular_velocity_bounds.html">AngularVelocityBounds</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>w_AC_bounds</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::nullopt</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Overloaded constructor. </p>
+<p>Same as the constructor above, but using <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html">MultibodyPlant&lt;double&gt;</a> and Context&lt;double&gt;. The gradient is computed without autodiff through <span class="tt">plant</span>, which makes evaluation faster. </p>
 
 </div>
 </div>

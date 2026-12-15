@@ -4250,7 +4250,7 @@ and therefore to a decrease of the gravitational potential energy.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.plant.MultibodyPlant.CalcHessianSpatialVelocity">
-<span class="sig-name descname"><span class="pre">CalcHessianSpatialVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context,</span> <span class="pre">with_respect_to:</span> <span class="pre">pydrake.multibody.tree.JacobianWrtVariable,</span> <span class="pre">frame_B:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">p_BoBp_B:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">frame_A:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">frame_E:</span> <span class="pre">pydrake.multibody.tree.Frame</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#pydrake.multibody.plant.MultibodyPlant.CalcHessianSpatialVelocity" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">CalcHessianSpatialVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context,</span> <span class="pre">with_respect_to:</span> <span class="pre">pydrake.multibody.tree.JacobianWrtVariable,</span> <span class="pre">frame_B:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">p_BoBp_B:</span> <span class="pre">numpy.ndarray[dtype=float64,</span> <span class="pre">shape=(3),</span> <span class="pre">writable=False],</span> <span class="pre">frame_A:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">frame_E:</span> <span class="pre">pydrake.multibody.tree.Frame,</span> <span class="pre">return_jacobian:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">False</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#pydrake.multibody.plant.MultibodyPlant.CalcHessianSpatialVelocity" title="Link to this definition"></a></dt>
 <dd><p>For one point Bp fixed/welded to a frame B, calculates HJ𝑠_V_ABp_E,
 where HJ is a “Hessian-like” quantity associated with J𝑠_V_ABp_E, Bp’s
 spatial velocity Jacobian in frame A with respect to 𝑠, expressed in
@@ -4383,6 +4383,10 @@ columns as <code class="docutils literal notranslate"><span class="pre">J𝑠_V_
 parameters in the context (e.g., a FixedOffsetFrame’s pose), but
 not on its speeds 𝑠.</p>
 </dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">Js_V_ABp_E</span></code>:</dt><dd><p>(Optional) If not nullptr, on output the <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">x</span> <span class="pre">n</span></code> matrix
+J𝑠_V_ABp_E, equal up to roundoff to what
+CalcJacobianSpatialVelocity() returns for the same arguments.</p>
+</dd>
 </dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
@@ -4392,6 +4396,8 @@ not on its speeds 𝑠.</p>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>RuntimeError if HJs_V_ABp_E is nullptr.</strong> – </p></li>
+<li><p><strong>RuntimeError if Js_V_ABp_E is not nullptr and is not</strong><strong> of </strong><strong>size</strong> – </p></li>
+<li><p><strong>6 x n`</strong> – </p></li>
 <li><p><strong>RuntimeError if with_respect_to is JacobianWrtVariable::kQDot</strong> – </p></li>
 <li><p><strong>and a joint with q̇ ≠ v</strong><strong> (</strong><strong>e.g.</strong><strong>, </strong><strong>a floating</strong><strong> or </strong><strong>ball joint</strong><strong>) </strong><strong>is on the</strong> – </p></li>
 <li><p><strong>kinematic path between frame_A and frame_B</strong><strong> (</strong><strong>not yet supported</strong><strong>)</strong><strong>.</strong> – </p></li>
@@ -4406,7 +4412,9 @@ jump, the derivative is one-sided (from the right).</p>
 <p>Note: The above is for the C++ documentation. In Python, this function
 returns the n matrices as one array of shape (n, 6, n), where n is nq
 for JacobianWrtVariable.kQDot and nv for JacobianWrtVariable.kV. Since
-Python indices start at 0, <code class="docutils literal notranslate"><span class="pre">result[i</span> <span class="pre">-</span> <span class="pre">1]</span></code> is Dᵢ(J𝑠_V_ABp_E).</p>
+Python indices start at 0, <code class="docutils literal notranslate"><span class="pre">result[i</span> <span class="pre">-</span> <span class="pre">1]</span></code> is Dᵢ(J𝑠_V_ABp_E). With
+<code class="docutils literal notranslate"><span class="pre">return_jacobian=True</span></code>, it returns the tuple <code class="docutils literal notranslate"><span class="pre">(result,</span> <span class="pre">Js_V_ABp_E)</span></code>
+instead, where <code class="docutils literal notranslate"><span class="pre">Js_V_ABp_E</span></code> is the 6 x n matrix J𝑠_V_ABp_E.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -10728,7 +10736,7 @@ and therefore to a decrease of the gravitational potential energy.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.plant.MultibodyPlant_-AutoDiffXd-.CalcHessianSpatialVelocity">
-<span class="sig-name descname"><span class="pre">CalcHessianSpatialVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context_[AutoDiffXd],</span> <span class="pre">with_respect_to:</span> <span class="pre">pydrake.multibody.tree.JacobianWrtVariable,</span> <span class="pre">frame_B:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">p_BoBp_B:</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(3)],</span> <span class="pre">frame_A:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">frame_E:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd]</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#pydrake.multibody.plant.MultibodyPlant_-AutoDiffXd-.CalcHessianSpatialVelocity" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">CalcHessianSpatialVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context_[AutoDiffXd],</span> <span class="pre">with_respect_to:</span> <span class="pre">pydrake.multibody.tree.JacobianWrtVariable,</span> <span class="pre">frame_B:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">p_BoBp_B:</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(3)],</span> <span class="pre">frame_A:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">frame_E:</span> <span class="pre">pydrake.multibody.tree.Frame_[AutoDiffXd],</span> <span class="pre">return_jacobian:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">False</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#pydrake.multibody.plant.MultibodyPlant_-AutoDiffXd-.CalcHessianSpatialVelocity" title="Link to this definition"></a></dt>
 <dd><p>For one point Bp fixed/welded to a frame B, calculates HJ𝑠_V_ABp_E,
 where HJ is a “Hessian-like” quantity associated with J𝑠_V_ABp_E, Bp’s
 spatial velocity Jacobian in frame A with respect to 𝑠, expressed in
@@ -10861,6 +10869,10 @@ columns as <code class="docutils literal notranslate"><span class="pre">J𝑠_V_
 parameters in the context (e.g., a FixedOffsetFrame’s pose), but
 not on its speeds 𝑠.</p>
 </dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">Js_V_ABp_E</span></code>:</dt><dd><p>(Optional) If not nullptr, on output the <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">x</span> <span class="pre">n</span></code> matrix
+J𝑠_V_ABp_E, equal up to roundoff to what
+CalcJacobianSpatialVelocity() returns for the same arguments.</p>
+</dd>
 </dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
@@ -10870,6 +10882,8 @@ not on its speeds 𝑠.</p>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>RuntimeError if HJs_V_ABp_E is nullptr.</strong> – </p></li>
+<li><p><strong>RuntimeError if Js_V_ABp_E is not nullptr and is not</strong><strong> of </strong><strong>size</strong> – </p></li>
+<li><p><strong>6 x n`</strong> – </p></li>
 <li><p><strong>RuntimeError if with_respect_to is JacobianWrtVariable::kQDot</strong> – </p></li>
 <li><p><strong>and a joint with q̇ ≠ v</strong><strong> (</strong><strong>e.g.</strong><strong>, </strong><strong>a floating</strong><strong> or </strong><strong>ball joint</strong><strong>) </strong><strong>is on the</strong> – </p></li>
 <li><p><strong>kinematic path between frame_A and frame_B</strong><strong> (</strong><strong>not yet supported</strong><strong>)</strong><strong>.</strong> – </p></li>
@@ -10884,7 +10898,9 @@ jump, the derivative is one-sided (from the right).</p>
 <p>Note: The above is for the C++ documentation. In Python, this function
 returns the n matrices as one array of shape (n, 6, n), where n is nq
 for JacobianWrtVariable.kQDot and nv for JacobianWrtVariable.kV. Since
-Python indices start at 0, <code class="docutils literal notranslate"><span class="pre">result[i</span> <span class="pre">-</span> <span class="pre">1]</span></code> is Dᵢ(J𝑠_V_ABp_E).</p>
+Python indices start at 0, <code class="docutils literal notranslate"><span class="pre">result[i</span> <span class="pre">-</span> <span class="pre">1]</span></code> is Dᵢ(J𝑠_V_ABp_E). With
+<code class="docutils literal notranslate"><span class="pre">return_jacobian=True</span></code>, it returns the tuple <code class="docutils literal notranslate"><span class="pre">(result,</span> <span class="pre">Js_V_ABp_E)</span></code>
+instead, where <code class="docutils literal notranslate"><span class="pre">Js_V_ABp_E</span></code> is the 6 x n matrix J𝑠_V_ABp_E.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -17113,7 +17129,7 @@ and therefore to a decrease of the gravitational potential energy.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.plant.MultibodyPlant_-Expression-.CalcHessianSpatialVelocity">
-<span class="sig-name descname"><span class="pre">CalcHessianSpatialVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context_[Expression],</span> <span class="pre">with_respect_to:</span> <span class="pre">pydrake.multibody.tree.JacobianWrtVariable,</span> <span class="pre">frame_B:</span> <span class="pre">pydrake.multibody.tree.Frame_[Expression],</span> <span class="pre">p_BoBp_B:</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(3)],</span> <span class="pre">frame_A:</span> <span class="pre">pydrake.multibody.tree.Frame_[Expression],</span> <span class="pre">frame_E:</span> <span class="pre">pydrake.multibody.tree.Frame_[Expression]</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#pydrake.multibody.plant.MultibodyPlant_-Expression-.CalcHessianSpatialVelocity" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">CalcHessianSpatialVelocity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">self,</span> <span class="pre">context:</span> <span class="pre">pydrake.systems.framework.Context_[Expression],</span> <span class="pre">with_respect_to:</span> <span class="pre">pydrake.multibody.tree.JacobianWrtVariable,</span> <span class="pre">frame_B:</span> <span class="pre">pydrake.multibody.tree.Frame_[Expression],</span> <span class="pre">p_BoBp_B:</span> <span class="pre">numpy.ndarray[dtype=object,</span> <span class="pre">shape=(3)],</span> <span class="pre">frame_A:</span> <span class="pre">pydrake.multibody.tree.Frame_[Expression],</span> <span class="pre">frame_E:</span> <span class="pre">pydrake.multibody.tree.Frame_[Expression],</span> <span class="pre">return_jacobian:</span> <span class="pre">bool</span> <span class="pre">=</span> <span class="pre">False</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="headerlink" href="#pydrake.multibody.plant.MultibodyPlant_-Expression-.CalcHessianSpatialVelocity" title="Link to this definition"></a></dt>
 <dd><p>For one point Bp fixed/welded to a frame B, calculates HJ𝑠_V_ABp_E,
 where HJ is a “Hessian-like” quantity associated with J𝑠_V_ABp_E, Bp’s
 spatial velocity Jacobian in frame A with respect to 𝑠, expressed in
@@ -17246,6 +17262,10 @@ columns as <code class="docutils literal notranslate"><span class="pre">J𝑠_V_
 parameters in the context (e.g., a FixedOffsetFrame’s pose), but
 not on its speeds 𝑠.</p>
 </dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">Js_V_ABp_E</span></code>:</dt><dd><p>(Optional) If not nullptr, on output the <code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">x</span> <span class="pre">n</span></code> matrix
+J𝑠_V_ABp_E, equal up to roundoff to what
+CalcJacobianSpatialVelocity() returns for the same arguments.</p>
+</dd>
 </dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
@@ -17255,6 +17275,8 @@ not on its speeds 𝑠.</p>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>RuntimeError if HJs_V_ABp_E is nullptr.</strong> – </p></li>
+<li><p><strong>RuntimeError if Js_V_ABp_E is not nullptr and is not</strong><strong> of </strong><strong>size</strong> – </p></li>
+<li><p><strong>6 x n`</strong> – </p></li>
 <li><p><strong>RuntimeError if with_respect_to is JacobianWrtVariable::kQDot</strong> – </p></li>
 <li><p><strong>and a joint with q̇ ≠ v</strong><strong> (</strong><strong>e.g.</strong><strong>, </strong><strong>a floating</strong><strong> or </strong><strong>ball joint</strong><strong>) </strong><strong>is on the</strong> – </p></li>
 <li><p><strong>kinematic path between frame_A and frame_B</strong><strong> (</strong><strong>not yet supported</strong><strong>)</strong><strong>.</strong> – </p></li>
@@ -17269,7 +17291,9 @@ jump, the derivative is one-sided (from the right).</p>
 <p>Note: The above is for the C++ documentation. In Python, this function
 returns the n matrices as one array of shape (n, 6, n), where n is nq
 for JacobianWrtVariable.kQDot and nv for JacobianWrtVariable.kV. Since
-Python indices start at 0, <code class="docutils literal notranslate"><span class="pre">result[i</span> <span class="pre">-</span> <span class="pre">1]</span></code> is Dᵢ(J𝑠_V_ABp_E).</p>
+Python indices start at 0, <code class="docutils literal notranslate"><span class="pre">result[i</span> <span class="pre">-</span> <span class="pre">1]</span></code> is Dᵢ(J𝑠_V_ABp_E). With
+<code class="docutils literal notranslate"><span class="pre">return_jacobian=True</span></code>, it returns the tuple <code class="docutils literal notranslate"><span class="pre">(result,</span> <span class="pre">Js_V_ABp_E)</span></code>
+instead, where <code class="docutils literal notranslate"><span class="pre">Js_V_ABp_E</span></code> is the 6 x n matrix J𝑠_V_ABp_E.</p>
 </dd></dl>
 
 <dl class="py method">

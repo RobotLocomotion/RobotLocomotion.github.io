@@ -78,9 +78,11 @@ var group__planning__kinematics =
       [ "prog", "classdrake_1_1multibody_1_1_inverse_kinematics.html#ab54111eab638313c328fc0a0f1b50944", null ],
       [ "q", "classdrake_1_1multibody_1_1_inverse_kinematics.html#a9d9bc4d98911ca9808bec31c2f564560", null ]
     ] ],
+    [ "drake::multibody::AddMultibodyPlantConstraints", "group__planning__kinematics.html#gae2ae31455cf8e07d6ee86aca29f7c401", null ],
     [ "drake::multibody::DoDifferentialInverseKinematics", "group__planning__kinematics.html#gaa6cd013beca3cdba63f8b24a506d8378", null ],
     [ "drake::multibody::DoDifferentialInverseKinematics", "group__planning__kinematics.html#ga1c0e505378f626099692e62f106a4184", null ],
     [ "drake::multibody::DoDifferentialInverseKinematics", "group__planning__kinematics.html#ga1acca6a0aa77177a4845c571991355db", null ],
     [ "drake::multibody::DoDifferentialInverseKinematics", "group__planning__kinematics.html#gac4367c236b36f973d0bd67438e6911b4", null ],
-    [ "drake::multibody::DoDifferentialInverseKinematics", "group__planning__kinematics.html#ga63f51e87a19af6aa598ad6674e81edbf", null ]
+    [ "drake::multibody::DoDifferentialInverseKinematics", "group__planning__kinematics.html#ga63f51e87a19af6aa598ad6674e81edbf", null ],
+    [ "drake::multibody::SatisfyMultibodyPlantConstraints", "group__planning__kinematics.html#ga1cba8cce2c60a43d71787af2ef97e17f", null ]
 ];

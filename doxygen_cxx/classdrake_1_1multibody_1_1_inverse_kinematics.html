@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classdrake_1_1
 <div class="textblock"><p>Solves an inverse kinematics (IK) problem on a <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html" title="MultibodyPlant is a Drake system framework representation (see systems::System) for the model of a ph...">MultibodyPlant</a>, to find the postures of the robot satisfying certain constraints. </p>
 <p>The decision variables include the generalized position of the robot.</p>
 <p>To perform IK on a subset of the plant, use the constructor overload that takes a <span class="tt">plant_context</span> and use <span class="tt"><a class="el" href="classdrake_1_1multibody_1_1_joint.html#a50c7f850050d4a94641ed72dd2d1968f" title="Lock the joint.">Joint::Lock</a></span> on the joints in that Context that should be fixed during IK.</p>
-<p>The constructor imposes the plant's own constraints (such as welds and joint limits) using <a class="el" href="namespacedrake_1_1multibody.html#ae2ae31455cf8e07d6ee86aca29f7c401" title="For all kinematic constraints associated with plant, adds a corresponding solver::Constraint to prog,...">AddMultibodyPlantConstraints()</a>, with its default tolerances. </p>
+<p>The constructor imposes the plant's own constraints (such as welds and joint limits) using <a class="el" href="group__planning__kinematics.html#gae2ae31455cf8e07d6ee86aca29f7c401" title="For all kinematic constraints associated with plant, adds a corresponding solver::Constraint to prog,...">AddMultibodyPlantConstraints()</a>, with its default tolerances. </p>
 </div>
 <p><code>#include &lt;drake/multibody/inverse_kinematics/inverse_kinematics.h&gt;</code></p>
 <table class="memberdecls">

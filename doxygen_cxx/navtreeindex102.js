@@ -1,5 +1,8 @@
 var NAVTREEINDEX102 =
 {
+"structstd_1_1numeric__limits_3_01drake_1_1symbolic_1_1_expression_01_4.html":[3,0,2,24],
+"structstd_1_1numeric__limits_3_01drake_1_1symbolic_1_1_expression_01_4.html":[5,0,2,24],
+"structstd_1_1tuple__element_3_01_index_00_01drake_1_1_sorted_pair_3_01_t_01_4_01_4.html":[3,0,2,25],
 "structstd_1_1tuple__element_3_01_index_00_01drake_1_1_sorted_pair_3_01_t_01_4_01_4.html":[5,0,2,25],
 "structstd_1_1tuple__element_3_01_index_00_01drake_1_1_sorted_pair_3_01_t_01_4_01_4.html#a9b731d88a685b1ec76623274cccf7d33":[3,0,2,25,0],
 "structstd_1_1tuple__element_3_01_index_00_01drake_1_1_sorted_pair_3_01_t_01_4_01_4.html#a9b731d88a685b1ec76623274cccf7d33":[5,0,2,25,0],
@@ -53,7 +56,7 @@ var NAVTREEINDEX102 =
 "uniform__gravity__field__element_8h.html":[6,0,0,8,13,55],
 "unimplemented__collision__checker_8h.html":[6,0,0,10,21],
 "unit__inertia_8h.html":[6,0,0,8,13,56],
-"unit__quaternion__constraint_8h.html":[6,0,0,8,5,27],
+"unit__quaternion__constraint_8h.html":[6,0,0,8,5,28],
 "unit__vector_8h.html":[6,0,0,7,35],
 "universal__joint_8h.html":[6,0,0,8,13,57],
 "universal__mobilizer_8h.html":[6,0,0,8,13,58],

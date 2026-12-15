@@ -1,5 +1,7 @@
 var NAVTREEINDEX89 =
 {
+"namespacedrake_1_1symbolic.html#a9a65c6eae526c1f116f99fa1eba9f73a":[3,0,0,14,314],
+"namespacedrake_1_1symbolic.html#a9b2d3a1021e4b76e2644196df9f7a6b9":[3,0,0,14,49],
 "namespacedrake_1_1symbolic.html#a9b8eb0200739107fb3a8d36ae80ed99b":[3,0,0,14,255],
 "namespacedrake_1_1symbolic.html#a9ddcc51253066082911475e06b0ac994":[3,0,0,14,30],
 "namespacedrake_1_1symbolic.html#a9f7de309c1619f81c94cfa294e5a9065":[3,0,0,14,312],
@@ -247,7 +249,5 @@ var NAVTREEINDEX89 =
 "namespacedrake_1_1systems_1_1sensors.html#aec0f265ffb95497b48b9e1989da0f7e3":[3,0,0,15,6,51],
 "namespacedrake_1_1systems_1_1sensors.html#aec0f265ffb95497b48b9e1989da0f7e3a2a303d92441e04d26d330b18576a48af":[3,0,0,15,6,51,2],
 "namespacedrake_1_1systems_1_1sensors.html#aec0f265ffb95497b48b9e1989da0f7e3a56fb481831bf55c2dcf25f84e0b41401":[3,0,0,15,6,51,0],
-"namespacedrake_1_1systems_1_1sensors.html#aec0f265ffb95497b48b9e1989da0f7e3aed86cf85de32aa0a6ded67ee8944c34f":[3,0,0,15,6,51,1],
-"namespacedrake_1_1systems_1_1sensors.html#af5afae0f791341ac7ad11eb6bcb092bd":[3,0,0,15,6,50],
-"namespacedrake_1_1systems_1_1sensors.html#af9f2ff2c09bd6626d594951724ed1d9a":[3,0,0,15,6,48]
+"namespacedrake_1_1systems_1_1sensors.html#aec0f265ffb95497b48b9e1989da0f7e3aed86cf85de32aa0a6ded67ee8944c34f":[3,0,0,15,6,51,1]
 };

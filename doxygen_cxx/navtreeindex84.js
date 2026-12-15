@@ -1,5 +1,8 @@
 var NAVTREEINDEX84 =
 {
+"joint__sliders_8h.html":[6,0,0,8,7,3],
+"joint__stiffness__controller_8h.html":[6,0,0,12,1,4],
+"kalman__filter_8h.html":[6,0,0,12,2,0],
 "kinematic__evaluator__utilities_8h.html":[6,0,0,8,5,15],
 "kinematic__trajectory__optimization_8h.html":[6,0,0,10,4,4],
 "kinematics__vector_8h.html":[6,0,0,4,27],
@@ -246,8 +249,5 @@ var NAVTREEINDEX84 =
 "namespacedrake.html#ab9f8b7dbd727440c2dd207bf43812f1e":[3,0,0,98],
 "namespacedrake.html#abaab955b1414eeecd13a7fe3d79b6422":[3,0,0,89],
 "namespacedrake.html#abcaeeaa04ecaa7cad4ea3bac4cb4aafd":[3,0,0,176],
-"namespacedrake.html#acbd230a9a1c01f99255cff20bbaf543e":[3,0,0,118],
-"namespacedrake.html#acd67fb791be292c340610dbcbd9b5b8f":[3,0,0,177],
-"namespacedrake.html#acda0b15d77e4c1701d160b17a2cb2ea8":[3,0,0,95],
-"namespacedrake.html#acfe2dee57bc492bfbd96fe078b65ab00":[3,0,0,68]
+"namespacedrake.html#acbd230a9a1c01f99255cff20bbaf543e":[3,0,0,118]
 };

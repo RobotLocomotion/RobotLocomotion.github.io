@@ -160,10 +160,11 @@ corresponding solver::Constraint to <code class="docutils literal notranslate"><
 constraints for any locked joints (via Joint::Lock()). Note that you
 must pass a valid <code class="docutils literal notranslate"><span class="pre">plant_context</span></code> to use joint locking. A locked
 joint is held at its position in <code class="docutils literal notranslate"><span class="pre">plant_context</span></code>, even if that is
-outside its limits. This also sets the initial guess in <code class="docutils literal notranslate"><span class="pre">prog</span></code> for
-the positions of each locked joint, and for each unlocked quaternion
-(to the normalized quaternion in <code class="docutils literal notranslate"><span class="pre">plant_context</span></code>, or to the identity
-if there is no <code class="docutils literal notranslate"><span class="pre">plant_context</span></code>).</p>
+outside its limits, except that a quaternion is held at its normalized
+value. This also sets the initial guess in <code class="docutils literal notranslate"><span class="pre">prog</span></code> for the positions
+of each locked joint, and for each quaternion (to the normalized
+quaternion in <code class="docutils literal notranslate"><span class="pre">plant_context</span></code>, or to the identity if there is no
+<code class="docutils literal notranslate"><span class="pre">plant_context</span></code> or that quaternion is zero).</p>
 <p>Adds constraints for coupler, distance, ball, weld, and tendon
 constraints. For a distance or tendon constraint with infinite
 stiffness, it is implemented here as a hard kinematic constraint; if
@@ -184,10 +185,19 @@ tolerances of IPOPT, NLopt, and SNOPT, so the constraints are still
 met as well as those solvers promise, though a solver may meet an
 exact equality more precisely. Zero tolerances impose these
 constraints exactly. Distance constraints are always imposed exactly.</p>
+<p>To move the positions in a context to the nearest configuration that
+satisfies all of these constraints, for example to assemble a model
+with kinematic loops before simulating it, you can use
+SatisfyMultibodyPlantConstraints(), which sets up and solves that
+program for you.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>AddUnitQuaternionConstraintOnPlant() for the unit quaternion
 constraints.</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>SatisfyMultibodyPlantConstraints() to assemble a plant.</p>
 </div>
 <dl class="simple">
 <dt>Precondition:</dt><dd><p>plant.is_finalized() == true.</p>
@@ -4102,6 +4112,85 @@ version (using MultibodyPlant&lt;double&gt; and Context&lt;double&gt;). Except t
 gradient of the cost is computed from autodiff.</p>
 </dd></dl>
 
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pydrake.multibody.inverse_kinematics.SatisfyMultibodyPlantConstraints">
+<span class="sig-prename descclassname"><span class="pre">pydrake.multibody.inverse_kinematics.</span></span><span class="sig-name descname"><span class="pre">SatisfyMultibodyPlantConstraints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plant</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.multibody.plant.html#pydrake.multibody.plant.MultibodyPlant" title="pydrake.multibody.plant.MultibodyPlant"><span class="pre">pydrake.multibody.plant.MultibodyPlant</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">plant_context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.systems.framework.html#pydrake.systems.framework.Context" title="pydrake.systems.framework.Context"><span class="pre">pydrake.systems.framework.Context</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">solver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.solvers.html#pydrake.solvers.SolverInterface" title="pydrake.solvers.SolverInterface"><span class="pre">pydrake.solvers.SolverInterface</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solver_options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.solvers.html#pydrake.solvers.SolverOptions" title="pydrake.solvers.SolverOptions"><span class="pre">pydrake.solvers.SolverOptions</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="pydrake.solvers.html#pydrake.solvers.MathematicalProgramResult" title="pydrake.solvers.MathematicalProgramResult"><span class="pre">pydrake.solvers.MathematicalProgramResult</span></a></span></span><a class="headerlink" href="#pydrake.multibody.inverse_kinematics.SatisfyMultibodyPlantConstraints" title="Link to this definition"></a></dt>
+<dd><p>Performs “assembly” by finding joint coordinates that satisfy every
+kinematic constraint that AddMultibodyPlantConstraints() imposes. That
+includes the weld constraints that MultibodyPlant::Finalize() adds to
+close kinematic loops, so a model can be defined unassembled and then
+assembled this way before it is simulated.</p>
+<p>We look for the nearest feasible configuration from the starting
+configuration in the given <code class="docutils literal notranslate"><span class="pre">plant_context</span></code>. (“Nearest” is in a
+least-squares sense over the joint coordinates q.) There are two
+adjustments: an unlocked joint that is outside its position limits
+counts as starting at the limit it violates, and each quaternion is
+normalized (or replaced by the identity if it is zero). Locked joints
+are held as AddMultibodyPlantConstraints() describes.</p>
+<p>The search is local. A mechanism with kinematic loops can usually be
+assembled in more than one way. From a far-away start, the solver may
+find one that isn’t the nearest. Which one it finds can then depend on
+the solver, and different builds of Drake may have different default
+solvers. To get the same assembly in every build of Drake, specify
+<code class="docutils literal notranslate"><span class="pre">solver</span></code>. A solver reports success once it meets the constraints to
+within its own feasibility tolerance, which you can change with
+<code class="docutils literal notranslate"><span class="pre">solver_options</span></code>. Weld and ball constraints are imposed to within
+the default tolerances of AddMultibodyPlantConstraints(), 1e-8 meters
+and 1e-8 radians. Those are smaller than the default feasibility
+tolerances of the solvers that can impose them, so with those solvers’
+default settings, it is their tolerance that decides how closely these
+constraints are met.</p>
+<p>If the solver fails, <code class="docutils literal notranslate"><span class="pre">plant_context</span></code> is left holding the
+configuration at which the solver stopped, when possible (see
+<code class="docutils literal notranslate"><span class="pre">plant_context</span></code> below). Visualizing that configuration can help you
+debug a model that won’t assemble, because it often shows which
+constraints couldn’t be satisfied; typically some of them conflict
+with each other, or with a locked joint or a joint limit. You may find
+it helpful to perform a difficult assembly in stages, first with some
+joints locked or constraints disabled.</p>
+<dl class="simple">
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">plant</span></code>:</dt><dd><p>The plant to be assembled.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">plant_context</span></code>:</dt><dd><p>On entry, the starting configuration, along with which joints are
+locked and which constraints are active. On return, it holds the
+assembled configuration on success. On failure, it holds either
+the configuration at which the solver stopped (when the solver
+reports a usable one; see
+solvers::MathematicalProgramResult::GetSolution()) or the starting
+configuration.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">solver</span></code>:</dt><dd><p>The solver to use. If null, Drake chooses one, as solvers::Solve()
+does.</p>
+</dd>
+<dt>Parameter <code class="docutils literal notranslate"><span class="pre">solver_options</span></code>:</dt><dd><p>Options for the solver, or null to use its defaults.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The solver’s result.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>RuntimeError if plant is not finalized.</strong> – </p></li>
+<li><p><strong>RuntimeError if plant_context is null</strong><strong> or </strong><strong>is not a context for</strong> – </p></li>
+<li><p><strong>plant`</strong> – </p></li>
+<li><p><strong>RuntimeError if plant has constraints that</strong> – </p></li>
+<li><p><strong>AddMultibodyPlantConstraints</strong><strong>(</strong><strong>) </strong><strong>does not support.</strong> – </p></li>
+<li><p><strong>RuntimeError if solver is unavailable</strong><strong> or </strong><strong>cannot solve this</strong> – </p></li>
+<li><p><strong>kind</strong><strong> of </strong><strong>program.</strong> – </p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>AddMultibodyPlantConstraints(), Joint::Lock()</p>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p>MultibodyPlant::SetConstraintActiveStatus()</p>
+</div>
 </dd></dl>
 
 <dl class="py class">
