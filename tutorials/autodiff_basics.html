@@ -15520,11 +15520,11 @@ footer.site-footer>div.contain {
 
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
 <pre>double type array:
- [[0.7974872 ]
- [0.40301704]]
+ [[0.59710516]
+ [0.03308543]]
 converted to AutoDiffXd scalar type array:
- [[&lt;AutoDiffXd 0.7974871995512414 nderiv=2&gt;]
- [&lt;AutoDiffXd 0.40301703740017003 nderiv=2&gt;]]
+ [[&lt;AutoDiffXd 0.5971051601922541 nderiv=2&gt;]
+ [&lt;AutoDiffXd 0.03308543491433347 nderiv=2&gt;]]
 Gradient: [[1. 2.]]
 </pre>
 </div>
@@ -15687,7 +15687,7 @@ For general dynamical systems, the derivatives of next state w.r.t. state $\part
 
 
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
-<pre>A system using double: &lt;pydrake.systems.primitives.LinearSystem object at 0x3c2bc500&gt;
+<pre>A system using double: &lt;pydrake.systems.primitives.LinearSystem object at 0x10e99880&gt;
 </pre>
 </div>
 </div>
@@ -15739,7 +15739,7 @@ For general dynamical systems, the derivatives of next state w.r.t. state $\part
 
 
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
-<pre>The system converted to AutoDiffXd: &lt;pydrake.systems.primitives.LinearSystem_[AutoDiffXd] object at 0x3c3a4570&gt;
+<pre>The system converted to AutoDiffXd: &lt;pydrake.systems.primitives.LinearSystem_[AutoDiffXd] object at 0x10f818f0&gt;
 </pre>
 </div>
 </div>
@@ -15795,7 +15795,7 @@ For general dynamical systems, the derivatives of next state w.r.t. state $\part
 
 
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr">
-<pre>/tmp/ipykernel_46967/3983191032.py:6: DeprecationWarning: Conversion of an array with ndim &gt; 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+<pre>/tmp/ipykernel_46742/3983191032.py:6: DeprecationWarning: Conversion of an array with ndim &gt; 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
   system_ad.get_input_port(0).FixValue(context_ad, u)
 </pre>
 </div>
@@ -15810,7 +15810,7 @@ For general dynamical systems, the derivatives of next state w.r.t. state $\part
 
 
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain">
-<pre>&lt;pydrake.systems.framework.FixedInputPortValue at 0x72049a96fb50&gt;</pre>
+<pre>&lt;pydrake.systems.framework.FixedInputPortValue at 0x7df2137e3fb0&gt;</pre>
 </div>
 
 </div>
@@ -16126,7 +16126,7 @@ We will build it with a discrete-time <a href="https://drake.mit.edu/doxygen_cxx
 
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
 <pre>Default double systems:
- [&lt;pydrake.systems.primitives.LinearSystem object at 0x3c3aff10&gt;, &lt;pydrake.systems.scalar_conversion.SquareSystem_[float] object at 0x3c3cf8d0&gt;]
+ [&lt;pydrake.systems.primitives.LinearSystem object at 0x10f90020&gt;, &lt;pydrake.systems.scalar_conversion.SquareSystem_[float] object at 0x10ee3710&gt;]
 </pre>
 </div>
 </div>
@@ -16179,7 +16179,7 @@ We will build it with a discrete-time <a href="https://drake.mit.edu/doxygen_cxx
 
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain">
 <pre>AutoDiffXd systems:
- [&lt;pydrake.systems.primitives.LinearSystem_[AutoDiffXd] object at 0x3c2bc500&gt;, &lt;pydrake.systems.scalar_conversion.SquareSystem_[AutoDiffXd] object at 0x3c405cb0&gt;]
+ [&lt;pydrake.systems.primitives.LinearSystem_[AutoDiffXd] object at 0x10e99880&gt;, &lt;pydrake.systems.scalar_conversion.SquareSystem_[AutoDiffXd] object at 0x10ff0670&gt;]
 </pre>
 </div>
 </div>
@@ -16235,7 +16235,7 @@ We will build it with a discrete-time <a href="https://drake.mit.edu/doxygen_cxx
 
 
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr">
-<pre>/tmp/ipykernel_46967/3983191032.py:6: DeprecationWarning: Conversion of an array with ndim &gt; 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+<pre>/tmp/ipykernel_46742/3983191032.py:6: DeprecationWarning: Conversion of an array with ndim &gt; 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
   system_ad.get_input_port(0).FixValue(context_ad, u)
 </pre>
 </div>
@@ -16250,7 +16250,7 @@ We will build it with a discrete-time <a href="https://drake.mit.edu/doxygen_cxx
 
 
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain">
-<pre>&lt;pydrake.systems.framework.FixedInputPortValue at 0x7204c68ac770&gt;</pre>
+<pre>&lt;pydrake.systems.framework.FixedInputPortValue at 0x7df2137e3bf0&gt;</pre>
 </div>
 
 </div>
@@ -16494,7 +16494,7 @@ which only depends on time. Now we will calculate this derivative through automa
 
 
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain">
-<pre>&lt;pydrake.systems.analysis.SimulatorStatus at 0x72049a263530&gt;</pre>
+<pre>&lt;pydrake.systems.analysis.SimulatorStatus at 0x7df20df6f530&gt;</pre>
 </div>
 
 </div>
