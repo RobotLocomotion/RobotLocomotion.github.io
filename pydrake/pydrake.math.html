@@ -1177,7 +1177,7 @@ algebraic Riccati equation:</p>
 \[S A + A' S - S B R^{-1} B' S + Q = 0\]</div>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>RuntimeError if the Hamiltanoian matrix</strong> – </p>
+<dd class="field-odd"><p><strong>RuntimeError if the Hamiltonian matrix</strong> – </p>
 </dd>
 </dl>
 <details><summary>Click to expand C++ code...</summary><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="err">⌈</span><span class="n">A</span><span class="w">   </span><span class="n">BR</span><span class="err">⁻</span><span class="n">¹Bᵀ</span><span class="err">⌉</span>
@@ -1187,7 +1187,12 @@ algebraic Riccati equation:</p>
 </details><p>is not invertible.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>RuntimeError if R is not positive definite.</strong> – </p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>RuntimeError if the matrix-sign iteration encounters a singular</strong> – </p></li>
+<li><p><strong>iterate</strong><strong> or </strong><strong>non-finite values. This can happen when a Hamiltonian</strong> – </p></li>
+<li><p><strong>eigenvalue is numerically on the imaginary axis.</strong> – </p></li>
+<li><p><strong>RuntimeError if R is not positive definite.</strong> – </p></li>
+</ul>
 </dd>
 </dl>
 <div class="admonition note">
