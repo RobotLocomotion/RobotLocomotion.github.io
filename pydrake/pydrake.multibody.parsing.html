@@ -226,8 +226,9 @@ with its elements prefixed with a namespace.</p>
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">model_namespace</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#pydrake.multibody.parsing.AddDirectives.model_namespace" title="Link to this definition"></a></dt>
 <dd><p>Namespaces base model instance for processing directive files. Affects
 scoping (i.e. the following members): - AddModel::name -
-AddModelInstance::name - AddFrame::name - AddWeld::parent - AddWeld::child
-- AddFrame::X_PF::base_frame - AddCollisionFilterGroup::name -
+AddModel::default_free_body_pose[*].base_frame - AddModelInstance::name
+- AddFrame::name - AddWeld::parent - AddWeld::child -
+AddFrame::X_PF::base_frame - AddCollisionFilterGroup::name -
 AddCollisionFilterGroup::members -
 AddCollisionFilterGroup::ignored_colllision_filter_groups -
 AddDirectives::model_namespace See <code class="docutils literal notranslate"><span class="pre">README.md</span></code> for example references
@@ -287,7 +288,9 @@ deformable body will have this pose in the world frame.</p>
 can define a <code class="docutils literal notranslate"><span class="pre">base_frame</span></code> referring to any frame that has been added
 prior to or including this declaration. The named frame must <em>always</em>
 be a scoped name, even if its part of the model added by this
-directive.</p>
+directive. Within a file included by an AddDirectives with a
+model_namespace, a non-world <code class="docutils literal notranslate"><span class="pre">base_frame</span></code> is relative to that
+namespace.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>there are two important implications for the named frame if the

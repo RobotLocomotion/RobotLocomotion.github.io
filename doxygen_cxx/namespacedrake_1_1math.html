@@ -1117,10 +1117,11 @@ Eigen::Ref&lt;const Eigen::VectorXd&gt;&amp;, Eigen::VectorXd*), but <span class
 </p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">std::exception</td><td>if the Hamiltanoian matrix <pre>
+    <tr><td class="paramname">std::exception</td><td>if the Hamiltonian matrix <pre>
 ⌈A   BR⁻¹Bᵀ⌉
 ⌊Q      −Aᵀ⌋
 </pre> is not invertible. </td></tr>
+    <tr><td class="paramname">std::exception</td><td>if the matrix-sign iteration encounters a singular iterate or non-finite values. This can happen when a Hamiltonian eigenvalue is numerically on the imaginary axis. </td></tr>
     <tr><td class="paramname">std::exception</td><td>if R is not positive definite. </td></tr>
   </table>
   </dd>

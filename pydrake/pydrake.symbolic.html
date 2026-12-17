@@ -164,6 +164,22 @@
 <dd></dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="pydrake.symbolic.as_symbolic_array">
+<span class="sig-prename descclassname"><span class="pre">pydrake.symbolic.</span></span><span class="sig-name descname"><span class="pre">as_symbolic_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pydrake.symbolic.as_symbolic_array" title="Link to this definition"></a></dt>
+<dd><p>Returns a view of the given NumPy array of symbolic scalars whose
+comparison operators (e.g., <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">==</span> <span class="pre">b</span></code>) return arrays of <code class="docutils literal notranslate"><span class="pre">Formula</span></code>, like
+the arrays that Drake’s functions return.</p>
+<p>The array must have <code class="docutils literal notranslate"><span class="pre">dtype=object</span></code>, and every element must be a
+<code class="docutils literal notranslate"><span class="pre">Variable</span></code>, <code class="docutils literal notranslate"><span class="pre">Expression</span></code>, <code class="docutils literal notranslate"><span class="pre">Polynomial</span></code>, <code class="docutils literal notranslate"><span class="pre">RationalFunction</span></code> or a real
+number (e.g., <code class="docutils literal notranslate"><span class="pre">np.array([x,</span> <span class="pre">1.5])</span></code>); otherwise a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> is raised.
+This works even if <code class="docutils literal notranslate"><span class="pre">set_symbolic_array_subclass_enabled(False)</span></code> was
+called.</p>
+<p>Use this on arrays that were not returned by Drake, e.g.,
+<code class="docutils literal notranslate"><span class="pre">np.array([x0,</span> <span class="pre">x1])</span></code>, which is a plain <code class="docutils literal notranslate"><span class="pre">numpy.ndarray</span></code> whose
+comparison operators fail.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="pydrake.symbolic.asin">
 <span class="sig-prename descclassname"><span class="pre">pydrake.symbolic.</span></span><span class="sig-name descname"><span class="pre">asin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">arg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">pydrake.symbolic.Expression</span></a></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">pydrake.symbolic.Expression</span></a></span></span><a class="headerlink" href="#pydrake.symbolic.asin" title="Link to this definition"></a></dt>
 <dd></dd></dl>
@@ -897,43 +913,41 @@ e.get_kind(); do not try to infer it from the returned ctor’s identity.</p>
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydrake.symbolic.</span></span><span class="sig-name descname"><span class="pre">ExpressionKind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pydrake.symbolic.ExpressionKind" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
 <p>Kinds of symbolic expressions. The constants here are carefully chosen
-to support nanboxing. For all elements except Constant, the bit
-pattern must have have 0x7FF0 bits set but must not be exactly 0x7FF0
-nor 0xFFF0 (reserved for ±infinity). Refer to the details in
-boxed_cell.h for more information.</p>
+to support nanboxing. Refer to the details in boxed_cell.h for more
+information.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Abs">
-<span class="sig-name descname"><span class="pre">Abs</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32758</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Abs" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Abs</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524230</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Abs" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Acos">
-<span class="sig-name descname"><span class="pre">Acos</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32766</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Acos" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Acos</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524238</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Acos" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Add">
-<span class="sig-name descname"><span class="pre">Add</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32754</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Add" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Add</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524226</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Add" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Asin">
-<span class="sig-name descname"><span class="pre">Asin</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32765</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Asin" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Asin</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524237</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Asin" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Atan">
-<span class="sig-name descname"><span class="pre">Atan</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32767</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Atan" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Atan</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524239</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Atan" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Atan2">
-<span class="sig-name descname"><span class="pre">Atan2</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">65521</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Atan2" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Atan2</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524240</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Atan2" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Ceil">
-<span class="sig-name descname"><span class="pre">Ceil</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">65527</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Ceil" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Ceil</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524246</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Ceil" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -943,97 +957,97 @@ boxed_cell.h for more information.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Cos">
-<span class="sig-name descname"><span class="pre">Cos</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32763</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Cos" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Cos</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524235</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Cos" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Cosh">
-<span class="sig-name descname"><span class="pre">Cosh</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">65523</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Cosh" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Cosh</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524242</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Cosh" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Div">
-<span class="sig-name descname"><span class="pre">Div</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32756</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Div" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Div</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524228</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Div" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Exp">
-<span class="sig-name descname"><span class="pre">Exp</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32759</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Exp" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Exp</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524231</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Exp" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Floor">
-<span class="sig-name descname"><span class="pre">Floor</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">65528</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Floor" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Floor</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524247</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Floor" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.IfThenElse">
-<span class="sig-name descname"><span class="pre">IfThenElse</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">65529</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.IfThenElse" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">IfThenElse</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524248</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.IfThenElse" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Log">
-<span class="sig-name descname"><span class="pre">Log</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32757</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Log" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Log</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524229</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Log" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Max">
-<span class="sig-name descname"><span class="pre">Max</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">65526</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Max" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Max</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524245</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Max" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Min">
-<span class="sig-name descname"><span class="pre">Min</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">65525</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Min" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Min</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524244</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Min" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Mul">
-<span class="sig-name descname"><span class="pre">Mul</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32755</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Mul" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Mul</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524227</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Mul" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.NaN">
-<span class="sig-name descname"><span class="pre">NaN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">65530</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.NaN" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">NaN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524249</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.NaN" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Pow">
-<span class="sig-name descname"><span class="pre">Pow</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32761</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Pow" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Pow</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524233</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Pow" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Sin">
-<span class="sig-name descname"><span class="pre">Sin</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32762</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Sin" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Sin</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524234</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Sin" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Sinh">
-<span class="sig-name descname"><span class="pre">Sinh</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">65522</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Sinh" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Sinh</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524241</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Sinh" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Sqrt">
-<span class="sig-name descname"><span class="pre">Sqrt</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32760</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Sqrt" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Sqrt</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524232</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Sqrt" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Tan">
-<span class="sig-name descname"><span class="pre">Tan</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32764</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Tan" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Tan</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524236</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Tan" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Tanh">
-<span class="sig-name descname"><span class="pre">Tanh</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">65524</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Tanh" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Tanh</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524243</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Tanh" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.UninterpretedFunction">
-<span class="sig-name descname"><span class="pre">UninterpretedFunction</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">65531</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.UninterpretedFunction" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">UninterpretedFunction</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524250</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.UninterpretedFunction" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.symbolic.ExpressionKind.Var">
-<span class="sig-name descname"><span class="pre">Var</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32753</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Var" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">Var</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">524225</span></em><a class="headerlink" href="#pydrake.symbolic.ExpressionKind.Var" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2578,6 +2592,21 @@ expression cannot contain a variable in either x or y.</p>
 <dd class="field-odd"><p>The symbolic expression after replacing x(i) * y(j) with W(i, j).</p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pydrake.symbolic.set_symbolic_array_subclass_enabled">
+<span class="sig-prename descclassname"><span class="pre">pydrake.symbolic.</span></span><span class="sig-name descname"><span class="pre">set_symbolic_array_subclass_enabled</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pydrake.symbolic.set_symbolic_array_subclass_enabled" title="Link to this definition"></a></dt>
+<dd><p>Selects the type of NumPy arrays of <code class="docutils literal notranslate"><span class="pre">Variable</span></code>, <code class="docutils literal notranslate"><span class="pre">Expression</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Polynomial</span></code> and <code class="docutils literal notranslate"><span class="pre">RationalFunction</span></code> that Drake returns (nanobind
+bindings only; this has no effect with pybind11).</p>
+<p>When enabled (the default), the arrays are a subclass of <code class="docutils literal notranslate"><span class="pre">numpy.ndarray</span></code>
+whose comparison operators (e.g., <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">==</span> <span class="pre">y</span></code>) return arrays of <code class="docutils literal notranslate"><span class="pre">Formula</span></code>.
+When disabled, they are plain <code class="docutils literal notranslate"><span class="pre">numpy.ndarray</span></code> objects, as in Drake
+v1.60.0 and earlier.</p>
+<p>This is a temporary escape hatch. If enabling the subclass breaks your
+code, please file a Drake issue. This function will be removed no earlier
+than 2027-06-01, once the subclass has had time to prove itself.</p>
 </dd></dl>
 
 <dl class="py function">
