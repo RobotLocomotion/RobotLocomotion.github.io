@@ -8128,7 +8128,7 @@ being measured and expressed in the mesh’s frame M).</p>
 integers which <em>encodes</em> P polygons. Each polygon can have an
 arbitrary number of vertices. The encoding of the P polygons is as
 follows:</p>
-<p><a href="#id27"><span class="problematic" id="id28">|c₁|v₁₀|v₁₁|</span></a>…|cᵢ|cᵢ₀|cᵢ₁|…|cₚ|cₚ₀|cₚ₁|…|</p>
+<p><a href="#id29"><span class="problematic" id="id30">|c₁|v₁₀|v₁₁|</span></a>…|cᵢ|cᵢ₀|cᵢ₁|…|cₚ|cₚ₀|cₚ₁|…|</p>
 <p>Each polygon is defined in sequence. The definition consists of an
 integer indicating the <em>number</em> of vertices in that polygon (c₁, cᵢ,
 and cₘ in the illustration above). The next cᵢ integers in the
@@ -8320,7 +8320,7 @@ being measured and expressed in the mesh’s frame M).</p>
 integers which <em>encodes</em> P polygons. Each polygon can have an
 arbitrary number of vertices. The encoding of the P polygons is as
 follows:</p>
-<p><a href="#id29"><span class="problematic" id="id30">|c₁|v₁₀|v₁₁|</span></a>…|cᵢ|cᵢ₀|cᵢ₁|…|cₚ|cₚ₀|cₚ₁|…|</p>
+<p><a href="#id31"><span class="problematic" id="id32">|c₁|v₁₀|v₁₁|</span></a>…|cᵢ|cᵢ₀|cᵢ₁|…|cₚ|cₚ₀|cₚ₁|…|</p>
 <p>Each polygon is defined in sequence. The definition consists of an
 integer indicating the <em>number</em> of vertices in that polygon (c₁, cᵢ,
 and cₘ in the illustration above). The next cᵢ integers in the
@@ -8871,6 +8871,17 @@ bug &lt;<a class="reference external" href="https://github.com/RobotLocomotion/d
 tables represent Drake’s transient state. The eventual goal is to
 report no more than 1e-14 error across all supportable geometry pairs
 and scalars. At that point, the table will simply disappear.</p>
+</section>
+<section id="geometry-far-from-the-world-origin">
+<h2>Geometry far from the World origin<a class="headerlink" href="#geometry-far-from-the-world-origin" title="Link to this heading"></a></h2>
+<p>The proximity queries are designed for geometry near the World origin.
+Poses are expressed in the World frame, and floating-point positions
+lose absolute precision as their magnitude grows. For example, a
+position 1e6 meters from the origin is rounded to about 1e-10 meters,
+and one 1e14 meters from the origin to about 1e-2 meters. As a result,
+the quality of the query results (distances, witness points, normals,
+penetration depths, etc.) degrades with distance from the origin.
+There is no hard limit; the error simply grows with distance.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This class is templated; see <a class="reference internal" href="#pydrake.geometry.QueryObject_" title="pydrake.geometry.QueryObject_"><code class="xref py py-class docutils literal notranslate"><span class="pre">QueryObject_</span></code></a>
@@ -9166,7 +9177,7 @@ table.</p>
 <td><p>░░░░░</p></td>
 </tr>
 <tr class="row-odd"><td><p>HalfSpace</p></td>
-<td><p>6e-15</p></td>
+<td><p>5e-15</p></td>
 <td><p>4e-15</p></td>
 <td><p>3e-15ᶜ</p></td>
 <td><p>4e-15</p></td>
@@ -9476,7 +9487,7 @@ geometries and penetrating geometries.</p>
 and B.</p>
 <p>If the objects do not overlap (i.e., A ⋂ B = ∅), φ &gt; 0 and represents
 the minimal distance between the two objects. More formally: φ =
-min(<a href="#id31"><span class="problematic" id="id32">|Aₚ - Bₚ|</span></a>) ∀ Aₚ ∈ A and Bₚ ∈ B.</p>
+min(<a href="#id33"><span class="problematic" id="id34">|Aₚ - Bₚ|</span></a>) ∀ Aₚ ∈ A and Bₚ ∈ B.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The pair (Aₚ, Bₚ) is a “witness” of the distance. The pair need
@@ -9486,7 +9497,7 @@ not be unique (think of two parallel planes).</p>
 interpreted as the negative penetration depth. It is the smallest
 length of the vector v, such that by shifting one object along that
 vector relative to the other, the two objects will no longer be
-overlapping. More formally, φ(A, B) = -min <a href="#id33"><span class="problematic" id="id34">|v|</span></a>. s.t (Tᵥ · A) ⋂ B = ∅
+overlapping. More formally, φ(A, B) = -min <a href="#id35"><span class="problematic" id="id36">|v|</span></a>. s.t (Tᵥ · A) ⋂ B = ∅
 where Tᵥ is a rigid transformation that displaces A by the vector v,
 namely Tᵥ · A = {u + v | ∀ u ∈ A}. By implication, there exist points
 Aₚ and Bₚ on the surfaces of objects A and B, respectively, such that
@@ -9986,8 +9997,8 @@ outside Gᵢ, then ∇φᵢ(p) equals the unit vector in the direction from
 the nearest point Nᵢ on Gᵢ’s surface to p. If p is inside Gᵢ, then
 ∇φᵢ(p) is in the direction from p to Nᵢ. This observation is written
 formally as:</p>
-<p>∇φᵢ(p) = (p - Nᵢ)/<a href="#id35"><span class="problematic" id="id36">|p - Nᵢ|</span></a> if p is outside Gᵢ</p>
-<p>∇φᵢ(p) = -(p - Nᵢ)/<a href="#id37"><span class="problematic" id="id38">|p - Nᵢ|</span></a> if p is inside Gᵢ</p>
+<p>∇φᵢ(p) = (p - Nᵢ)/<a href="#id37"><span class="problematic" id="id38">|p - Nᵢ|</span></a> if p is outside Gᵢ</p>
+<p>∇φᵢ(p) = -(p - Nᵢ)/<a href="#id39"><span class="problematic" id="id40">|p - Nᵢ|</span></a> if p is inside Gᵢ</p>
 <p>Note that ∇φᵢ(p) is also defined on Gᵢ’s surface, but we cannot use
 the above formula.</p>
 <p><strong>Characterizing the returned values</strong></p>
@@ -10410,6 +10421,17 @@ bug &lt;<a class="reference external" href="https://github.com/RobotLocomotion/d
 tables represent Drake’s transient state. The eventual goal is to
 report no more than 1e-14 error across all supportable geometry pairs
 and scalars. At that point, the table will simply disappear.</p>
+</section>
+<section id="id6">
+<h2>Geometry far from the World origin<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>The proximity queries are designed for geometry near the World origin.
+Poses are expressed in the World frame, and floating-point positions
+lose absolute precision as their magnitude grows. For example, a
+position 1e6 meters from the origin is rounded to about 1e-10 meters,
+and one 1e14 meters from the origin to about 1e-2 meters. As a result,
+the quality of the query results (distances, witness points, normals,
+penetration depths, etc.) degrades with distance from the origin.
+There is no hard limit; the error simply grows with distance.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.geometry.QueryObject_-AutoDiffXd-.__init__">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.geometry.QueryObject_-AutoDiffXd-.__init__" title="Link to this definition"></a></dt>
@@ -10700,7 +10722,7 @@ table.</p>
 <td><p>░░░░░</p></td>
 </tr>
 <tr class="row-odd"><td><p>HalfSpace</p></td>
-<td><p>6e-15</p></td>
+<td><p>5e-15</p></td>
 <td><p>4e-15</p></td>
 <td><p>3e-15ᶜ</p></td>
 <td><p>4e-15</p></td>
@@ -11010,7 +11032,7 @@ geometries and penetrating geometries.</p>
 and B.</p>
 <p>If the objects do not overlap (i.e., A ⋂ B = ∅), φ &gt; 0 and represents
 the minimal distance between the two objects. More formally: φ =
-min(<a href="#id39"><span class="problematic" id="id40">|Aₚ - Bₚ|</span></a>) ∀ Aₚ ∈ A and Bₚ ∈ B.</p>
+min(<a href="#id41"><span class="problematic" id="id42">|Aₚ - Bₚ|</span></a>) ∀ Aₚ ∈ A and Bₚ ∈ B.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The pair (Aₚ, Bₚ) is a “witness” of the distance. The pair need
@@ -11020,7 +11042,7 @@ not be unique (think of two parallel planes).</p>
 interpreted as the negative penetration depth. It is the smallest
 length of the vector v, such that by shifting one object along that
 vector relative to the other, the two objects will no longer be
-overlapping. More formally, φ(A, B) = -min <a href="#id41"><span class="problematic" id="id42">|v|</span></a>. s.t (Tᵥ · A) ⋂ B = ∅
+overlapping. More formally, φ(A, B) = -min <a href="#id43"><span class="problematic" id="id44">|v|</span></a>. s.t (Tᵥ · A) ⋂ B = ∅
 where Tᵥ is a rigid transformation that displaces A by the vector v,
 namely Tᵥ · A = {u + v | ∀ u ∈ A}. By implication, there exist points
 Aₚ and Bₚ on the surfaces of objects A and B, respectively, such that
@@ -11520,8 +11542,8 @@ outside Gᵢ, then ∇φᵢ(p) equals the unit vector in the direction from
 the nearest point Nᵢ on Gᵢ’s surface to p. If p is inside Gᵢ, then
 ∇φᵢ(p) is in the direction from p to Nᵢ. This observation is written
 formally as:</p>
-<p>∇φᵢ(p) = (p - Nᵢ)/<a href="#id43"><span class="problematic" id="id44">|p - Nᵢ|</span></a> if p is outside Gᵢ</p>
-<p>∇φᵢ(p) = -(p - Nᵢ)/<a href="#id45"><span class="problematic" id="id46">|p - Nᵢ|</span></a> if p is inside Gᵢ</p>
+<p>∇φᵢ(p) = (p - Nᵢ)/<a href="#id45"><span class="problematic" id="id46">|p - Nᵢ|</span></a> if p is outside Gᵢ</p>
+<p>∇φᵢ(p) = -(p - Nᵢ)/<a href="#id47"><span class="problematic" id="id48">|p - Nᵢ|</span></a> if p is inside Gᵢ</p>
 <p>Note that ∇φᵢ(p) is also defined on Gᵢ’s surface, but we cannot use
 the above formula.</p>
 <p><strong>Characterizing the returned values</strong></p>
@@ -11886,8 +11908,8 @@ the system and context. This means, even if the original context
 changes values, the copied/baked instance will always reproduce the
 same query results. This baking process is not cheap and should not be
 done without consideration.</p>
-<section id="id6">
-<h2>Queries and scalar type<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<section id="id7">
+<h2>Queries and scalar type<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
 <p>A QueryObject <em>cannot</em> be converted to a different scalar type. A
 QueryObject of scalar type T can only be acquired from the output port
 of a SceneGraph of type T evaluated on a corresponding Context, also
@@ -11938,6 +11960,17 @@ bug &lt;<a class="reference external" href="https://github.com/RobotLocomotion/d
 tables represent Drake’s transient state. The eventual goal is to
 report no more than 1e-14 error across all supportable geometry pairs
 and scalars. At that point, the table will simply disappear.</p>
+</section>
+<section id="id8">
+<h2>Geometry far from the World origin<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>The proximity queries are designed for geometry near the World origin.
+Poses are expressed in the World frame, and floating-point positions
+lose absolute precision as their magnitude grows. For example, a
+position 1e6 meters from the origin is rounded to about 1e-10 meters,
+and one 1e14 meters from the origin to about 1e-2 meters. As a result,
+the quality of the query results (distances, witness points, normals,
+penetration depths, etc.) degrades with distance from the origin.
+There is no hard limit; the error simply grows with distance.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.geometry.QueryObject_-Expression-.__init__">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.geometry.QueryObject_-Expression-.__init__" title="Link to this definition"></a></dt>
@@ -12067,7 +12100,7 @@ table.</p>
 <td><p>░░░░░</p></td>
 </tr>
 <tr class="row-odd"><td><p>HalfSpace</p></td>
-<td><p>6e-15</p></td>
+<td><p>5e-15</p></td>
 <td><p>4e-15</p></td>
 <td><p>3e-15ᶜ</p></td>
 <td><p>4e-15</p></td>
@@ -12377,7 +12410,7 @@ geometries and penetrating geometries.</p>
 and B.</p>
 <p>If the objects do not overlap (i.e., A ⋂ B = ∅), φ &gt; 0 and represents
 the minimal distance between the two objects. More formally: φ =
-min(<a href="#id47"><span class="problematic" id="id48">|Aₚ - Bₚ|</span></a>) ∀ Aₚ ∈ A and Bₚ ∈ B.</p>
+min(<a href="#id49"><span class="problematic" id="id50">|Aₚ - Bₚ|</span></a>) ∀ Aₚ ∈ A and Bₚ ∈ B.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The pair (Aₚ, Bₚ) is a “witness” of the distance. The pair need
@@ -12387,7 +12420,7 @@ not be unique (think of two parallel planes).</p>
 interpreted as the negative penetration depth. It is the smallest
 length of the vector v, such that by shifting one object along that
 vector relative to the other, the two objects will no longer be
-overlapping. More formally, φ(A, B) = -min <a href="#id49"><span class="problematic" id="id50">|v|</span></a>. s.t (Tᵥ · A) ⋂ B = ∅
+overlapping. More formally, φ(A, B) = -min <a href="#id51"><span class="problematic" id="id52">|v|</span></a>. s.t (Tᵥ · A) ⋂ B = ∅
 where Tᵥ is a rigid transformation that displaces A by the vector v,
 namely Tᵥ · A = {u + v | ∀ u ∈ A}. By implication, there exist points
 Aₚ and Bₚ on the surfaces of objects A and B, respectively, such that
@@ -12887,8 +12920,8 @@ outside Gᵢ, then ∇φᵢ(p) equals the unit vector in the direction from
 the nearest point Nᵢ on Gᵢ’s surface to p. If p is inside Gᵢ, then
 ∇φᵢ(p) is in the direction from p to Nᵢ. This observation is written
 formally as:</p>
-<p>∇φᵢ(p) = (p - Nᵢ)/<a href="#id51"><span class="problematic" id="id52">|p - Nᵢ|</span></a> if p is outside Gᵢ</p>
-<p>∇φᵢ(p) = -(p - Nᵢ)/<a href="#id53"><span class="problematic" id="id54">|p - Nᵢ|</span></a> if p is inside Gᵢ</p>
+<p>∇φᵢ(p) = (p - Nᵢ)/<a href="#id53"><span class="problematic" id="id54">|p - Nᵢ|</span></a> if p is outside Gᵢ</p>
+<p>∇φᵢ(p) = -(p - Nᵢ)/<a href="#id55"><span class="problematic" id="id56">|p - Nᵢ|</span></a> if p is inside Gᵢ</p>
 <p>Note that ∇φᵢ(p) is also defined on Gᵢ’s surface, but we cannot use
 the above formula.</p>
 <p><strong>Characterizing the returned values</strong></p>
@@ -13243,7 +13276,7 @@ value.</p>
 scales coordinates by the given scale factor. Polygons will be
 triangulated if they are not triangles already. All objects in the
 .obj file will be merged into the surface mesh. See
-<a class="reference external" href="https://en.wikipedia.org/wiki/">https://en.wikipedia.org/wiki/</a><a href="#id55"><span class="problematic" id="id56">Wavefront_</span></a>.obj_file for the file format.</p>
+<a class="reference external" href="https://en.wikipedia.org/wiki/">https://en.wikipedia.org/wiki/</a><a href="#id57"><span class="problematic" id="id58">Wavefront_</span></a>.obj_file for the file format.</p>
 <dl class="simple">
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">filename</span></code>:</dt><dd><p>A valid file name with absolute path or relative path.</p>
 </dd>
@@ -15274,8 +15307,8 @@ ports.</p>
 <p>input ports.
 - Implement appropriate <code class="docutils literal notranslate"><span class="pre">Calc*</span></code> methods on the geometry output ports to
 update geometry pose/configuration values.</p>
-<section id="id9">
-<h2>Inputs<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<section id="id11">
+<h2>Inputs<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
 <p>For each registered geometry source, there is one input port for each
 order of kinematics values (i.e., pose and configuration). If a source
 registers a frame or a deformable geometry, it must connect to the
@@ -15295,8 +15328,8 @@ mesh representation in the world frame). All registered deformable
 geometries must be accounted for and only geometries registered by a
 source can be included in its output port.</p>
 </section>
-<section id="id10">
-<h2>Outputs<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<section id="id12">
+<h2>Outputs<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
 <p>SceneGraph has one output port:</p>
 <p><strong>query port</strong>: An abstract-valued port containing an instance of
 QueryObject. To perform geometric queries, downstream LeafSystem
@@ -15304,8 +15337,8 @@ instances acquire the QueryObject from SceneGraph’s output port and
 invoke the appropriate methods on it. Use get_query_output_port() to
 acquire the output port for the query handle.</p>
 </section>
-<section id="id11">
-<h2>Working with SceneGraph<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<section id="id13">
+<h2>Working with SceneGraph<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
 <p>LeafSystem instances can relate to SceneGraph in one of two ways: as a
 <em>consumer</em> that performs queries, or as a <em>producer</em> that introduces
 geometry into the shared world and defines its context-dependent
@@ -15395,8 +15428,8 @@ configuration port must contain a vector of vertex positions per
 registered deformable geometry.</p>
 <p>Failure to meet these requirements will lead to a run-time error.</p>
 </section>
-<section id="id12">
-<h2>Model versus Context<a class="headerlink" href="#id12" title="Link to this heading"></a></h2>
+<section id="id14">
+<h2>Model versus Context<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
 <p>Many (and eventually all) methods that configure the population of
 SceneGraph have two variants that differ by whether they accept a
 mutable Context or not. When no Context is provided, <em>this</em> SceneGraph
@@ -15416,8 +15449,8 @@ the semantics of the input or output ports. Modifications that
 make such changes must be coordinated across systems.</p>
 </div>
 </section>
-<section id="id13">
-<h2>Detecting changes<a class="headerlink" href="#id13" title="Link to this heading"></a></h2>
+<section id="id15">
+<h2>Detecting changes<a class="headerlink" href="#id15" title="Link to this heading"></a></h2>
 <p>The geometry data associated with SceneGraph is coarsely versioned.
 Consumers of the geometry can query for the version of the data and
 recognize if the data has been modified since last examined.</p>
@@ -16336,8 +16369,8 @@ ports.</p>
 <p>input ports.
 - Implement appropriate <code class="docutils literal notranslate"><span class="pre">Calc*</span></code> methods on the geometry output ports to
 update geometry pose/configuration values.</p>
-<section id="id16">
-<h2>Inputs<a class="headerlink" href="#id16" title="Link to this heading"></a></h2>
+<section id="id18">
+<h2>Inputs<a class="headerlink" href="#id18" title="Link to this heading"></a></h2>
 <p>For each registered geometry source, there is one input port for each
 order of kinematics values (i.e., pose and configuration). If a source
 registers a frame or a deformable geometry, it must connect to the
@@ -16357,8 +16390,8 @@ mesh representation in the world frame). All registered deformable
 geometries must be accounted for and only geometries registered by a
 source can be included in its output port.</p>
 </section>
-<section id="id17">
-<h2>Outputs<a class="headerlink" href="#id17" title="Link to this heading"></a></h2>
+<section id="id19">
+<h2>Outputs<a class="headerlink" href="#id19" title="Link to this heading"></a></h2>
 <p>SceneGraph has one output port:</p>
 <p><strong>query port</strong>: An abstract-valued port containing an instance of
 QueryObject. To perform geometric queries, downstream LeafSystem
@@ -16366,8 +16399,8 @@ instances acquire the QueryObject from SceneGraph’s output port and
 invoke the appropriate methods on it. Use get_query_output_port() to
 acquire the output port for the query handle.</p>
 </section>
-<section id="id18">
-<h2>Working with SceneGraph<a class="headerlink" href="#id18" title="Link to this heading"></a></h2>
+<section id="id20">
+<h2>Working with SceneGraph<a class="headerlink" href="#id20" title="Link to this heading"></a></h2>
 <p>LeafSystem instances can relate to SceneGraph in one of two ways: as a
 <em>consumer</em> that performs queries, or as a <em>producer</em> that introduces
 geometry into the shared world and defines its context-dependent
@@ -16457,8 +16490,8 @@ configuration port must contain a vector of vertex positions per
 registered deformable geometry.</p>
 <p>Failure to meet these requirements will lead to a run-time error.</p>
 </section>
-<section id="id19">
-<h2>Model versus Context<a class="headerlink" href="#id19" title="Link to this heading"></a></h2>
+<section id="id21">
+<h2>Model versus Context<a class="headerlink" href="#id21" title="Link to this heading"></a></h2>
 <p>Many (and eventually all) methods that configure the population of
 SceneGraph have two variants that differ by whether they accept a
 mutable Context or not. When no Context is provided, <em>this</em> SceneGraph
@@ -16478,8 +16511,8 @@ the semantics of the input or output ports. Modifications that
 make such changes must be coordinated across systems.</p>
 </div>
 </section>
-<section id="id20">
-<h2>Detecting changes<a class="headerlink" href="#id20" title="Link to this heading"></a></h2>
+<section id="id22">
+<h2>Detecting changes<a class="headerlink" href="#id22" title="Link to this heading"></a></h2>
 <p>The geometry data associated with SceneGraph is coarsely versioned.
 Consumers of the geometry can query for the version of the data and
 recognize if the data has been modified since last examined.</p>
@@ -20364,7 +20397,7 @@ M.</p>
 </dd>
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">t</span></code>:</dt><dd><p>The index of a triangle.</p>
 </dd>
-<dt>Returns <code class="docutils literal notranslate"><span class="pre">b_Q</span></code>:</dt><dd><p>‘ The barycentric coordinates of Q’ (projection of Q onto <a href="#id23"><span class="problematic" id="id24">``</span></a>t`’s
+<dt>Returns <code class="docutils literal notranslate"><span class="pre">b_Q</span></code>:</dt><dd><p>‘ The barycentric coordinates of Q’ (projection of Q onto <a href="#id25"><span class="problematic" id="id26">``</span></a>t`’s
 plane) relative to triangle t.</p>
 </dd>
 </dl>
@@ -20571,7 +20604,7 @@ M.</p>
 </dd>
 <dt>Parameter <code class="docutils literal notranslate"><span class="pre">t</span></code>:</dt><dd><p>The index of a triangle.</p>
 </dd>
-<dt>Returns <code class="docutils literal notranslate"><span class="pre">b_Q</span></code>:</dt><dd><p>‘ The barycentric coordinates of Q’ (projection of Q onto <a href="#id25"><span class="problematic" id="id26">``</span></a>t`’s
+<dt>Returns <code class="docutils literal notranslate"><span class="pre">b_Q</span></code>:</dt><dd><p>‘ The barycentric coordinates of Q’ (projection of Q onto <a href="#id27"><span class="problematic" id="id28">``</span></a>t`’s
 plane) relative to triangle t.</p>
 </dd>
 </dl>
