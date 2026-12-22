@@ -229,10 +229,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ad8ae5e3c7c3df73c212d8bc3f73d84ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates V_WB, this RigidBody (Link) B's <a class="el" href="classdrake_1_1multibody_1_1_spatial_velocity.html" title="This class represents a spatial velocity V (also called a twist) and has 6 elements with an angular (...">SpatialVelocity</a> in the world frame W.  <br /></td></tr>
 <tr class="memitem:a7416f40dcb9c2d78afa9fd26d3cec89e" id="r_a7416f40dcb9c2d78afa9fd26d3cec89e"><td class="memItemLeft">const <a class="el" href="classdrake_1_1multibody_1_1_spatial_acceleration.html">SpatialAcceleration</a>&lt; T &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a7416f40dcb9c2d78afa9fd26d3cec89e">EvalSpatialAccelerationInWorld</a> (const <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; &amp;context) const</td></tr>
 <tr class="memdesc:a7416f40dcb9c2d78afa9fd26d3cec89e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluates A_WB, this RigidBody (Link) B's <a class="el" href="classdrake_1_1multibody_1_1_spatial_acceleration.html" title="This class represents a spatial acceleration A and has 6 elements with an angular (rotational) accele...">SpatialAcceleration</a> in the world frame W.  <br /></td></tr>
-<tr class="memitem:aeeb7ce0c1c1cb5b611bcf68df71e9da7" id="r_aeeb7ce0c1c1cb5b611bcf68df71e9da7"><td class="memItemLeft">const <a class="el" href="classdrake_1_1multibody_1_1_spatial_force.html">SpatialForce</a>&lt; T &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aeeb7ce0c1c1cb5b611bcf68df71e9da7">GetForceInWorld</a> (const <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; &amp;, const <a class="el" href="classdrake_1_1multibody_1_1_multibody_forces.html">MultibodyForces</a>&lt; T &gt; &amp;forces) const</td></tr>
-<tr class="memdesc:aeeb7ce0c1c1cb5b611bcf68df71e9da7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the <a class="el" href="classdrake_1_1multibody_1_1_spatial_force.html" title="This class represents a spatial force F (also called a wrench) and has 6 elements with a torque 𝛕 (3-...">SpatialForce</a> on this RigidBody (Link) B from <span class="tt">forces</span> as F_BBo_W: applied at body B's origin Bo and expressed in world frame W.  <br /></td></tr>
-<tr class="memitem:a64de0960e4ea0ac2144af8c2295a7871" id="r_a64de0960e4ea0ac2144af8c2295a7871"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a64de0960e4ea0ac2144af8c2295a7871">AddInForceInWorld</a> (const <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; &amp;, const <a class="el" href="classdrake_1_1multibody_1_1_spatial_force.html">SpatialForce</a>&lt; T &gt; &amp;F_Bo_W, <a class="el" href="classdrake_1_1multibody_1_1_multibody_forces.html">MultibodyForces</a>&lt; T &gt; *forces) const</td></tr>
-<tr class="memdesc:a64de0960e4ea0ac2144af8c2295a7871"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the <a class="el" href="classdrake_1_1multibody_1_1_spatial_force.html" title="This class represents a spatial force F (also called a wrench) and has 6 elements with a torque 𝛕 (3-...">SpatialForce</a> on this RigidBody (Link) B, applied at body B's origin Bo and expressed in the world frame W into <span class="tt">forces</span>.  <br /></td></tr>
+<tr class="memitem:acf5ea147e12f54922f78fc4b680eb3e9" id="r_acf5ea147e12f54922f78fc4b680eb3e9"><td class="memItemLeft">const <a class="el" href="classdrake_1_1multibody_1_1_spatial_force.html">SpatialForce</a>&lt; T &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#acf5ea147e12f54922f78fc4b680eb3e9">GetForceInWorld</a> (const <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; &amp;context, const <a class="el" href="classdrake_1_1multibody_1_1_multibody_forces.html">MultibodyForces</a>&lt; T &gt; &amp;forces) const</td></tr>
+<tr class="memdesc:acf5ea147e12f54922f78fc4b680eb3e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the <a class="el" href="classdrake_1_1multibody_1_1_spatial_force.html" title="This class represents a spatial force F (also called a wrench) and has 6 elements with a torque 𝛕 (3-...">SpatialForce</a> on this RigidBody (Link) B from <span class="tt">forces</span> as F_BBo_W: applied at body B's origin Bo and expressed in world frame W.  <br /></td></tr>
+<tr class="memitem:af930f1ce53fbf03646175b2af5346de5" id="r_af930f1ce53fbf03646175b2af5346de5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af930f1ce53fbf03646175b2af5346de5">AddInForceInWorld</a> (const <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; &amp;context, const <a class="el" href="classdrake_1_1multibody_1_1_spatial_force.html">SpatialForce</a>&lt; T &gt; &amp;F_Bo_W, <a class="el" href="classdrake_1_1multibody_1_1_multibody_forces.html">MultibodyForces</a>&lt; T &gt; *forces) const</td></tr>
+<tr class="memdesc:af930f1ce53fbf03646175b2af5346de5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the <a class="el" href="classdrake_1_1multibody_1_1_spatial_force.html" title="This class represents a spatial force F (also called a wrench) and has 6 elements with a torque 𝛕 (3-...">SpatialForce</a> on this RigidBody (Link) B, applied at body B's origin Bo and expressed in the world frame W into <span class="tt">forces</span>.  <br /></td></tr>
 <tr class="memitem:a325184199e87f0e800c11f57995dc6dc" id="r_a325184199e87f0e800c11f57995dc6dc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a325184199e87f0e800c11f57995dc6dc">AddInForce</a> (const <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; &amp;context, const <a class="el" href="namespacedrake.html#a0ad29daab565ce347c4d1c5aae6a76c2">Vector3</a>&lt; T &gt; &amp;p_BP_E, const <a class="el" href="classdrake_1_1multibody_1_1_spatial_force.html">SpatialForce</a>&lt; T &gt; &amp;F_Bp_E, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; T &gt; &amp;frame_E, <a class="el" href="classdrake_1_1multibody_1_1_multibody_forces.html">MultibodyForces</a>&lt; T &gt; *forces) const</td></tr>
 <tr class="memdesc:a325184199e87f0e800c11f57995dc6dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the <a class="el" href="classdrake_1_1multibody_1_1_spatial_force.html" title="This class represents a spatial force F (also called a wrench) and has 6 elements with a torque 𝛕 (3-...">SpatialForce</a> on this RigidBody (Link) B, applied at point P and expressed in a frame E into <span class="tt">forces</span>.  <br /></td></tr>
 <tr class="memitem:a5c47590b0ec5c18ce199bcb509c96776" id="r_a5c47590b0ec5c18ce199bcb509c96776"><td class="memItemLeft"><a class="el" href="namespacedrake.html#a0ad29daab565ce347c4d1c5aae6a76c2">Vector3</a>&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a5c47590b0ec5c18ce199bcb509c96776">CalcCenterOfMassInBodyFrame</a> (const <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; &amp;context) const</td></tr>
@@ -571,8 +571,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="a64de0960e4ea0ac2144af8c2295a7871" name="a64de0960e4ea0ac2144af8c2295a7871"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a64de0960e4ea0ac2144af8c2295a7871">&#9670;&#160;</a></span>AddInForceInWorld()</h2>
+<a id="af930f1ce53fbf03646175b2af5346de5" name="af930f1ce53fbf03646175b2af5346de5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af930f1ce53fbf03646175b2af5346de5">&#9670;&#160;</a></span>AddInForceInWorld()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -582,7 +582,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="memname">void AddInForceInWorld </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1523,8 +1523,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="aeeb7ce0c1c1cb5b611bcf68df71e9da7" name="aeeb7ce0c1c1cb5b611bcf68df71e9da7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeeb7ce0c1c1cb5b611bcf68df71e9da7">&#9670;&#160;</a></span>GetForceInWorld()</h2>
+<a id="acf5ea147e12f54922f78fc4b680eb3e9" name="acf5ea147e12f54922f78fc4b680eb3e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf5ea147e12f54922f78fc4b680eb3e9">&#9670;&#160;</a></span>GetForceInWorld()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1534,7 +1534,7 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="memname">const <a class="el" href="classdrake_1_1multibody_1_1_spatial_force.html">SpatialForce</a>&lt; T &gt; &amp; GetForceInWorld </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+          <td class="paramtype">const <a class="el" href="classdrake_1_1systems_1_1_context.html">systems::Context</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1545,6 +1545,12 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>Gets the <a class="el" href="classdrake_1_1multibody_1_1_spatial_force.html" title="This class represents a spatial force F (also called a wrench) and has 6 elements with a torque 𝛕 (3-...">SpatialForce</a> on this RigidBody (Link) B from <span class="tt">forces</span> as F_BBo_W: applied at body B's origin Bo and expressed in world frame W. </p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::exception</td><td>if B is fused with other links onto a single mobilized body (see <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html#a83f55dd445848ae53699daf50e74d853" title="(Internal use only for now) Controls whether Link (RigidBody) elements that are welded to each other ...">MultibodyPlant::SetFuseWeldedLinks()</a>), since <span class="tt">forces</span> then holds only the total force on all of them. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

@@ -15051,6 +15051,15 @@ identify the <code class="docutils literal notranslate"><span class="pre">k`th</
 <span class="sig-name descname"><span class="pre">GetForceInWorld</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.systems.framework.html#pydrake.systems.framework.Context" title="pydrake.systems.framework.Context"><span class="pre">pydrake.systems.framework.Context</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">forces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pydrake.multibody.tree.MultibodyForces" title="pydrake.multibody.tree.MultibodyForces"><span class="pre">pydrake.multibody.tree.MultibodyForces</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="pydrake.multibody.math.html#pydrake.multibody.math.SpatialForce" title="pydrake.multibody.math.SpatialForce"><span class="pre">pydrake.multibody.math.SpatialForce</span></a></span></span><a class="headerlink" href="#pydrake.multibody.tree.RigidBody.GetForceInWorld" title="Link to this definition"></a></dt>
 <dd><p>Gets the SpatialForce on this RigidBody (%Link) B from <code class="docutils literal notranslate"><span class="pre">forces</span></code> as
 F_BBo_W: applied at body B’s origin Bo and expressed in world frame W.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>RuntimeError if B is fused with other links onto a single</strong> – </p></li>
+<li><p><strong>mobilized body</strong><strong> (</strong><strong>see MultibodyPlant::SetFuseWeldedLinks</strong><strong>(</strong><strong>)</strong><strong>)</strong><strong>, </strong><strong>since</strong> – </p></li>
+<li><p><strong>forces` then holds only the total force on all</strong><strong> of </strong><strong>them</strong> – </p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -15823,6 +15832,15 @@ identify the <code class="docutils literal notranslate"><span class="pre">k`th</
 <span class="sig-name descname"><span class="pre">GetForceInWorld</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.systems.framework.Context_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.tree.MultibodyForces_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pydrake.multibody.math.SpatialForce_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pydrake.multibody.tree.RigidBody_-AutoDiffXd-.GetForceInWorld" title="Link to this definition"></a></dt>
 <dd><p>Gets the SpatialForce on this RigidBody (%Link) B from <code class="docutils literal notranslate"><span class="pre">forces</span></code> as
 F_BBo_W: applied at body B’s origin Bo and expressed in world frame W.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>RuntimeError if B is fused with other links onto a single</strong> – </p></li>
+<li><p><strong>mobilized body</strong><strong> (</strong><strong>see MultibodyPlant::SetFuseWeldedLinks</strong><strong>(</strong><strong>)</strong><strong>)</strong><strong>, </strong><strong>since</strong> – </p></li>
+<li><p><strong>forces` then holds only the total force on all</strong><strong> of </strong><strong>them</strong> – </p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -16589,6 +16607,15 @@ identify the <code class="docutils literal notranslate"><span class="pre">k`th</
 <span class="sig-name descname"><span class="pre">GetForceInWorld</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.systems.framework.Context_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.symbolic.html#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.tree.MultibodyForces_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.symbolic.html#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pydrake.multibody.math.SpatialForce_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.symbolic.html#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pydrake.multibody.tree.RigidBody_-Expression-.GetForceInWorld" title="Link to this definition"></a></dt>
 <dd><p>Gets the SpatialForce on this RigidBody (%Link) B from <code class="docutils literal notranslate"><span class="pre">forces</span></code> as
 F_BBo_W: applied at body B’s origin Bo and expressed in world frame W.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>RuntimeError if B is fused with other links onto a single</strong> – </p></li>
+<li><p><strong>mobilized body</strong><strong> (</strong><strong>see MultibodyPlant::SetFuseWeldedLinks</strong><strong>(</strong><strong>)</strong><strong>)</strong><strong>, </strong><strong>since</strong> – </p></li>
+<li><p><strong>forces` then holds only the total force on all</strong><strong> of </strong><strong>them</strong> – </p></li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
