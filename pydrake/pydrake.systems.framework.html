@@ -892,7 +892,8 @@ for the list of instantiations.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.systems.framework.Context.get_abstract_parameter">
 <span class="sig-name descname"><span class="pre">get_abstract_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="pydrake.common.value.html#pydrake.common.value.AbstractValue" title="pydrake.common.value.AbstractValue"><span class="pre">pydrake.common.value.AbstractValue</span></a></span></span><a class="headerlink" href="#pydrake.systems.framework.Context.get_abstract_parameter" title="Link to this definition"></a></dt>
-<dd><p>Returns a const reference to the vector-valued parameter at <code class="docutils literal notranslate"><span class="pre">index</span></code>.</p>
+<dd><p>Returns a const reference to the abstract-valued parameter at
+<code class="docutils literal notranslate"><span class="pre">index</span></code>.</p>
 <dl class="simple">
 <dt>Precondition:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">index</span></code> must identify an existing parameter.</p>
 </dd>
@@ -1489,7 +1490,8 @@ threads.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.systems.framework.Context_-AutoDiffXd-.get_abstract_parameter">
 <span class="sig-name descname"><span class="pre">get_abstract_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="pydrake.common.value.html#pydrake.common.value.AbstractValue" title="pydrake.common.value.AbstractValue"><span class="pre">pydrake.common.value.AbstractValue</span></a></span></span><a class="headerlink" href="#pydrake.systems.framework.Context_-AutoDiffXd-.get_abstract_parameter" title="Link to this definition"></a></dt>
-<dd><p>Returns a const reference to the vector-valued parameter at <code class="docutils literal notranslate"><span class="pre">index</span></code>.</p>
+<dd><p>Returns a const reference to the abstract-valued parameter at
+<code class="docutils literal notranslate"><span class="pre">index</span></code>.</p>
 <dl class="simple">
 <dt>Precondition:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">index</span></code> must identify an existing parameter.</p>
 </dd>
@@ -2080,7 +2082,8 @@ threads.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.systems.framework.Context_-Expression-.get_abstract_parameter">
 <span class="sig-name descname"><span class="pre">get_abstract_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="pydrake.common.value.html#pydrake.common.value.AbstractValue" title="pydrake.common.value.AbstractValue"><span class="pre">pydrake.common.value.AbstractValue</span></a></span></span><a class="headerlink" href="#pydrake.systems.framework.Context_-Expression-.get_abstract_parameter" title="Link to this definition"></a></dt>
-<dd><p>Returns a const reference to the vector-valued parameter at <code class="docutils literal notranslate"><span class="pre">index</span></code>.</p>
+<dd><p>Returns a const reference to the abstract-valued parameter at
+<code class="docutils literal notranslate"><span class="pre">index</span></code>.</p>
 <dl class="simple">
 <dt>Precondition:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">index</span></code> must identify an existing parameter.</p>
 </dd>
@@ -11119,11 +11122,21 @@ contained System <code class="docutils literal notranslate"><span class="pre">su
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.systems.framework.System.GetMyContextFromRoot">
 <span class="sig-name descname"><span class="pre">GetMyContextFromRoot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root_context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pydrake.systems.framework.Context" title="pydrake.systems.framework.Context"><span class="pre">pydrake.systems.framework.Context</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pydrake.systems.framework.Context" title="pydrake.systems.framework.Context"><span class="pre">pydrake.systems.framework.Context</span></a></span></span><a class="headerlink" href="#pydrake.systems.framework.System.GetMyContextFromRoot" title="Link to this definition"></a></dt>
-<dd><p>Returns the mutable subsystem context for <code class="docutils literal notranslate"><span class="pre">this</span></code> system, given a
-root context.</p>
+<dd><p>Returns the const Context for <code class="docutils literal notranslate"><span class="pre">this</span></code> subsystem, given a root
+context. If <code class="docutils literal notranslate"><span class="pre">this</span></code> System is already the top level (root) System,
+just returns <code class="docutils literal notranslate"><span class="pre">root_context</span></code>. (A root Context is one that does not
+have a parent Context.)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>RuntimeError if the given root_context is not actually a root</strong> – </p></li>
+<li><p><strong>context.</strong> – </p></li>
+</ul>
+</dd>
+</dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
-<p>GetMyContextFromRoot()</p>
+<p>GetSubsystemContext()</p>
 </div>
 </dd></dl>
 
@@ -11154,7 +11167,7 @@ get_output_port() when performance is a concern.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.systems.framework.System.GetSubsystemContext">
 <span class="sig-name descname"><span class="pre">GetSubsystemContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subsystem</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pydrake.systems.framework.System" title="pydrake.systems.framework.System"><span class="pre">pydrake.systems.framework.System</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pydrake.systems.framework.Context" title="pydrake.systems.framework.Context"><span class="pre">pydrake.systems.framework.Context</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pydrake.systems.framework.Context" title="pydrake.systems.framework.Context"><span class="pre">pydrake.systems.framework.Context</span></a></span></span><a class="headerlink" href="#pydrake.systems.framework.System.GetSubsystemContext" title="Link to this definition"></a></dt>
-<dd><p>Returns a mutable reference to the subcontext that corresponds to the
+<dd><p>Returns a const reference to the subcontext that corresponds to the
 contained System <code class="docutils literal notranslate"><span class="pre">subsystem</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
@@ -12270,11 +12283,21 @@ contained System <code class="docutils literal notranslate"><span class="pre">su
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.systems.framework.System_-AutoDiffXd-.GetMyContextFromRoot">
 <span class="sig-name descname"><span class="pre">GetMyContextFromRoot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root_context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.systems.framework.Context_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pydrake.systems.framework.Context_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pydrake.systems.framework.System_-AutoDiffXd-.GetMyContextFromRoot" title="Link to this definition"></a></dt>
-<dd><p>Returns the mutable subsystem context for <code class="docutils literal notranslate"><span class="pre">this</span></code> system, given a
-root context.</p>
+<dd><p>Returns the const Context for <code class="docutils literal notranslate"><span class="pre">this</span></code> subsystem, given a root
+context. If <code class="docutils literal notranslate"><span class="pre">this</span></code> System is already the top level (root) System,
+just returns <code class="docutils literal notranslate"><span class="pre">root_context</span></code>. (A root Context is one that does not
+have a parent Context.)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>RuntimeError if the given root_context is not actually a root</strong> – </p></li>
+<li><p><strong>context.</strong> – </p></li>
+</ul>
+</dd>
+</dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
-<p>GetMyContextFromRoot()</p>
+<p>GetSubsystemContext()</p>
 </div>
 </dd></dl>
 
@@ -12305,7 +12328,7 @@ get_output_port() when performance is a concern.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.systems.framework.System_-AutoDiffXd-.GetSubsystemContext">
 <span class="sig-name descname"><span class="pre">GetSubsystemContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subsystem</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.systems.framework.System_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.systems.framework.Context_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pydrake.systems.framework.Context_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pydrake.systems.framework.System_-AutoDiffXd-.GetSubsystemContext" title="Link to this definition"></a></dt>
-<dd><p>Returns a mutable reference to the subcontext that corresponds to the
+<dd><p>Returns a const reference to the subcontext that corresponds to the
 contained System <code class="docutils literal notranslate"><span class="pre">subsystem</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
@@ -13415,11 +13438,21 @@ contained System <code class="docutils literal notranslate"><span class="pre">su
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.systems.framework.System_-Expression-.GetMyContextFromRoot">
 <span class="sig-name descname"><span class="pre">GetMyContextFromRoot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root_context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.systems.framework.Context_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.symbolic.html#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pydrake.systems.framework.Context_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.symbolic.html#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pydrake.systems.framework.System_-Expression-.GetMyContextFromRoot" title="Link to this definition"></a></dt>
-<dd><p>Returns the mutable subsystem context for <code class="docutils literal notranslate"><span class="pre">this</span></code> system, given a
-root context.</p>
+<dd><p>Returns the const Context for <code class="docutils literal notranslate"><span class="pre">this</span></code> subsystem, given a root
+context. If <code class="docutils literal notranslate"><span class="pre">this</span></code> System is already the top level (root) System,
+just returns <code class="docutils literal notranslate"><span class="pre">root_context</span></code>. (A root Context is one that does not
+have a parent Context.)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>RuntimeError if the given root_context is not actually a root</strong> – </p></li>
+<li><p><strong>context.</strong> – </p></li>
+</ul>
+</dd>
+</dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
-<p>GetMyContextFromRoot()</p>
+<p>GetSubsystemContext()</p>
 </div>
 </dd></dl>
 
@@ -13450,7 +13483,7 @@ get_output_port() when performance is a concern.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.systems.framework.System_-Expression-.GetSubsystemContext">
 <span class="sig-name descname"><span class="pre">GetSubsystemContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subsystem</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.systems.framework.System_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.symbolic.html#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.systems.framework.Context_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.symbolic.html#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pydrake.systems.framework.Context_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.symbolic.html#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pydrake.systems.framework.System_-Expression-.GetSubsystemContext" title="Link to this definition"></a></dt>
-<dd><p>Returns a mutable reference to the subcontext that corresponds to the
+<dd><p>Returns a const reference to the subcontext that corresponds to the
 contained System <code class="docutils literal notranslate"><span class="pre">subsystem</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
