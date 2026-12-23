@@ -172,13 +172,15 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a955f9ba613b3309f1c819c7d379f6afd" id="r_a955f9ba613b3309f1c819c7d379f6afd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a955f9ba613b3309f1c819c7d379f6afd">WeldJoint</a> (const std::string &amp;name, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; T &gt; &amp;frame_on_parent_F, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; T &gt; &amp;frame_on_child_M, const <a class="el" href="classdrake_1_1math_1_1_rigid_transform.html">math::RigidTransform</a>&lt; double &gt; &amp;X_FM)</td></tr>
-<tr class="memdesc:a955f9ba613b3309f1c819c7d379f6afd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor for a WeldJoint between a <span class="tt">frame_on_parent_F</span> and a <span class="tt">frame_on_child_M</span> so that their relative pose <span class="tt"><a class="el" href="#a75746f50079fbfeaa0cc45a9415933cf" title="Returns the pose X_FM of frame M in F.">X_FM</a></span> is fixed as if they were "welded" together.  <br /></td></tr>
+<tr class="memitem:af6da0428fdbb8a33783dbe1b67d5de5a" id="r_af6da0428fdbb8a33783dbe1b67d5de5a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af6da0428fdbb8a33783dbe1b67d5de5a">WeldJoint</a> (const std::string &amp;name, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; T &gt; &amp;frame_on_parent_F, const <a class="el" href="classdrake_1_1multibody_1_1_frame.html">Frame</a>&lt; T &gt; &amp;frame_on_child_M, const <a class="el" href="classdrake_1_1math_1_1_rigid_transform.html">math::RigidTransform</a>&lt; double &gt; &amp;X_FM, bool reaction_force_required=false)</td></tr>
+<tr class="memdesc:af6da0428fdbb8a33783dbe1b67d5de5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor for a WeldJoint between a <span class="tt">frame_on_parent_F</span> and a <span class="tt">frame_on_child_M</span> so that their relative pose <span class="tt"><a class="el" href="#a75746f50079fbfeaa0cc45a9415933cf" title="Returns the pose X_FM of frame M in F.">X_FM</a></span> is fixed as if they were "welded" together.  <br /></td></tr>
 <tr class="memitem:a6531922f3e1a02e4cfc1b1902a377fae" id="r_a6531922f3e1a02e4cfc1b1902a377fae"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6531922f3e1a02e4cfc1b1902a377fae">~WeldJoint</a> () final</td></tr>
 <tr class="memitem:afde55b2c3c32de2593806d708d48210a" id="r_afde55b2c3c32de2593806d708d48210a"><td class="memItemLeft">const std::string &amp;&#160;</td><td class="memItemRight"><a class="el" href="#afde55b2c3c32de2593806d708d48210a">type_name</a> () const final</td></tr>
 <tr class="memdesc:afde55b2c3c32de2593806d708d48210a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a string identifying the type of <span class="tt">this</span> joint, such as "revolute" or "prismatic".  <br /></td></tr>
 <tr class="memitem:a75746f50079fbfeaa0cc45a9415933cf" id="r_a75746f50079fbfeaa0cc45a9415933cf"><td class="memItemLeft">const <a class="el" href="classdrake_1_1math_1_1_rigid_transform.html">math::RigidTransform</a>&lt; double &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a75746f50079fbfeaa0cc45a9415933cf">X_FM</a> () const</td></tr>
 <tr class="memdesc:a75746f50079fbfeaa0cc45a9415933cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the pose X_FM of frame M in F.  <br /></td></tr>
+<tr class="memitem:a1e29e92bd524e449f0640d3c79a912b0" id="r_a1e29e92bd524e449f0640d3c79a912b0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1e29e92bd524e449f0640d3c79a912b0">reaction_force_required</a> () const</td></tr>
+<tr class="memdesc:a1e29e92bd524e449f0640d3c79a912b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns <span class="tt">true</span> if the reaction force at this weld is required, in which case the weld is always modeled.  <br /></td></tr>
 <tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Does not allow copy, move, or assignment</div></td></tr>
 <tr class="memitem:ab0954f79e22c39d0bd221aea65b0d625" id="r_ab0954f79e22c39d0bd221aea65b0d625"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab0954f79e22c39d0bd221aea65b0d625">WeldJoint</a> (const WeldJoint &amp;)=delete</td></tr>
 <tr class="memitem:a8f286e2964862b2b0de58ce88cb484ff" id="r_a8f286e2964862b2b0de58ce88cb484ff"><td class="memItemLeft"><a class="el" href="#a4d111c4fc2a82d94fe15a244da576424">WeldJoint</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8f286e2964862b2b0de58ce88cb484ff">operator=</a> (const <a class="el" href="#a4d111c4fc2a82d94fe15a244da576424">WeldJoint</a> &amp;)=delete</td></tr>
@@ -471,8 +473,8 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
-<a id="a955f9ba613b3309f1c819c7d379f6afd" name="a955f9ba613b3309f1c819c7d379f6afd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a955f9ba613b3309f1c819c7d379f6afd">&#9670;&#160;</a></span>WeldJoint() <span class="overload">[3/3]</span></h2>
+<a id="af6da0428fdbb8a33783dbe1b67d5de5a" name="af6da0428fdbb8a33783dbe1b67d5de5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6da0428fdbb8a33783dbe1b67d5de5a">&#9670;&#160;</a></span>WeldJoint() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -497,12 +499,18 @@ template&lt;typename T&gt; </div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="classdrake_1_1math_1_1_rigid_transform.html">math::RigidTransform</a>&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>X_FM</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="classdrake_1_1math_1_1_rigid_transform.html">math::RigidTransform</a>&lt; double &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>X_FM</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>reaction_force_required</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Constructor for a WeldJoint between a <span class="tt">frame_on_parent_F</span> and a <span class="tt">frame_on_child_M</span> so that their relative pose <span class="tt"><a class="el" href="#a75746f50079fbfeaa0cc45a9415933cf" title="Returns the pose X_FM of frame M in F.">X_FM</a></span> is fixed as if they were "welded" together. </p>
+<p>Set <span class="tt"><a class="el" href="#a1e29e92bd524e449f0640d3c79a912b0" title="Returns true if the reaction force at this weld is required, in which case the weld is always modeled...">reaction_force_required</a></span> to <span class="tt">true</span> if you need the reaction force at this weld, for example because the weld represents a force/torque sensor. <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html" title="MultibodyPlant is a Drake system framework representation (see systems::System) for the model of a ph...">MultibodyPlant</a> may model links that are welded together as a single rigid body (see <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html#a83f55dd445848ae53699daf50e74d853" title="(Internal use only for now) Controls whether Link (RigidBody) elements that are welded to each other ...">MultibodyPlant::SetFuseWeldedLinks()</a>), in which case no reaction force is computed for the welds between them. A weld whose reaction force is required is always modeled, so its reaction force is reported by <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html#afaa2e09232a83be4836114260b374dfb" title="Reports joint reaction forces as an abstract-valued output port containing an std::vector&lt;SpatialForc...">MultibodyPlant::get_reaction_forces_output_port()</a>. When welded links are not combined, every weld's reaction force is reported and this setting has no effect. </p>
 
 </div>
 </div>
@@ -631,6 +639,28 @@ template&lt;typename T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1e29e92bd524e449f0640d3c79a912b0" name="a1e29e92bd524e449f0640d3c79a912b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e29e92bd524e449f0640d3c79a912b0">&#9670;&#160;</a></span>reaction_force_required()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool reaction_force_required </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns <span class="tt">true</span> if the reaction force at this weld is required, in which case the weld is always modeled. </p>
+<p>See the constructor for details. </p>
 
 </div>
 </div>

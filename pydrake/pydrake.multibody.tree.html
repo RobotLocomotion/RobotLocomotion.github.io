@@ -4964,6 +4964,22 @@ forces.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.tree.Joint.ordinal">
+<span class="sig-name descname"><span class="pre">ordinal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pydrake.multibody.tree.JointOrdinal" title="pydrake.multibody.tree.JointOrdinal"><span class="pre">pydrake.multibody.tree.JointOrdinal</span></a></span></span><a class="headerlink" href="#pydrake.multibody.tree.Joint.ordinal" title="Link to this definition"></a></dt>
+<dd><p>Returns this element’s unique ordinal. The joint’s ordinal is a unique
+index into contiguous containers that have an entry for each Joint,
+such as the vector valued reaction forces (see
+MultibodyPlant::get_reaction_forces_output_port()). The ordinal value
+will be updated (if needed) when joints are removed from the parent
+plant so that the set of ordinal values is a bijection with [0,
+num_joints()). Ordinals are assigned in the order that joints are
+added to the plant, thus a set of joints sorted by ordinal has the
+same ordering as if it were sorted by JointIndex. If joints have been
+removed from the plant, do <em>not</em> use index() to access contiguous
+containers with entries per Joint.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.Joint.parent_body">
 <span class="sig-name descname"><span class="pre">parent_body</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pydrake.multibody.tree.RigidBody" title="pydrake.multibody.tree.RigidBody"><span class="pre">pydrake.multibody.tree.RigidBody</span></a></span></span><a class="headerlink" href="#pydrake.multibody.tree.Joint.parent_body" title="Link to this definition"></a></dt>
 <dd><p>Returns a const reference to the parent body P.</p>
@@ -5738,6 +5754,22 @@ forces.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.tree.Joint_-AutoDiffXd-.ordinal">
+<span class="sig-name descname"><span class="pre">ordinal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pydrake.multibody.tree.JointOrdinal" title="pydrake.multibody.tree.JointOrdinal"><span class="pre">pydrake.multibody.tree.JointOrdinal</span></a></span></span><a class="headerlink" href="#pydrake.multibody.tree.Joint_-AutoDiffXd-.ordinal" title="Link to this definition"></a></dt>
+<dd><p>Returns this element’s unique ordinal. The joint’s ordinal is a unique
+index into contiguous containers that have an entry for each Joint,
+such as the vector valued reaction forces (see
+MultibodyPlant::get_reaction_forces_output_port()). The ordinal value
+will be updated (if needed) when joints are removed from the parent
+plant so that the set of ordinal values is a bijection with [0,
+num_joints()). Ordinals are assigned in the order that joints are
+added to the plant, thus a set of joints sorted by ordinal has the
+same ordering as if it were sorted by JointIndex. If joints have been
+removed from the plant, do <em>not</em> use index() to access contiguous
+containers with entries per Joint.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.Joint_-AutoDiffXd-.parent_body">
 <span class="sig-name descname"><span class="pre">parent_body</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pydrake.multibody.tree.RigidBody_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#pydrake.multibody.tree.Joint_-AutoDiffXd-.parent_body" title="Link to this definition"></a></dt>
 <dd><p>Returns a const reference to the parent body P.</p>
@@ -6503,6 +6535,22 @@ forces.</p>
 <dt class="sig sig-object py" id="pydrake.multibody.tree.Joint_-Expression-.num_velocities">
 <span class="sig-name descname"><span class="pre">num_velocities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.Joint_-Expression-.num_velocities" title="Link to this definition"></a></dt>
 <dd><p>Returns the number of generalized velocities describing this joint.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.tree.Joint_-Expression-.ordinal">
+<span class="sig-name descname"><span class="pre">ordinal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pydrake.multibody.tree.JointOrdinal" title="pydrake.multibody.tree.JointOrdinal"><span class="pre">pydrake.multibody.tree.JointOrdinal</span></a></span></span><a class="headerlink" href="#pydrake.multibody.tree.Joint_-Expression-.ordinal" title="Link to this definition"></a></dt>
+<dd><p>Returns this element’s unique ordinal. The joint’s ordinal is a unique
+index into contiguous containers that have an entry for each Joint,
+such as the vector valued reaction forces (see
+MultibodyPlant::get_reaction_forces_output_port()). The ordinal value
+will be updated (if needed) when joints are removed from the parent
+plant so that the set of ordinal values is a bijection with [0,
+num_joints()). Ordinals are assigned in the order that joints are
+added to the plant, thus a set of joints sorted by ordinal has the
+same ordering as if it were sorted by JointIndex. If joints have been
+removed from the plant, do <em>not</em> use index() to access contiguous
+containers with entries per Joint.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -7623,6 +7671,38 @@ Debug build.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.JointIndex.is_valid">
 <span class="sig-name descname"><span class="pre">is_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.JointIndex.is_valid" title="Link to this definition"></a></dt>
+<dd><p>Reports if the index is valid–the only operation on an invalid index
+that doesn’t throw an exception in Debug builds.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pydrake.multibody.tree.JointOrdinal">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">pydrake.multibody.tree.</span></span><span class="sig-name descname"><span class="pre">JointOrdinal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pydrake.multibody.tree.JointOrdinal" title="Link to this definition"></a></dt>
+<dd><p>Type used to identify joints by ordinal within a multibody plant.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.tree.JointOrdinal.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.JointOrdinal.__init__" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">arg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span></dt>
+<dd><p>Overloaded function.</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">__init__(self)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code></p></li>
+</ol>
+<p>Default constructor; the result is an <em>invalid</em> index. This only
+exists to serve applications which require a default constructor.</p>
+<ol class="arabic simple" start="2">
+<li><p><code class="docutils literal notranslate"><span class="pre">__init__(self,</span> <span class="pre">arg:</span> <span class="pre">int,</span> <span class="pre">/)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code></p></li>
+</ol>
+<p>Construction from a non-negative <code class="docutils literal notranslate"><span class="pre">int</span></code> value. The value must lie in
+the range of [0, 2³¹). Constructor only promises to test validity in
+Debug build.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.tree.JointOrdinal.is_valid">
+<span class="sig-name descname"><span class="pre">is_valid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.JointOrdinal.is_valid" title="Link to this definition"></a></dt>
 <dd><p>Reports if the index is valid–the only operation on an invalid index
 that doesn’t throw an exception in Debug builds.</p>
 </dd></dl>
@@ -26209,16 +26289,34 @@ for the list of instantiations.</p>
 </div>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.WeldJoint.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_on_parent_F</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pydrake.multibody.tree.Frame" title="pydrake.multibody.tree.Frame"><span class="pre">pydrake.multibody.tree.Frame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_on_child_M</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pydrake.multibody.tree.Frame" title="pydrake.multibody.tree.Frame"><span class="pre">pydrake.multibody.tree.Frame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_FM</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RigidTransform" title="pydrake.math.RigidTransform"><span class="pre">pydrake.math.RigidTransform</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.WeldJoint.__init__" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_on_parent_F</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pydrake.multibody.tree.Frame" title="pydrake.multibody.tree.Frame"><span class="pre">pydrake.multibody.tree.Frame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_on_child_M</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pydrake.multibody.tree.Frame" title="pydrake.multibody.tree.Frame"><span class="pre">pydrake.multibody.tree.Frame</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_FM</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RigidTransform" title="pydrake.math.RigidTransform"><span class="pre">pydrake.math.RigidTransform</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">reaction_force_required</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.WeldJoint.__init__" title="Link to this definition"></a></dt>
 <dd><p>Constructor for a WeldJoint between a <code class="docutils literal notranslate"><span class="pre">frame_on_parent_F</span></code> and a
 <code class="docutils literal notranslate"><span class="pre">frame_on_child_M</span></code> so that their relative pose <code class="docutils literal notranslate"><span class="pre">X_FM</span></code> is fixed as
 if they were “welded” together.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">reaction_force_required</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code> if you need the reaction
+force at this weld, for example because the weld represents a
+force/torque sensor. MultibodyPlant may model links that are welded
+together as a single rigid body (see
+MultibodyPlant::SetFuseWeldedLinks()), in which case no reaction force
+is computed for the welds between them. A weld whose reaction force is
+required is always modeled, so its reaction force is reported by
+MultibodyPlant::get_reaction_forces_output_port(). When welded links
+are not combined, every weld’s reaction force is reported and this
+setting has no effect.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.WeldJoint.kTypeName">
 <span class="sig-name descname"><span class="pre">kTypeName</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'weld'</span></em><a class="headerlink" href="#pydrake.multibody.tree.WeldJoint.kTypeName" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.tree.WeldJoint.reaction_force_required">
+<span class="sig-name descname"><span class="pre">reaction_force_required</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.WeldJoint.reaction_force_required" title="Link to this definition"></a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the reaction force at this weld is required, in
+which case the weld is always modeled. See the constructor for
+details.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.WeldJoint.X_FM">
@@ -26242,16 +26340,34 @@ if they were “welded” together.</p>
 them together.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.WeldJoint_-AutoDiffXd-.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_on_parent_F</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.tree.Frame_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_on_child_M</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.tree.Frame_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_FM</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RigidTransform" title="pydrake.math.RigidTransform"><span class="pre">pydrake.math.RigidTransform</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.WeldJoint_-AutoDiffXd-.__init__" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_on_parent_F</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.tree.Frame_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_on_child_M</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.tree.Frame_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.autodiffutils.html#pydrake.autodiffutils.AutoDiffXd" title="pydrake.autodiffutils.AutoDiffXd"><span class="pre">AutoDiffXd</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_FM</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RigidTransform" title="pydrake.math.RigidTransform"><span class="pre">pydrake.math.RigidTransform</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">reaction_force_required</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.WeldJoint_-AutoDiffXd-.__init__" title="Link to this definition"></a></dt>
 <dd><p>Constructor for a WeldJoint between a <code class="docutils literal notranslate"><span class="pre">frame_on_parent_F</span></code> and a
 <code class="docutils literal notranslate"><span class="pre">frame_on_child_M</span></code> so that their relative pose <code class="docutils literal notranslate"><span class="pre">X_FM</span></code> is fixed as
 if they were “welded” together.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">reaction_force_required</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code> if you need the reaction
+force at this weld, for example because the weld represents a
+force/torque sensor. MultibodyPlant may model links that are welded
+together as a single rigid body (see
+MultibodyPlant::SetFuseWeldedLinks()), in which case no reaction force
+is computed for the welds between them. A weld whose reaction force is
+required is always modeled, so its reaction force is reported by
+MultibodyPlant::get_reaction_forces_output_port(). When welded links
+are not combined, every weld’s reaction force is reported and this
+setting has no effect.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.WeldJoint_-AutoDiffXd-.kTypeName">
 <span class="sig-name descname"><span class="pre">kTypeName</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'weld'</span></em><a class="headerlink" href="#pydrake.multibody.tree.WeldJoint_-AutoDiffXd-.kTypeName" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.tree.WeldJoint_-AutoDiffXd-.reaction_force_required">
+<span class="sig-name descname"><span class="pre">reaction_force_required</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.WeldJoint_-AutoDiffXd-.reaction_force_required" title="Link to this definition"></a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the reaction force at this weld is required, in
+which case the weld is always modeled. See the constructor for
+details.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.WeldJoint_-AutoDiffXd-.X_FM">
@@ -26269,16 +26385,34 @@ if they were “welded” together.</p>
 them together.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.WeldJoint_-Expression-.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_on_parent_F</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.tree.Frame_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.symbolic.html#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_on_child_M</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.tree.Frame_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.symbolic.html#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_FM</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RigidTransform" title="pydrake.math.RigidTransform"><span class="pre">pydrake.math.RigidTransform</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.WeldJoint_-Expression-.__init__" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_on_parent_F</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.tree.Frame_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.symbolic.html#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_on_child_M</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pydrake.multibody.tree.Frame_</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="pydrake.symbolic.html#pydrake.symbolic.Expression" title="pydrake.symbolic.Expression"><span class="pre">Expression</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X_FM</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="pydrake.math.html#pydrake.math.RigidTransform" title="pydrake.math.RigidTransform"><span class="pre">pydrake.math.RigidTransform</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">reaction_force_required</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.WeldJoint_-Expression-.__init__" title="Link to this definition"></a></dt>
 <dd><p>Constructor for a WeldJoint between a <code class="docutils literal notranslate"><span class="pre">frame_on_parent_F</span></code> and a
 <code class="docutils literal notranslate"><span class="pre">frame_on_child_M</span></code> so that their relative pose <code class="docutils literal notranslate"><span class="pre">X_FM</span></code> is fixed as
 if they were “welded” together.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">reaction_force_required</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code> if you need the reaction
+force at this weld, for example because the weld represents a
+force/torque sensor. MultibodyPlant may model links that are welded
+together as a single rigid body (see
+MultibodyPlant::SetFuseWeldedLinks()), in which case no reaction force
+is computed for the welds between them. A weld whose reaction force is
+required is always modeled, so its reaction force is reported by
+MultibodyPlant::get_reaction_forces_output_port(). When welded links
+are not combined, every weld’s reaction force is reported and this
+setting has no effect.</p>
 </dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.WeldJoint_-Expression-.kTypeName">
 <span class="sig-name descname"><span class="pre">kTypeName</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'weld'</span></em><a class="headerlink" href="#pydrake.multibody.tree.WeldJoint_-Expression-.kTypeName" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pydrake.multibody.tree.WeldJoint_-Expression-.reaction_force_required">
+<span class="sig-name descname"><span class="pre">reaction_force_required</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#pydrake.multibody.tree.WeldJoint_-Expression-.reaction_force_required" title="Link to this definition"></a></dt>
+<dd><p>Returns <code class="docutils literal notranslate"><span class="pre">True</span></code> if the reaction force at this weld is required, in
+which case the weld is always modeled. See the constructor for
+details.</p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="pydrake.multibody.tree.WeldJoint_-Expression-.X_FM">

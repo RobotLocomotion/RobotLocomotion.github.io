@@ -1,5 +1,7 @@
 var NAVTREEINDEX91 =
 {
+"runge__kutta5__integrator_8h.html":[6,0,0,12,0,18],
+"sap__ball__constraint_8h.html":[6,0,0,8,2,1,2],
 "sap__constraint_8h.html":[6,0,0,8,2,1,3],
 "sap__constraint__bundle_8h.html":[6,0,0,8,2,1,4],
 "sap__constraint__jacobian_8h.html":[6,0,0,8,2,1,5],
@@ -247,7 +249,5 @@ var NAVTREEINDEX91 =
 "structdrake_1_1examples_1_1acrobot_1_1_spong_controller_params_indices.html#aacb5b00cc0c596da1dca6a4126032222":[3,0,0,3,0,11,5],
 "structdrake_1_1examples_1_1acrobot_1_1_spong_controller_params_indices.html#aacb5b00cc0c596da1dca6a4126032222":[5,0,0,2,0,11,5],
 "structdrake_1_1examples_1_1acrobot_1_1_spong_controller_params_indices.html#ab6a21c79c3054c4e96630bf9e0a4a418":[3,0,0,3,0,11,1],
-"structdrake_1_1examples_1_1acrobot_1_1_spong_controller_params_indices.html#ab6a21c79c3054c4e96630bf9e0a4a418":[5,0,0,2,0,11,1],
-"structdrake_1_1examples_1_1acrobot_1_1_spong_controller_params_indices.html#abac42d8691d943a26b419e1a97190b61":[3,0,0,3,0,11,3],
-"structdrake_1_1examples_1_1acrobot_1_1_spong_controller_params_indices.html#abac42d8691d943a26b419e1a97190b61":[5,0,0,2,0,11,3]
+"structdrake_1_1examples_1_1acrobot_1_1_spong_controller_params_indices.html#ab6a21c79c3054c4e96630bf9e0a4a418":[5,0,0,2,0,11,1]
 };
