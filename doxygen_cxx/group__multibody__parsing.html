@@ -413,6 +413,7 @@ Drake Extensions</h1>
 <li><a class="el" href="#tag_drake_poissons_ratio" title="drake:poissons_ratio">drake:poissons_ratio</a></li>
 <li><a class="el" href="#tag_drake_proximity_properties" title="drake:proximity_properties">drake:proximity_properties</a></li>
 <li><a class="el" href="#tag_drake_radius" title="drake:radius">drake:radius</a></li>
+<li><a class="el" href="#tag_drake_reaction_force_required" title="drake:reaction_force_required">drake:reaction_force_required</a></li>
 <li><a class="el" href="#tag_drake_relaxation_time" title="drake:relaxation_time">drake:relaxation_time</a></li>
 <li><a class="el" href="#tag_drake_rigid_hydroelastic" title="drake:rigid_hydroelastic">drake:rigid_hydroelastic</a></li>
 <li><a class="el" href="#tag_drake_rotor_inertia" title="drake:rotor_inertia">drake:rotor_inertia</a></li>
@@ -1356,6 +1357,17 @@ drake:radius</h2>
 Semantics</h3>
 <p>Specifies the radius of a circular arc. Units are meters.</p>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#tag_drake_circular_arc" title="drake:circular_arc">drake:circular_arc</a></dd></dl>
+<h2 class="doxsection"><a class="anchor" id="tag_drake_reaction_force_required"></a>
+drake:reaction_force_required</h2>
+<ul>
+<li>SDFormat path: <span class="tt">//model/joint/drake:reaction_force_required</span></li>
+<li>URDF path: <span class="tt">/robot/joint/drake:reaction_force_required</span></li>
+<li>Syntax: Empty element.</li>
+</ul>
+<h3 class="doxsection"><a class="anchor" id="tag_drake_reaction_force_required_semantics"></a>
+Semantics</h3>
+<p>This element states that the reaction force at a fixed joint (a weld) is required, for example because the weld represents a force/torque sensor. MultibodyPlant may model links that are welded together as a single rigid body, in which case no reaction force is computed for the welds between them; a weld whose reaction force is required is always modeled. It is an error for this element to appear on any other type of joint.</p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="classdrake_1_1multibody_1_1_weld_joint.html" title="This Joint fixes the relative pose between two frames as if &quot;welding&quot; them together.">drake::multibody::WeldJoint</a>, <a class="el" href="classdrake_1_1multibody_1_1_multibody_plant.html#afaa2e09232a83be4836114260b374dfb" title="Reports joint reaction forces as an abstract-valued output port containing an std::vector&lt;SpatialForc...">drake::multibody::MultibodyPlant::get_reaction_forces_output_port()</a></dd></dl>
 <h2 class="doxsection"><a class="anchor" id="tag_drake_relaxation_time"></a>
 drake:relaxation_time</h2>
 <ul>

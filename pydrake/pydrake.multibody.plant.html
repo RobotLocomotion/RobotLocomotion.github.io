@@ -6001,14 +6001,16 @@ order to attain the same motions of the mechanical system.</p>
 <p>This output port allows to evaluate the reaction force <code class="docutils literal notranslate"><span class="pre">F_CJc_Jc</span></code> on
 the <em>child</em> body C, at <code class="docutils literal notranslate"><span class="pre">Jc</span></code>, and expressed in Jc for all joints in
 the model. This port evaluates to a vector of type
-std::vector&lt;SpatialForce&lt;T&gt;&gt; and size num_joints() indexed by
-JointIndex, see Joint::index(). Each entry corresponds to the spatial
-force <code class="docutils literal notranslate"><span class="pre">F_CJc_Jc</span></code> applied on the joint’s child body C
-(Joint::child_body()), at the joint’s child frame <code class="docutils literal notranslate"><span class="pre">Jc</span></code>
-(Joint::frame_on_child()) and expressed in frame <code class="docutils literal notranslate"><span class="pre">Jc</span></code>. The entry is
-NaN for a joint that has no mobilizer, such as a weld between links
-that were fused onto a single mobilized body (see
-SetFuseWeldedLinks()).</p>
+std::vector&lt;SpatialForce&lt;T&gt;&gt; and size num_joints() indexed by joint
+ordinal, see Joint::ordinal(). Don’t index it with Joint::index(), which
+differs from the ordinal once a joint has been removed (see
+RemoveJoint()). Each entry corresponds to the spatial force
+<code class="docutils literal notranslate"><span class="pre">F_CJc_Jc</span></code> applied on the joint’s child body C (Joint::child_body()),
+at the joint’s child frame <code class="docutils literal notranslate"><span class="pre">Jc</span></code> (Joint::frame_on_child()) and
+expressed in frame <code class="docutils literal notranslate"><span class="pre">Jc</span></code>. The entry is NaN for a joint that has no
+mobilizer, such as a weld between links that were fused onto a single
+mobilized body (see SetFuseWeldedLinks()). A weld whose reaction force
+is required is never fused (see WeldJoint::reaction_force_required()).</p>
 <p>The use_sampled_output_ports setting affects the output of this port
 for both continuous and discrete plants; see output_port_sampling
 “Output port sampling” for details.</p>
@@ -8926,13 +8928,19 @@ post-finalize, see Finalize().</p>
 p=[0.0, 0.0, 0.0],</p>
 </dd>
 </dl>
-<p>)) -&gt; pydrake.multibody.tree.WeldJoint</p>
+<p>), reaction_force_required: bool = False) -&gt; pydrake.multibody.tree.WeldJoint</p>
 <p>Welds <code class="docutils literal notranslate"><span class="pre">frame_on_parent_F</span></code> and <code class="docutils literal notranslate"><span class="pre">frame_on_child_M</span></code> with relative
 pose <code class="docutils literal notranslate"><span class="pre">X_FM</span></code>. That is, the pose of frame M in frame F is fixed, with
 value <code class="docutils literal notranslate"><span class="pre">X_FM</span></code>. If <code class="docutils literal notranslate"><span class="pre">X_FM</span></code> is omitted, the identity transform will be
 used. The call to this method creates and adds a new WeldJoint to the
 model. The new WeldJoint is named as: frame_on_parent_F.name() +
 “_welds_to_” + frame_on_child_M.name().</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">reaction_force_required</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code> if you need the reaction
+force at this weld, for example because it represents a force/torque
+sensor. See the WeldJoint constructor for details. To use the identity
+transform in that case, pass a default-constructed RigidTransform for
+<code class="docutils literal notranslate"><span class="pre">X_FM</span></code>. In C++ you can write that as <code class="docutils literal notranslate"><span class="pre">{}</span></code>. In Python you can
+instead omit <code class="docutils literal notranslate"><span class="pre">X_FM</span></code> and pass <code class="docutils literal notranslate"><span class="pre">reaction_force_required</span></code> by keyword.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>a constant reference to the WeldJoint welding frames F and M.</p>
@@ -12490,14 +12498,16 @@ order to attain the same motions of the mechanical system.</p>
 <p>This output port allows to evaluate the reaction force <code class="docutils literal notranslate"><span class="pre">F_CJc_Jc</span></code> on
 the <em>child</em> body C, at <code class="docutils literal notranslate"><span class="pre">Jc</span></code>, and expressed in Jc for all joints in
 the model. This port evaluates to a vector of type
-std::vector&lt;SpatialForce&lt;T&gt;&gt; and size num_joints() indexed by
-JointIndex, see Joint::index(). Each entry corresponds to the spatial
-force <code class="docutils literal notranslate"><span class="pre">F_CJc_Jc</span></code> applied on the joint’s child body C
-(Joint::child_body()), at the joint’s child frame <code class="docutils literal notranslate"><span class="pre">Jc</span></code>
-(Joint::frame_on_child()) and expressed in frame <code class="docutils literal notranslate"><span class="pre">Jc</span></code>. The entry is
-NaN for a joint that has no mobilizer, such as a weld between links
-that were fused onto a single mobilized body (see
-SetFuseWeldedLinks()).</p>
+std::vector&lt;SpatialForce&lt;T&gt;&gt; and size num_joints() indexed by joint
+ordinal, see Joint::ordinal(). Don’t index it with Joint::index(), which
+differs from the ordinal once a joint has been removed (see
+RemoveJoint()). Each entry corresponds to the spatial force
+<code class="docutils literal notranslate"><span class="pre">F_CJc_Jc</span></code> applied on the joint’s child body C (Joint::child_body()),
+at the joint’s child frame <code class="docutils literal notranslate"><span class="pre">Jc</span></code> (Joint::frame_on_child()) and
+expressed in frame <code class="docutils literal notranslate"><span class="pre">Jc</span></code>. The entry is NaN for a joint that has no
+mobilizer, such as a weld between links that were fused onto a single
+mobilized body (see SetFuseWeldedLinks()). A weld whose reaction force
+is required is never fused (see WeldJoint::reaction_force_required()).</p>
 <p>The use_sampled_output_ports setting affects the output of this port
 for both continuous and discrete plants; see output_port_sampling
 “Output port sampling” for details.</p>
@@ -15328,13 +15338,19 @@ post-finalize, see Finalize().</p>
 p=[0.0, 0.0, 0.0],</p>
 </dd>
 </dl>
-<p>)) -&gt; pydrake.multibody.tree.WeldJoint_[AutoDiffXd]</p>
+<p>), reaction_force_required: bool = False) -&gt; pydrake.multibody.tree.WeldJoint_[AutoDiffXd]</p>
 <p>Welds <code class="docutils literal notranslate"><span class="pre">frame_on_parent_F</span></code> and <code class="docutils literal notranslate"><span class="pre">frame_on_child_M</span></code> with relative
 pose <code class="docutils literal notranslate"><span class="pre">X_FM</span></code>. That is, the pose of frame M in frame F is fixed, with
 value <code class="docutils literal notranslate"><span class="pre">X_FM</span></code>. If <code class="docutils literal notranslate"><span class="pre">X_FM</span></code> is omitted, the identity transform will be
 used. The call to this method creates and adds a new WeldJoint to the
 model. The new WeldJoint is named as: frame_on_parent_F.name() +
 “_welds_to_” + frame_on_child_M.name().</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">reaction_force_required</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code> if you need the reaction
+force at this weld, for example because it represents a force/torque
+sensor. See the WeldJoint constructor for details. To use the identity
+transform in that case, pass a default-constructed RigidTransform for
+<code class="docutils literal notranslate"><span class="pre">X_FM</span></code>. In C++ you can write that as <code class="docutils literal notranslate"><span class="pre">{}</span></code>. In Python you can
+instead omit <code class="docutils literal notranslate"><span class="pre">X_FM</span></code> and pass <code class="docutils literal notranslate"><span class="pre">reaction_force_required</span></code> by keyword.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>a constant reference to the WeldJoint welding frames F and M.</p>
@@ -18886,14 +18902,16 @@ order to attain the same motions of the mechanical system.</p>
 <p>This output port allows to evaluate the reaction force <code class="docutils literal notranslate"><span class="pre">F_CJc_Jc</span></code> on
 the <em>child</em> body C, at <code class="docutils literal notranslate"><span class="pre">Jc</span></code>, and expressed in Jc for all joints in
 the model. This port evaluates to a vector of type
-std::vector&lt;SpatialForce&lt;T&gt;&gt; and size num_joints() indexed by
-JointIndex, see Joint::index(). Each entry corresponds to the spatial
-force <code class="docutils literal notranslate"><span class="pre">F_CJc_Jc</span></code> applied on the joint’s child body C
-(Joint::child_body()), at the joint’s child frame <code class="docutils literal notranslate"><span class="pre">Jc</span></code>
-(Joint::frame_on_child()) and expressed in frame <code class="docutils literal notranslate"><span class="pre">Jc</span></code>. The entry is
-NaN for a joint that has no mobilizer, such as a weld between links
-that were fused onto a single mobilized body (see
-SetFuseWeldedLinks()).</p>
+std::vector&lt;SpatialForce&lt;T&gt;&gt; and size num_joints() indexed by joint
+ordinal, see Joint::ordinal(). Don’t index it with Joint::index(), which
+differs from the ordinal once a joint has been removed (see
+RemoveJoint()). Each entry corresponds to the spatial force
+<code class="docutils literal notranslate"><span class="pre">F_CJc_Jc</span></code> applied on the joint’s child body C (Joint::child_body()),
+at the joint’s child frame <code class="docutils literal notranslate"><span class="pre">Jc</span></code> (Joint::frame_on_child()) and
+expressed in frame <code class="docutils literal notranslate"><span class="pre">Jc</span></code>. The entry is NaN for a joint that has no
+mobilizer, such as a weld between links that were fused onto a single
+mobilized body (see SetFuseWeldedLinks()). A weld whose reaction force
+is required is never fused (see WeldJoint::reaction_force_required()).</p>
 <p>The use_sampled_output_ports setting affects the output of this port
 for both continuous and discrete plants; see output_port_sampling
 “Output port sampling” for details.</p>
@@ -21724,13 +21742,19 @@ post-finalize, see Finalize().</p>
 p=[0.0, 0.0, 0.0],</p>
 </dd>
 </dl>
-<p>)) -&gt; pydrake.multibody.tree.WeldJoint_[Expression]</p>
+<p>), reaction_force_required: bool = False) -&gt; pydrake.multibody.tree.WeldJoint_[Expression]</p>
 <p>Welds <code class="docutils literal notranslate"><span class="pre">frame_on_parent_F</span></code> and <code class="docutils literal notranslate"><span class="pre">frame_on_child_M</span></code> with relative
 pose <code class="docutils literal notranslate"><span class="pre">X_FM</span></code>. That is, the pose of frame M in frame F is fixed, with
 value <code class="docutils literal notranslate"><span class="pre">X_FM</span></code>. If <code class="docutils literal notranslate"><span class="pre">X_FM</span></code> is omitted, the identity transform will be
 used. The call to this method creates and adds a new WeldJoint to the
 model. The new WeldJoint is named as: frame_on_parent_F.name() +
 “_welds_to_” + frame_on_child_M.name().</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">reaction_force_required</span></code> to <code class="docutils literal notranslate"><span class="pre">True</span></code> if you need the reaction
+force at this weld, for example because it represents a force/torque
+sensor. See the WeldJoint constructor for details. To use the identity
+transform in that case, pass a default-constructed RigidTransform for
+<code class="docutils literal notranslate"><span class="pre">X_FM</span></code>. In C++ you can write that as <code class="docutils literal notranslate"><span class="pre">{}</span></code>. In Python you can
+instead omit <code class="docutils literal notranslate"><span class="pre">X_FM</span></code> and pass <code class="docutils literal notranslate"><span class="pre">reaction_force_required</span></code> by keyword.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>a constant reference to the WeldJoint welding frames F and M.</p>

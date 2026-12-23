@@ -1,5 +1,7 @@
 var NAVTREEINDEX75 =
 {
+"classdrake_1_1systems_1_1_vector_log.html#aa71d36872f416feaa853788a7a7a7ef8":[5,0,0,14,126,4],
+"classdrake_1_1systems_1_1_vector_log.html#ab2e824b1c2e43c93e68de2e1c4d930b6":[3,0,0,15,126,1],
 "classdrake_1_1systems_1_1_vector_log.html#ab2e824b1c2e43c93e68de2e1c4d930b6":[5,0,0,14,126,1],
 "classdrake_1_1systems_1_1_vector_log.html#abc2c34877cce7a1a0efd7b926a691743":[3,0,0,15,126,0],
 "classdrake_1_1systems_1_1_vector_log.html#abc2c34877cce7a1a0efd7b926a691743":[5,0,0,14,126,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX75 =
 "classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#a50f59c02b54cf198eb18f9ea32b8870c":[3,0,0,15,1,10,8],
 "classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#a50f59c02b54cf198eb18f9ea32b8870c":[5,0,0,14,1,10,8],
 "classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#aaa0296aed06815c9617d3ec4f455bb47":[3,0,0,15,1,10,6],
-"classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#aaa0296aed06815c9617d3ec4f455bb47":[5,0,0,14,1,10,6],
-"classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#abbc50a5c7f39b362c997e98dbcb6387e":[3,0,0,15,1,10,1],
-"classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#abbc50a5c7f39b362c997e98dbcb6387e":[5,0,0,14,1,10,1]
+"classdrake_1_1systems_1_1controllers_1_1_state_feedback_controller_interface.html#aaa0296aed06815c9617d3ec4f455bb47":[5,0,0,14,1,10,6]
 };

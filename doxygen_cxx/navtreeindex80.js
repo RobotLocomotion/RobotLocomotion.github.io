@@ -1,5 +1,7 @@
 var NAVTREEINDEX80 =
 {
+"classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a0f1bc48c32072f8a84aa295528a66440":[5,0,0,15,12,19],
+"classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a1019f41dcfe440c98c91029f4b0b0bc0":[3,0,0,16,12,20],
 "classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a1019f41dcfe440c98c91029f4b0b0bc0":[5,0,0,15,12,20],
 "classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a20553098d60b2b9c52af43225676c9ec":[3,0,0,16,12,10],
 "classdrake_1_1trajectories_1_1_piecewise_trajectory.html#a20553098d60b2b9c52af43225676c9ec":[5,0,0,15,12,10],
@@ -247,7 +249,5 @@ var NAVTREEINDEX80 =
 "classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#a3c7f8bf042ab4ed8bb90e99f17209f74":[5,0,2,27,4],
 "classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#a565479fd1d9d03ed7fd55e0d2ece047f":[3,0,2,27,13],
 "classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#a565479fd1d9d03ed7fd55e0d2ece047f":[5,0,2,27,13],
-"classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#a653b323ac62c21fd25d05d367ccc6259":[3,0,2,27,6],
-"classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#a653b323ac62c21fd25d05d367ccc6259":[5,0,2,27,6],
-"classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#a7315c497b305140748d3266adb76cf32":[3,0,2,27,5]
+"classstd_1_1uniform__real__distribution_3_01drake_1_1symbolic_1_1_expression_01_4.html#a653b323ac62c21fd25d05d367ccc6259":[3,0,2,27,6]
 };

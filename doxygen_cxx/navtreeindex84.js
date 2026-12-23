@@ -1,5 +1,7 @@
 var NAVTREEINDEX84 =
 {
+"joint__actuator_8h.html":[6,0,0,8,13,21],
+"joint__limits_8h.html":[6,0,0,10,13],
 "joint__sliders_8h.html":[6,0,0,8,7,3],
 "joint__stiffness__controller_8h.html":[6,0,0,12,1,4],
 "kalman__filter_8h.html":[6,0,0,12,2,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX84 =
 "namespacedrake.html#ab0a2621977171e1d2d5b64c55141b9b2":[3,0,0,77],
 "namespacedrake.html#ab1402fc7fba316744f96586956e7a752":[3,0,0,130],
 "namespacedrake.html#ab9f8b7dbd727440c2dd207bf43812f1e":[3,0,0,98],
-"namespacedrake.html#abaab955b1414eeecd13a7fe3d79b6422":[3,0,0,89],
-"namespacedrake.html#abcaeeaa04ecaa7cad4ea3bac4cb4aafd":[3,0,0,176],
-"namespacedrake.html#acbd230a9a1c01f99255cff20bbaf543e":[3,0,0,118]
+"namespacedrake.html#abaab955b1414eeecd13a7fe3d79b6422":[3,0,0,89]
 };

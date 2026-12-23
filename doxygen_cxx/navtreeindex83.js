@@ -1,5 +1,7 @@
 var NAVTREEINDEX83 =
 {
+"group__codegen.html#ga6ea9f92ac433622af3395e4b8b175ee2":[2,6,4,0],
+"group__codegen.html#gaa11ee8e11a75ed1fa0f970ed7a547add":[2,6,4,2],
 "group__codegen.html#gaeecd86feb47996f0ae2c3f1f40958676":[2,6,4,1],
 "group__compliant__contact.html":[2,3,0,0],
 "group__contact__defaults.html":[2,3,0,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX83 =
 "jaco__constants_8h.html":[6,0,0,6,1,2],
 "jaco__status__receiver_8h.html":[6,0,0,6,1,3],
 "jaco__status__sender_8h.html":[6,0,0,6,1,4],
-"joint_8h.html":[6,0,0,8,13,20],
-"joint__actuator_8h.html":[6,0,0,8,13,21],
-"joint__limits_8h.html":[6,0,0,10,13]
+"joint_8h.html":[6,0,0,8,13,20]
 };

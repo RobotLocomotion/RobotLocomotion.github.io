@@ -301,7 +301,7 @@ var classdrake_1_1multibody_1_1_multibody_plant =
     [ "SetVelocitiesInArray", "classdrake_1_1multibody_1_1_multibody_plant.html#a89105b866dae232e6a9236d50f1fb08c", null ],
     [ "stiction_tolerance", "classdrake_1_1multibody_1_1_multibody_plant.html#a0cef6f48aa258bbb487ab62cec437cb8", null ],
     [ "time_step", "classdrake_1_1multibody_1_1_multibody_plant.html#a8daceb7a3c384d6ad9f305e42b5fc1c6", null ],
-    [ "WeldFrames", "classdrake_1_1multibody_1_1_multibody_plant.html#ae39937d8af6ec034bf8d41770a4ff658", null ],
+    [ "WeldFrames", "classdrake_1_1multibody_1_1_multibody_plant.html#acd27e3031931c27cbe1400ac8498fe21", null ],
     [ "world_body", "classdrake_1_1multibody_1_1_multibody_plant.html#a787a58094e9902e11d3359b54d20eed4", null ],
     [ "world_frame", "classdrake_1_1multibody_1_1_multibody_plant.html#ad65885e8d50cbd5462360af46bbc10fc", null ],
     [ "AddMultibodyPlantSceneGraph", "classdrake_1_1multibody_1_1_multibody_plant.html#a8b71553122d35a449d2131789a3f94c2", null ],

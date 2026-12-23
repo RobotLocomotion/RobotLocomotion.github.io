@@ -1,5 +1,7 @@
 var NAVTREEINDEX101 =
 {
+"structdrake_1_1systems_1_1sensors_1_1_lcm_pixel_traits_3_01_pixel_format_1_1k_rgba_01_4.html#ab9d071a35c456d7863cadc4f413e8fcf":[3,0,0,15,6,37,0],
+"structdrake_1_1systems_1_1sensors_1_1_lcm_pixel_traits_3_01_pixel_format_1_1k_rgba_01_4.html#ab9d071a35c456d7863cadc4f413e8fcf":[5,0,0,14,6,37,0],
 "structdrake_1_1uhash.html":[3,0,0,53],
 "structdrake_1_1uhash.html":[5,0,0,52],
 "structdrake_1_1uhash.html#ac98906b29c4381d0121f715fac155440":[3,0,0,53,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX101 =
 "structstd_1_1hash_3_01drake_1_1systems_1_1sensors_1_1_pixel_type_01_4.html":[3,0,2,20],
 "structstd_1_1hash_3_01drake_1_1systems_1_1sensors_1_1_pixel_type_01_4.html":[5,0,2,20],
 "structstd_1_1less_3_01drake_1_1symbolic_1_1_expression_01_4.html":[3,0,2,22],
-"structstd_1_1less_3_01drake_1_1symbolic_1_1_expression_01_4.html":[5,0,2,22],
-"structstd_1_1less_3_01drake_1_1symbolic_1_1_expression_01_4.html#a538d122bb822306915eed589daae8627":[3,0,2,22,0],
-"structstd_1_1less_3_01drake_1_1symbolic_1_1_expression_01_4.html#a538d122bb822306915eed589daae8627":[5,0,2,22,0]
+"structstd_1_1less_3_01drake_1_1symbolic_1_1_expression_01_4.html":[5,0,2,22]
 };

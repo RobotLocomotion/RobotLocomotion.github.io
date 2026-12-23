@@ -1,5 +1,7 @@
 var NAVTREEINDEX97 =
 {
+"structdrake_1_1multibody_1_1parsing_1_1_add_model_instance.html#add7bef21d74ad018f550899cbf77f851":[3,0,0,9,5,4,1],
+"structdrake_1_1multibody_1_1parsing_1_1_add_model_instance.html#add7bef21d74ad018f550899cbf77f851":[5,0,0,8,4,4,1],
 "structdrake_1_1multibody_1_1parsing_1_1_add_weld.html":[3,0,0,9,5,5],
 "structdrake_1_1multibody_1_1parsing_1_1_add_weld.html":[5,0,0,8,4,5],
 "structdrake_1_1multibody_1_1parsing_1_1_add_weld.html#a36dbe2aa2c05a792070d7b44d5c06e87":[3,0,0,9,5,5,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX97 =
 "structdrake_1_1solvers_1_1_gurobi_solver_1_1_solve_status_info.html#aa7e5f2cbcbe7a77b0b0f1cd1a88dec2c":[3,0,0,13,24,0,0],
 "structdrake_1_1solvers_1_1_gurobi_solver_1_1_solve_status_info.html#aa7e5f2cbcbe7a77b0b0f1cd1a88dec2c":[5,0,0,12,24,0,0],
 "structdrake_1_1solvers_1_1_gurobi_solver_1_1_solve_status_info.html#acee912d9ade4dfc099e98629d832127e":[3,0,0,13,24,0,1],
-"structdrake_1_1solvers_1_1_gurobi_solver_1_1_solve_status_info.html#acee912d9ade4dfc099e98629d832127e":[5,0,0,12,24,0,1],
-"structdrake_1_1solvers_1_1_gurobi_solver_1_1_solve_status_info.html#ae91d6264528898aea42defb33f87f6b8":[3,0,0,13,24,0,5],
-"structdrake_1_1solvers_1_1_gurobi_solver_1_1_solve_status_info.html#ae91d6264528898aea42defb33f87f6b8":[5,0,0,12,24,0,5]
+"structdrake_1_1solvers_1_1_gurobi_solver_1_1_solve_status_info.html#acee912d9ade4dfc099e98629d832127e":[5,0,0,12,24,0,1]
 };

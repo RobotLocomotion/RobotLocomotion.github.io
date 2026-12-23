@@ -1,5 +1,7 @@
 var NAVTREEINDEX55 =
 {
+"classdrake_1_1symbolic_1_1_expression.html#a82cd272f152b3dbbd1c2811b651994c4":[5,0,0,13,5,148],
+"classdrake_1_1symbolic_1_1_expression.html#a8667d5dcd0942ed90509dd33f361ab1e":[3,0,0,14,5,125],
 "classdrake_1_1symbolic_1_1_expression.html#a8667d5dcd0942ed90509dd33f361ab1e":[5,0,0,13,5,125],
 "classdrake_1_1symbolic_1_1_expression.html#a8b5a6641d59b4bc6ee08c725e7742b90":[3,0,0,14,5,14],
 "classdrake_1_1symbolic_1_1_expression.html#a8b5a6641d59b4bc6ee08c725e7742b90":[5,0,0,13,5,14],
@@ -247,7 +249,5 @@ var NAVTREEINDEX55 =
 "classdrake_1_1symbolic_1_1_formula.html#ad26b500eabee827ec26352fc86458fdb":[5,0,0,13,6,41],
 "classdrake_1_1symbolic_1_1_formula.html#ad5adb166222c87b263d32272950d7450":[3,0,0,14,6,55],
 "classdrake_1_1symbolic_1_1_formula.html#ad5adb166222c87b263d32272950d7450":[5,0,0,13,6,55],
-"classdrake_1_1symbolic_1_1_formula.html#adfc35666075f70ae7805e4569477ceee":[3,0,0,14,6,42],
-"classdrake_1_1symbolic_1_1_formula.html#adfc35666075f70ae7805e4569477ceee":[5,0,0,13,6,42],
-"classdrake_1_1symbolic_1_1_formula.html#ae7e02a8c0d203f8dc0f6534f0216a6e9":[3,0,0,14,6,43]
+"classdrake_1_1symbolic_1_1_formula.html#adfc35666075f70ae7805e4569477ceee":[3,0,0,14,6,42]
 };
