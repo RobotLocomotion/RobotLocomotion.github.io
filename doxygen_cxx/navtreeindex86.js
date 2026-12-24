@@ -1,5 +1,6 @@
 var NAVTREEINDEX86 =
 {
+"namespacedrake_1_1logging_1_1level.html#a5476065befd67f8ea073d35160ff242d":[3,0,0,6,0,0],
 "namespacedrake_1_1logging_1_1level.html#a93621488d690f7475a1ddfbff4a2bd0e":[3,0,0,6,0,3],
 "namespacedrake_1_1logging_1_1level.html#ab7a160a91e3c7f87ee499865ac16711b":[3,0,0,6,0,4],
 "namespacedrake_1_1manipulation.html":[3,0,0,7],
@@ -248,6 +249,5 @@ var NAVTREEINDEX86 =
 "namespacedrake_1_1multibody_1_1contact__solvers_1_1icf.html":[3,0,0,9,1,0],
 "namespacedrake_1_1multibody_1_1fem.html":[3,0,0,9,2],
 "namespacedrake_1_1multibody_1_1fem.html#a21ebfae2c3103d94c7ac6ee30d2e14db":[3,0,0,9,2,6],
-"namespacedrake_1_1multibody_1_1fem.html#aca896def1f326edb3127fce343d874e8":[3,0,0,9,2,5],
-"namespacedrake_1_1multibody_1_1fem.html#ad0fc09b4ba51af3abea545b9c6220b7a":[3,0,0,9,2,7]
+"namespacedrake_1_1multibody_1_1fem.html#aca896def1f326edb3127fce343d874e8":[3,0,0,9,2,5]
 };

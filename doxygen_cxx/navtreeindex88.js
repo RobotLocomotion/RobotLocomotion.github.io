@@ -1,5 +1,6 @@
 var NAVTREEINDEX88 =
 {
+"namespacedrake_1_1symbolic.html#a0f4d385b974644173b82afae8298cde3":[3,0,0,14,196],
 "namespacedrake_1_1symbolic.html#a0f7729e9ae50c2b5ca1d86021ad1ae44":[3,0,0,14,25],
 "namespacedrake_1_1symbolic.html#a0f7729e9ae50c2b5ca1d86021ad1ae44acdf5f9e766a4e04d5ac3bf38e82da0f0":[3,0,0,14,25,2],
 "namespacedrake_1_1symbolic.html#a0f7729e9ae50c2b5ca1d86021ad1ae44aea1eea0840dd2bfd79a5cbfdf49ea143":[3,0,0,14,25,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX88 =
 "namespacedrake_1_1symbolic.html#aaaa40522735a8ab22bee50d971abd7c2":[3,0,0,14,194],
 "namespacedrake_1_1symbolic.html#aaae2ea8fef645baa51e6cea3e54986aa":[3,0,0,14,152],
 "namespacedrake_1_1symbolic.html#aabae426c9b32ec48a5655f1e2bafd44c":[3,0,0,14,130],
-"namespacedrake_1_1symbolic.html#aadaf8a9e57bdd9678f6026b8e7899130":[3,0,0,14,233],
-"namespacedrake_1_1symbolic.html#aaf28234a16f99392d95b9ae31fe3cb68":[3,0,0,14,209]
+"namespacedrake_1_1symbolic.html#aadaf8a9e57bdd9678f6026b8e7899130":[3,0,0,14,233]
 };

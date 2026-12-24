@@ -23,10 +23,11 @@ var NAVTREEINDEX83 =
 "group__default__scalars.html#ga0659aa8320fcb199bb53a153120a4d14":[2,6,2,2],
 "group__default__scalars.html#ga3273477e81e9dcb7d96cfb28382798b6":[2,6,2,6],
 "group__default__scalars.html#ga6333534b3097a37c55fbacf434491e2e":[2,6,2,1],
+"group__default__scalars.html#ga8e1304e1d6cd29de8e84c106af5c7ba0":[2,6,2,7],
 "group__default__scalars.html#ga9f6a41d03cbe6efaef098ae88ccbed6e":[2,6,2,5],
 "group__default__scalars.html#gab6234c37b7596964a364d799933f4a17":[2,6,2,3],
 "group__default__scalars.html#gad69d96bfd76d7750f2d40ebe0a546b3c":[2,6,2,4],
-"group__default__scalars.html#gaf140364db7046208e67d85327722d34a":[2,6,2,7],
+"group__default__scalars.html#gaf140364db7046208e67d85327722d34a":[2,6,2,8],
 "group__deprecation__severity.html":[2,6,3],
 "group__discrete__systems.html":[2,2,10],
 "group__drake__contacts.html":[2,3,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX83 =
 "jaco__command__sender_8h.html":[6,0,0,6,1,1],
 "jaco__constants_8h.html":[6,0,0,6,1,2],
 "jaco__status__receiver_8h.html":[6,0,0,6,1,3],
-"jaco__status__sender_8h.html":[6,0,0,6,1,4],
-"joint_8h.html":[6,0,0,8,13,20]
+"jaco__status__sender_8h.html":[6,0,0,6,1,4]
 };
