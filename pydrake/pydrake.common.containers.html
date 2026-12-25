@@ -177,7 +177,8 @@ Similar to <code class="docutils literal notranslate"><span class="pre">namedtup
 <p>If <code class="docutils literal notranslate"><span class="pre">sanitize_field_names</span></code> is True (the default), then any characters in
 <code class="docutils literal notranslate"><span class="pre">fields</span></code> which are not valid in Python identifiers will be automatically
 replaced with <cite>_</cite>. Leading numbers will have <cite>_</cite> inserted, and duplicate
-<cite>_</cite> will be replaced by a single <cite>_</cite>.</p>
+<cite>_</cite> will be replaced by a single <cite>_</cite>. An empty name becomes <cite>_</cite>,
+and Python keywords gain a trailing <cite>_</cite> (e.g., <cite>class_</cite>).</p>
 <p class="rubric">Example</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">MyView</span> <span class="o">=</span> <span class="n">namedview</span><span class="p">(</span><span class="s2">"MyView"</span><span class="p">,</span> <span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="s1">'b'</span><span class="p">))</span>
 
